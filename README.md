@@ -4420,6 +4420,22 @@ Para organizar y controlar el avance de las tareas se utilizó Trello, mediante 
 
 La siguiente tabla presenta las User Stories y Technical Stories asignadas al Sprint, junto con las tareas resultantes de su descomposición. Las estimaciones están expresadas en horas y los responsables corresponden a los autores de los commits registrados en GitHub.
 
+| Sprint # | Sprint 4 |
+|---|---|
+
+| Story Id | Story Title | Task Id | Task Title | Task Description | Estimation (Hours) | Assigned To | Status |
+|---|---|---|---|---|---:|---|---|
+| US36 | Recibir notificaciones de registro de cuenta | T4-01 | Proyectar notificaciones de IAM | Generar una notificación persistente cuando se registra una cuenta o cambia su estado de acceso. | 3 | `V8Z5` | Done |
+| US37 | Recibir notificaciones de gestión de perfil | T4-02 | Proyectar notificaciones de Profiles | Generar una notificación cuando se actualiza la información del perfil empresarial. | 3 | `V8Z5` | Done |
+| US38 | Recibir notificaciones de gestión de maquinaria | T4-03 | Proyectar notificaciones de Inventory | Generar notificaciones ante cambios en el inventario y en el estado operativo de la maquinaria. | 4 | `V8Z5` | Done |
+| US39 | Recibir notificaciones del ciclo de alquiler | T4-04 | Proyectar notificaciones de Rentals | Notificar a ambas partes las solicitudes, confirmaciones, rechazos, entregas y devoluciones. | 6 | `V8Z5` | Done |
+| US39 | Recibir notificaciones del ciclo de alquiler | T4-05 | Enviar correos del ciclo de alquiler | Encolar y enviar los correos del alquiler después de confirmar la transacción de negocio, registrando su estado de entrega. | 6 | `V8Z5` | Done |
+| US40 | Recibir notificaciones de mantenimiento e incidencias | T4-06 | Proyectar notificaciones de Maintenance | Notificar el registro de incidencias, mantenimientos y reactivaciones de maquinaria. | 4 | `V8Z5` | Done |
+| US41 | Recibir notificaciones de suscripciones | T4-07 | Proyectar notificaciones de Subscriptions | Notificar la activación, el cambio de plan, el pago y la cancelación de la suscripción. | 4 | `V8Z5` | Done |
+| US42 | Consultar bandeja unificada de notificaciones | T4-08 | Exponer bandejas privadas en la API | Implementar los endpoints de consulta y de lectura idempotente de notificaciones por bandeja. | 5 | `V8Z5` | Done |
+| US42 | Consultar bandeja unificada de notificaciones | T4-09 | Implementar campana de notificaciones | Componer las seis bandejas en un componente con contador de no leídas, actualización periódica y accesibilidad por teclado. | 8 | `V8Z5` | Done |
+| TS11 | Enviar notificaciones transaccionales mediante SendGrid | T4-10 | Integrar SendGrid y SMTP | Configurar el envío de correos mediante la API de SendGrid o un servidor SMTP, según la configuración del backend. | 6 | `V8Z5` | Done |
+
 ## 5.3. Validation Interviews.
 ### 5.3.1. Diseño de Entrevistas.
 
