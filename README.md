@@ -3302,7 +3302,40 @@ Para facilitar su comprensión, los diagramas se organizan en cuatro capas: Doma
 
 ### 4.8.1. Database Diagrams
 
-![Database Diagram — Subscription](./assets/md-images-chapter4/database-diagram1.png)
+#### General Database Diagram
+![General Database Diagram](./assets/md-images-chapter4/database-diagram.jfif)
+
+Presenta la estructura general de la base de datos de RentBuild, destacando las tablas y las relaciones entre sus contextos delimitados.
+
+#### Inventory Database Diagram
+![Database Diagram — Inventory](./assets/md-images-chapter4/inventory-database.jfif)
+
+Describe la persistencia de equipos, categorías y bloques de disponibilidad, incluidas sus relaciones.
+
+#### Rentals Database Diagram
+![Database Diagram — Rentals](./assets/md-images-chapter4/rentals-database.jfif)
+
+Solicitudes de alquiler de modelos, alquileres, entregas, devoluciones y mecanismos de control de concurrencia empleados a lo largo del ciclo de vida del alquiler.
+
+#### Maintenance Database Diagram
+![Database Diagram — Maintenance](./assets/md-images-chapter4/maintenance-database.jfif)
+
+Representa incidentes de mantenimiento, registros de mantenimiento y actividades utilizadas para realizar el seguimiento del mantenimiento de los equipos.
+
+#### Subscription Database Diagram
+![Database Diagram — Subscription](./assets/md-images-chapter4/subscription-database.jfif)
+
+Solicitudes de alquiler de modelos, alquileres, entregas, devoluciones y mecanismos de control de concurrencia empleados a lo largo del ciclo de vida del alquiler.
+
+#### IAM Database Diagram
+![Database Diagram — IAM](./assets/md-images-chapter4/iam-database.jfif)
+
+Ilustra la persistencia de usuarios, roles y sus asociaciones para la gestión de identidades y accesos.
+
+#### Profiles Database Diagram
+![Database Diagram — Profiles](./assets/md-images-chapter4/profiles-database.jfif)
+
+Representa la información del perfil de la empresa, incluidos los datos de contacto y los atributos de dirección integrados.
 
 # Capítulo V: Product Implementation, Validation & Deployment
 
@@ -4116,13 +4149,13 @@ Los principales repositorios relacionados con el desarrollo técnico del Sprint 
 
 **Backend — RentBuild Platform**
 
-https://github.com/upc-pre-202620-1asi0729-7750-dataflux/maquigest-platform
+https://github.com/upc-pre-202620-1asi0729-7750-dataflux/rentBuild-platform
 
 Contiene los servicios REST, la lógica de negocio, los modelos de dominio, los repositorios de persistencia, la configuración de seguridad y la documentación OpenAPI.
 
 **Frontend — RentBuild WebApp**
 
-https://github.com/upc-pre-202620-1asi0729-7750-dataflux/maquigest-webapp
+https://github.com/upc-pre-202620-1asi0729-7750-dataflux/rentBuild-webapp
 
 Contiene la aplicación Angular, sus componentes de interfaz, servicios HTTP, navegación y adaptadores para consumir los recursos proporcionados por el backend.
 
