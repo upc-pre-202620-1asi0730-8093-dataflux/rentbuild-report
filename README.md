@@ -4533,6 +4533,21 @@ La siguiente tabla presenta una selección representativa de los commits del bac
 | rentbuild-webapp | develop | [be4935c](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/commit/be4935c) | chore(webapp): remove automated test tooling | Sin cuerpo de commit. | 28/11/2026 |
 | rentbuild-webapp | main | [7528399](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/commit/7528399) | Merge pull request #24 from upc-pre-202620-1asi0730-8093-dataflux/develop | Sin cuerpo de commit. | 29/11/2026 |
 
+#### Git Commit Evidence — rentbuild-website
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
+|---|---|---|---|---|---|
+| rentbuild-website | feature/html-css-javascript | [812f7ad](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-website/commit/812f7ad) | refactor: convertir website a HTML CSS y JavaScript | Sin cuerpo de commit. | 15/11/2026 |
+| rentbuild-website | main | [e0ba089](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-website/commit/e0ba089) | refactor(website): replace Vue with HTML CSS and JavaScript | Promote the validated develop branch to main through PR #4. Preserve the website interactions and bilingual content without Vue files or runtime dependencies. | 15/11/2026 |
+
+Los commits de integración y los Merge Pull Requests no deben interpretarse como aportes individuales equivalentes a los commits originales de desarrollo. La autoría de cada commit puede consultarse directamente en GitHub.
+
+#### Resultados del desarrollo
+
+Al cierre del Sprint 4, los tres repositorios tienen en `main` la versión final de RentBuild. El backend expone los recursos REST de los seis Bounded Contexts y las nuevas capacidades de notificaciones e integraciones externas; la Web Application consume esos recursos desde Vue; y la Landing Page funciona sin dependencias de framework en el navegador.
+
+Durante el Sprint se desarrollaron pruebas de arquitectura, dominio e integración en el backend y pruebas unitarias y end-to-end en la Web Application. En los commits `c6a730a` y `be4935c` del 28/11/2026, el equipo retiró esos proyectos de pruebas automatizadas de la rama `main`; el código de las pruebas puede consultarse en el historial de cada repositorio.
+
 ## 5.3. Validation Interviews.
 ### 5.3.1. Diseño de Entrevistas.
 
