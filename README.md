@@ -90,6 +90,10 @@ Producto<br>
 
 A continuación, se presenta el repositorio utilizado para la elaboración colaborativa del informe del proyecto RentBuild.
 
+#### Link del repositorio de la Organización:
+
+- https://github.com/upc-pre-202620-1asi0730-8093-dataflux
+- 
 #### Link del repositorio del Reporte:
 
 - https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-report
@@ -101,21 +105,16 @@ A continuación, se presenta el repositorio utilizado para la elaboración colab
 #### Link del repositorio del WebApp:
 
 - https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp
-- 
-| GitHub author login | AV1: main `014bb734` | Cambios adicionales hacia `67d1ff5` |
-|---|---:|---:|
-| LuisCS03 | 30 | 7 |
-| Miroa123 | 5 | 7 |
-| TartaroZ | 55 | 0 |
-| V8Z5 | 13 | 1 |
-| poluxbinPe | 9 | 3 |
-| **Total** | **112** | **18** |
 
-### Entrega AV1: corte del informe
+#### Link del repositorio del Platform:
+
+- https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform
+
+### Entrega AV1: 
 
 ![Commits del informe al corte AV1 main 014bb734](assets/tb1-collaboration/av1-report-commits.png)
 
-### Entrega TB1: cambios del informe al corte
+### Entrega TB1: 
 
 ![Commits adicionales del informe hacia 67d1ff5](assets/tb1-collaboration/tb1-report-commits.png)
 
@@ -136,6 +135,46 @@ El valor 0 de TartaroZ en ese rango **no incluye** los [PR22 de personas](https:
        alt="RentBuild Sprint 2 Collaboration Evidence - Commit Activity"
        width="90%">
 </p>
+
+### Entrega AV2:
+
+#### Participación por integrante:
+
+##### Report
+
+<p align="center">
+  <img src="./assets/md-images-chapter5/teamcolabo3AW.png"
+       alt="MaquiGest Sprint 3 Collaboration Evidence - GitHub Contributors"
+       width="90%">
+</p>
+
+<p align="center">
+  <img src="./assets/md-images-chapter5/teamcolabo4AW.png"
+       alt="MaquiGest Sprint 3 Collaboration Evidence - Commit Activity"
+       width="90%">
+</p>
+
+<div style="page-break-after: always;"></div>
+
+### Entrega TB2:
+
+#### Participación por integrante:
+
+##### Report
+
+<p align="center">
+  <img src="./assets/md-images-chapter5/teamcolabo3AW.png"
+       alt="MaquiGest Sprint 4 Collaboration Evidence - GitHub Contributors"
+       width="90%">
+</p>
+
+<p align="center">
+  <img src="./assets/md-images-chapter5/teamcolabo4AW.png"
+       alt="MaquiGest Sprint 4 Collaboration Evidence - Commit Activity"
+       width="90%">
+</p>
+
+<div style="page-break-after: always;"></div>
 
 # Contenido
 
@@ -176,7 +215,6 @@ El valor 0 de TartaroZ en ese rango **no incluye** los [PR22 de personas](https:
     - [3.1. User Stories](#31-user-stories)
     - [3.2. Impact Mapping](#32-impact-mapping)
     - [3.3. Product Backlog](#33-product-backlog)
-        - [Plan técnico propuesto para AV2](#plan-técnico-propuesto-para-av2)
 - [Capítulo IV: Product Design](#capítulo-iv-product-design)
     - [4.1. Style Guidelines](#41-style-guidelines)
         - [4.1.1. General Style Guidelines](#411-general-style-guidelines)
@@ -199,8 +237,8 @@ El valor 0 de TartaroZ en ese rango **no incluye** los [PR22 de personas](https:
     - [4.6. Domain-Driven Software Architecture](#46-domain-driven-software-architecture)
         - [4.6.1. Design-Level Event Storming](#461-design-level-event-storming)
         - [4.6.2. Software Architecture Context Diagram](#462-software-architecture-context-diagram)
-        - [4.6.3. Software Architecture Container Diagrams](#463-software-architecture-container-diagrams)
-        - [4.6.4. Software Architecture Components Diagrams](#464-software-architecture-components-diagrams)
+        - [4.6.3. Software Architecture Container Diagram](#463-software-architecture-container-diagram)
+        - [4.6.4. Software Architecture Component Diagrams](#464-software-architecture-component-diagrams)
     - [4.7. Software Object-Oriented Design](#47-software-object-oriented-design)
         - [4.7.1. Class Diagrams](#471-class-diagrams)
     - [4.8. Database Design](#48-database-design)
@@ -230,13 +268,35 @@ El valor 0 de TartaroZ en ese rango **no incluye** los [PR22 de personas](https:
             - [5.2.2.6. Services Documentation Evidence for Sprint Review](#5226-services-documentation-evidence-for-sprint-review)
             - [5.2.2.7. Software Deployment Evidence for Sprint Review](#5227-software-deployment-evidence-for-sprint-review)
             - [5.2.2.8. Team Collaboration Insights during Sprint](#5228-team-collaboration-insights-during-sprint)
+        - [5.2.3. Sprint 3](#523-sprint-3)
+            - [5.2.3.1. Sprint Planning 3](#5231-sprint-planning-3)
+            - [5.2.3.2. Aspect Leaders and Collaborators](#5232-aspect-leaders-and-collaborators)
+            - [5.2.3.3. Sprint Backlog 3](#5233-sprint-backlog-3)
+            - [5.2.3.4. Development Evidence for Sprint Review](#5234-development-evidence-for-sprint-review)
+            - [5.2.3.5. Execution Evidence for Sprint Review](#5235-execution-evidence-for-sprint-review)
+            - [5.2.3.6. Services Documentation Evidence for Sprint Review](#5236-services-documentation-evidence-for-sprint-review)
+            - [5.2.3.7. Software Deployment Evidence for Sprint Review](#5237-software-deployment-evidence-for-sprint-review)
+            - [5.2.3.8. Team Collaboration Insights during Sprint](#5238-team-collaboration-insights-during-sprint)
+        - [5.2.4. Sprint 4](#524-sprint-4)
+            - [5.2.4.1. Sprint Planning 4](#5241-sprint-planning-4)
+            - [5.2.4.2. Aspect Leaders and Collaborators](#5242-aspect-leaders-and-collaborators)
+            - [5.2.4.3. Sprint Backlog 4](#5243-sprint-backlog-4)
+            - [5.2.4.4. Development Evidence for Sprint Review](#5244-development-evidence-for-sprint-review)
+            - [5.2.4.5. Execution Evidence for Sprint Review](#5245-execution-evidence-for-sprint-review)
+            - [5.2.4.6. Services Documentation Evidence for Sprint Review](#5246-services-documentation-evidence-for-sprint-review)
+            - [5.2.4.7. Software Deployment Evidence for Sprint Review](#5247-software-deployment-evidence-for-sprint-review)
+            - [5.2.4.8. Team Collaboration Insights during Sprint](#5248-team-collaboration-insights-during-sprint)
+    - [5.3. Validation Interviews]()
+    - [5.3.1. Diseño de Entrevistas](#531-diseño-de-entrevistas)
+    - [5.3.2. Registro de Entrevistas](#532-registro-de-entrevistas)
+    - [5.3.3. Evaluaciones según heuristicas](#533-evaluaciones-segun-heuristicas)
+    - [5.4. Video About-the-Product](#54-video-about-the-product)
 - [Conclusiones](#conclusiones)
     - [Conclusiones y recomendaciones](#conclusiones-y-recomendaciones)
 - [Bibliografía](#bibliografía)
 - [Anexos](#anexos)
 
 <div style="page-break-after: always;"></div>
-
 
 ## Student Outcome
 
