@@ -4548,6 +4548,35 @@ Al cierre del Sprint 4, los tres repositorios tienen en `main` la versión final
 
 Durante el Sprint se desarrollaron pruebas de arquitectura, dominio e integración en el backend y pruebas unitarias y end-to-end en la Web Application. En los commits `c6a730a` y `be4935c` del 28/11/2026, el equipo retiró esos proyectos de pruebas automatizadas de la rama `main`; el código de las pruebas puede consultarse en el historial de cada repositorio.
 
+#### 5.2.4.5. Execution Evidence for Sprint Review
+
+Durante el Sprint 4 se completaron los flujos finales de RentBuild en la Web Application y la Landing Page. A continuación, se describen los escenarios que forman parte de la revisión del Sprint 4.
+
+1. **Landing Page en HTML, CSS y JavaScript:** el sitio público conserva el diseño, el contenido en español e inglés, los planes, los formularios de contacto y demostración, y el enlace hacia la Web Application.
+   > **Pendiente:** agregar captura de la Landing Page publicada.
+
+2. **Verificación de correo:** después del registro, el usuario puede reenviar el enlace de verificación y confirmar su correo desde la vista `/iam/verify-email`.
+   > **Pendiente:** agregar captura de la vista de verificación de correo.
+
+3. **Recuperación y restablecimiento de contraseña:** el usuario solicita el correo de recuperación y define una nueva contraseña desde la vista `/iam/reset-password`.
+   > **Pendiente:** agregar captura de la vista de restablecimiento de contraseña.
+
+4. **Bandeja unificada de notificaciones:** la campana del encabezado reúne las notificaciones de IAM, Profiles, Inventory, Rentals, Maintenance y Subscriptions, muestra el número de no leídas, se actualiza cada 30 segundos y permite marcar cada notificación como leída.
+   > **Pendiente:** agregar captura de la campana de notificaciones abierta.
+
+5. **Pago de suscripción con Stripe:** desde la vista de planes, una empresa de alquiler inicia el checkout de Stripe, paga con una tarjeta de prueba y, al regresar, el backend confirma el pago y activa el plan.
+   > **Pendiente:** agregar capturas de la vista de planes y del checkout de Stripe en modo de prueba.
+
+6. **Búsqueda de dirección de un alquiler activo:** desde la vista de alquileres activos, el usuario consulta una dirección de referencia y abre el resultado en Google Maps.
+   > **Pendiente:** agregar captura de la búsqueda de dirección en alquileres activos.
+
+7. **Reprogramación de solicitudes pendientes y disponibilidad:** una empresa constructora consulta la disponibilidad de una maquinaria y modifica el periodo de una solicitud mientras está pendiente.
+   > **Pendiente:** agregar captura de la reprogramación de una solicitud.
+
+---
+
+**Execution Evidence Video for Sprint 4 Review:** pendiente de incorporar el enlace al video.
+
 ## 5.3. Validation Interviews.
 ### 5.3.1. Diseño de Entrevistas.
 
