@@ -4362,6 +4362,12 @@ Por otro lado, los cambios realizados en `maquigest-webapp` permitieron adaptar 
 
 La actividad registrada en GitHub proporciona trazabilidad de las contribuciones realizadas durante el Sprint 3 y evidencia el trabajo colaborativo del equipo en la implementación, integración y despliegue del backend de RentBuild.
 
+### 5.2.4. Sprint 4
+
+El Sprint 4 corresponde a la iteración final del proyecto RentBuild y se desarrolló después de la entrega AV2. Durante esta iteración, el equipo DataFlux consolidó la solución en los repositorios de la organización: reconstruyó el RESTful Web Service `rentbuild-platform` con .NET 10, ASP.NET Core y Entity Framework Core siguiendo los Bounded Contexts definidos; migró la Web Application `rentbuild-webapp` a Vue y JavaScript; y convirtió la Landing Page `rentbuild-website` a HTML, CSS y JavaScript estándar.
+
+Sobre esa base, el Sprint 4 incorporó las funcionalidades que permanecían pendientes al cierre del Sprint 3: la gestión de notificaciones de los seis Bounded Contexts (EP09), el envío de correos transaccionales mediante SendGrid o SMTP (TS11), la verificación de correo electrónico y el restablecimiento de contraseña, el pago de suscripciones en modo de prueba mediante Stripe (TS17), la búsqueda geográfica de direcciones para alquileres activos (TS16) y la configuración de contenedores Docker para el backend y la base de datos MySQL.
+
 ## 5.3. Validation Interviews.
 ### 5.3.1. Diseño de Entrevistas.
 
