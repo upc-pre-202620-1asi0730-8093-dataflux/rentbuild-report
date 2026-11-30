@@ -4406,6 +4406,20 @@ La distribución de responsabilidades se representa mediante una Leadership-and-
 
 Miroslav lideró la implementación del Bounded Context IAM y de los elementos compartidos del backend (Aggregate Root, Result pattern, Command Executor, Business Calendar), además de las vistas de inicio de sesión y recuperación de contraseña en la Web Application. Luis lideró los Bounded Contexts Inventory y Subscriptions del backend y las funcionalidades de disponibilidad y reprogramación de solicitudes en la Web Application. Bruno lideró los Bounded Contexts Rentals y Maintenance del backend y las vistas de mantenimiento, incidencias e historial de maquinaria. Deiby lideró la persistencia con MySQL, los datos iniciales de catálogos y planes, las pruebas de arquitectura e integración y la documentación de la migración a Vue. Marlon lideró la Landing Page, la base inicial compartida de los repositorios y la incorporación de notificaciones, verificación de correo, pagos con Stripe, búsqueda geográfica y la configuración Docker.
 
+#### 5.2.4.3. Sprint Backlog 4
+
+El objetivo principal del Sprint 4 fue completar RentBuild como producto final: reconstruir el backend y la Web Application sobre el stack de la organización, incorporar la gestión de notificaciones de los seis Bounded Contexts y cerrar las integraciones externas de correo, pagos y geolocalización que quedaron pendientes en el Sprint 3.
+
+Para organizar y controlar el avance de las tareas se utilizó Trello, mediante un tablero estructurado bajo un flujo Kanban con las listas To-Do, In-Progress, To-Review y Done.
+
+**Sprint Goal:** Entregar la versión final de RentBuild con notificaciones unificadas, verificación de correo, restablecimiento de contraseña, pagos de suscripción en modo de prueba, búsqueda geográfica para alquileres activos y una configuración de contenedores para el backend y la base de datos.
+
+**Sprint Backlog Board:** Pendiente de incorporar el enlace público del tablero Trello del Sprint 4.
+
+> **Pendiente:** agregar la captura del tablero Trello del Sprint 4 en `assets/images/sprint-4/trello/`.
+
+La siguiente tabla presenta las User Stories y Technical Stories asignadas al Sprint, junto con las tareas resultantes de su descomposición. Las estimaciones están expresadas en horas y los responsables corresponden a los autores de los commits registrados en GitHub.
+
 ## 5.3. Validation Interviews.
 ### 5.3.1. Diseño de Entrevistas.
 
