@@ -4416,7 +4416,9 @@ Para organizar y controlar el avance de las tareas se utilizó Trello, mediante 
 
 **Sprint Backlog Board:** Pendiente de incorporar el enlace público del tablero Trello del Sprint 4.
 
-> **Pendiente:** agregar la captura del tablero Trello del Sprint 4 en `assets/images/sprint-4/trello/`.
+![Tablero Trello del Sprint 4](assets/images/sprint-4/trello/trello-sprint4.png)
+
+*Figura 1. Tablero Trello del Sprint Backlog 4 de RentBuild.*
 
 La siguiente tabla presenta las User Stories y Technical Stories asignadas al Sprint, junto con las tareas resultantes de su descomposición. Las estimaciones están expresadas en horas y los responsables corresponden a los autores de los commits registrados en GitHub.
 
@@ -4553,25 +4555,43 @@ Durante el Sprint se desarrollaron pruebas de arquitectura, dominio e integraci�
 Durante el Sprint 4 se completaron los flujos finales de RentBuild en la Web Application y la Landing Page. A continuación, se describen los escenarios que forman parte de la revisión del Sprint 4.
 
 1. **Landing Page en HTML, CSS y JavaScript:** el sitio público conserva el diseño, el contenido en español e inglés, los planes, los formularios de contacto y demostración, y el enlace hacia la Web Application.
-   > **Pendiente:** agregar captura de la Landing Page publicada.
+   ![Landing Page de RentBuild](assets/images/sprint-4/execution/landing-page.png)
+
+   *Figura 2. Landing Page de RentBuild en HTML, CSS y JavaScript.*
 
 2. **Verificación de correo:** después del registro, el usuario puede reenviar el enlace de verificación y confirmar su correo desde la vista `/iam/verify-email`.
-   > **Pendiente:** agregar captura de la vista de verificación de correo.
+   ![Verificación de correo](assets/images/sprint-4/execution/verify-email.png)
+
+   *Figura 3. Vista de verificación de correo electrónico.*
 
 3. **Recuperación y restablecimiento de contraseña:** el usuario solicita el correo de recuperación y define una nueva contraseña desde la vista `/iam/reset-password`.
-   > **Pendiente:** agregar captura de la vista de restablecimiento de contraseña.
+   ![Restablecimiento de contraseña](assets/images/sprint-4/execution/reset-password.png)
+
+   *Figura 4. Vista de restablecimiento de contraseña.*
 
 4. **Bandeja unificada de notificaciones:** la campana del encabezado reúne las notificaciones de IAM, Profiles, Inventory, Rentals, Maintenance y Subscriptions, muestra el número de no leídas, se actualiza cada 30 segundos y permite marcar cada notificación como leída.
-   > **Pendiente:** agregar captura de la campana de notificaciones abierta.
+   ![Bandeja de notificaciones](assets/images/sprint-4/execution/notifications.png)
+
+   *Figura 5. Campana de notificaciones con la bandeja unificada.*
 
 5. **Pago de suscripción con Stripe:** desde la vista de planes, una empresa de alquiler inicia el checkout de Stripe, paga con una tarjeta de prueba y, al regresar, el backend confirma el pago y activa el plan.
-   > **Pendiente:** agregar capturas de la vista de planes y del checkout de Stripe en modo de prueba.
+   ![Vista de planes](assets/images/sprint-4/execution/plans.png)
+
+   *Figura 6. Vista de planes de suscripción.*
+
+   ![Checkout de Stripe](assets/images/sprint-4/execution/stripe-checkout.png)
+
+   *Figura 7. Checkout de Stripe en modo de prueba.*
 
 6. **Búsqueda de dirección de un alquiler activo:** desde la vista de alquileres activos, el usuario consulta una dirección de referencia y abre el resultado en Google Maps.
-   > **Pendiente:** agregar captura de la búsqueda de dirección en alquileres activos.
+   ![Búsqueda de dirección](assets/images/sprint-4/execution/rental-location.png)
+
+   *Figura 8. Búsqueda de la dirección de referencia en alquileres activos.*
 
 7. **Reprogramación de solicitudes pendientes y disponibilidad:** una empresa constructora consulta la disponibilidad de una maquinaria y modifica el periodo de una solicitud mientras está pendiente.
-   > **Pendiente:** agregar captura de la reprogramación de una solicitud.
+   ![Reprogramación de solicitud](assets/images/sprint-4/execution/rental-rescheduling.png)
+
+   *Figura 9. Reprogramación del periodo de una solicitud pendiente.*
 
 ---
 
@@ -4671,7 +4691,13 @@ Accept-Language: es
 |---|---|---|---|---|
 | GET | `/api/v1/rentals/{rentalId}/locations` | `rentalId` (ruta), `address` (query). Requiere JWT. | `200 OK` con la dirección de referencia, sus coordenadas y un enlace a Google Maps. No almacena ubicaciones. | Buscar una dirección para un alquiler en el que participa el usuario. |
 
-> **Pendiente:** agregar capturas de la referencia de la API en Scalar con la ejecución de `GET /api/v1/capabilities` y `GET /api/v1/{inbox}-notifications` usando datos de prueba.
+![Ejecución de GET capabilities](assets/images/sprint-4/services/scalar-capabilities.png)
+
+*Figura 10. Ejecución de `GET /api/v1/capabilities` en la referencia de la API.*
+
+![Ejecución de GET notifications](assets/images/sprint-4/services/scalar-notifications.png)
+
+*Figura 11. Ejecución de `GET /api/v1/{inbox}-notifications` con datos de prueba.*
 
 #### Evidencia de desarrollo de la documentación
 
@@ -4706,7 +4732,17 @@ El backend .NET se ejecuta mediante estos contenedores en el entorno local del e
 
 **Landing Page — Production:** https://dataflux-landing-page.vercel.app/
 
-> **Pendiente:** agregar capturas de los paneles de Vercel de la Web Application y la Landing Page con el estado Ready.
+![Fake API en Render](assets/images/sprint-4/deployment/render-fake-api.png)
+
+*Figura 12. Servicio de la Fake API desplegado en Render.*
+
+![Web Application en Vercel](assets/images/sprint-4/deployment/vercel-webapp.png)
+
+*Figura 13. Despliegue de la Web Application en Vercel.*
+
+![Landing Page en Vercel](assets/images/sprint-4/deployment/vercel-landing.png)
+
+*Figura 14. Despliegue de la Landing Page en Vercel.*
 
 #### 5.2.4.8. Team Collaboration Insights during Sprint
 
@@ -4729,13 +4765,25 @@ La siguiente tabla resume los commits de desarrollo registrados desde el 13/11/2
 
 El número de commits no refleja por sí solo el volumen de trabajo: los commits `eb407b6` y `2cfb09b` de Marlon agrupan 47 y 37 archivos respectivamente, mientras que otros integrantes registraron un commit por archivo.
 
-> **Pendiente:** agregar las capturas de la página Insights > Contributors de cada repositorio.
+![Contributors de rentbuild-platform](assets/images/sprint-4/insights/contributors-platform.png)
+
+*Figura 15. GitHub Contributors del repositorio `rentbuild-platform`.*
+
+![Contributors de rentbuild-webapp](assets/images/sprint-4/insights/contributors-webapp.png)
+
+*Figura 16. GitHub Contributors del repositorio `rentbuild-webapp`.*
 
 ##### Commit Activity
 
 La actividad de commits del Sprint 4 se concentró en dos momentos. El 14 y 15 de noviembre de 2026 se reconstruyó el backend en .NET por Bounded Context, se migró la Web Application a Vue y se convirtió la Landing Page, integrando las ramas `feature/*` en `develop` y `main` en esas mismas fechas. El 28 de noviembre de 2026 se incorporaron las notificaciones, las integraciones externas y la configuración Docker, y el 29 de noviembre se promovieron a `main` mediante los Pull Requests #8 de `rentbuild-platform` y #24 de `rentbuild-webapp`.
 
-> **Pendiente:** agregar las capturas de la página Insights > Commits de cada repositorio.
+![Commits de rentbuild-platform](assets/images/sprint-4/insights/commits-platform.png)
+
+*Figura 17. Actividad de commits del repositorio `rentbuild-platform`.*
+
+![Commits de rentbuild-webapp](assets/images/sprint-4/insights/commits-webapp.png)
+
+*Figura 18. Actividad de commits del repositorio `rentbuild-webapp`.*
 
 ##### Conclusiones del Sprint 4
 
