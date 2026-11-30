@@ -4577,6 +4577,56 @@ Durante el Sprint 4 se completaron los flujos finales de RentBuild en la Web App
 
 **Execution Evidence Video for Sprint 4 Review:** pendiente de incorporar el enlace al video.
 
+#### 5.2.4.6. Services Documentation Evidence for Sprint Review
+
+Durante el Sprint 4, la documentación de los Web Services se generó con el soporte OpenAPI nativo de ASP.NET Core (`AddOpenApi`) y se presenta mediante Scalar. En el entorno de desarrollo, la especificación y la referencia interactiva están disponibles en las siguientes rutas locales:
+
+- **API Reference (Scalar):** `http://127.0.0.1:5080/scalar/v1`
+- **OpenAPI Specification:** `http://127.0.0.1:5080/openapi/v1.json`
+- **Health check:** `http://127.0.0.1:5080/health`
+
+**Web Services Repository:** [rentbuild-platform](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform)
+
+Los endpoints protegidos requieren el encabezado `Authorization: Bearer <token>`, obtenido mediante `POST /api/v1/authentication/sign-in`.
+
+#### Endpoints de los Bounded Contexts
+
+Los siguientes endpoints fueron reimplementados en .NET durante el Sprint 4, manteniendo los contratos consumidos por la Web Application.
+
+| Bounded Context | HTTP Method | Endpoint | Descripción |
+|---|---|---|---|
+| IAM | POST | `/api/v1/authentication/sign-up` | Registrar una cuenta de empresa constructora o de alquiler. |
+| IAM | POST | `/api/v1/authentication/sign-in` | Autenticar una cuenta y emitir un JWT. |
+| IAM | POST | `/api/v1/authentication/password-recovery` | Solicitar el correo de recuperación de contraseña. |
+| IAM | POST | `/api/v1/authentication/reset-password` | Definir una nueva contraseña con el token de recuperación. |
+| IAM | GET | `/api/v1/authentication/me` | Consultar la identidad del usuario autenticado. |
+| Profiles | GET, POST | `/api/v1/profiles` | Consultar y registrar perfiles empresariales. |
+| Profiles | GET, PUT | `/api/v1/profiles/{id}` | Consultar y actualizar un perfil. |
+| Inventory | GET | `/api/v1/equipment-categories` | Consultar categorías de maquinaria. |
+| Inventory | GET, POST | `/api/v1/equipment` | Consultar y registrar maquinaria. |
+| Inventory | GET, PATCH, DELETE | `/api/v1/equipment/{id}` | Consultar, actualizar y eliminar una maquinaria. |
+| Inventory | GET | `/api/v1/equipment/{id}/availability` | Consultar la disponibilidad en un periodo. |
+| Inventory | POST | `/api/v1/equipment/{id}/availability-blocks` | Registrar un bloqueo de disponibilidad. |
+| Inventory | PATCH | `/api/v1/equipment/{id}/operational-status` | Actualizar el estado operativo. |
+| Rentals | GET, POST | `/api/v1/rental-requests` | Consultar y registrar solicitudes de alquiler. |
+| Rentals | GET, PUT | `/api/v1/rental-requests/{id}` | Consultar y procesar una solicitud. |
+| Rentals | PATCH | `/api/v1/rental-requests/{id}/period` | Reprogramar el periodo de una solicitud pendiente. |
+| Rentals | GET, POST | `/api/v1/rentals` | Consultar y registrar alquileres. |
+| Rentals | GET, PUT | `/api/v1/rentals/{id}` | Consultar y actualizar un alquiler. |
+| Rentals | GET, POST | `/api/v1/deliveries` | Consultar y registrar entregas. |
+| Rentals | GET, POST | `/api/v1/equipment-returns` | Consultar y registrar devoluciones. |
+| Maintenance | GET, POST | `/api/v1/incidents` | Consultar y registrar incidencias. |
+| Maintenance | GET, PATCH | `/api/v1/incidents/{id}` | Consultar y actualizar una incidencia. |
+| Maintenance | POST | `/api/v1/incidents/equipment/{equipmentId}/reactivate` | Reactivar una maquinaria. |
+| Maintenance | GET, POST | `/api/v1/maintenances` | Consultar y registrar mantenimientos. |
+| Maintenance | GET, PATCH | `/api/v1/maintenances/{id}` | Consultar y actualizar un mantenimiento. |
+| Maintenance | GET | `/api/v1/maintenances/{id}/activities` | Consultar actividades de un mantenimiento. |
+| Maintenance | GET | `/api/v1/maintenances/equipment/{equipmentId}/history` | Consultar el historial de una maquinaria. |
+| Subscriptions | GET | `/api/v1/subscription-plans` | Consultar planes disponibles. |
+| Subscriptions | GET, POST | `/api/v1/user-subscriptions` | Consultar y registrar suscripciones. |
+| Subscriptions | GET, PUT | `/api/v1/user-subscriptions/{id}` | Consultar y cambiar una suscripción. |
+| Subscriptions | PATCH | `/api/v1/user-subscriptions/{id}/cancel` | Cancelar una suscripción. |
+
 ## 5.3. Validation Interviews.
 ### 5.3.1. Diseño de Entrevistas.
 
