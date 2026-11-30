@@ -2667,7 +2667,7 @@ El contenedor backend está organizado alrededor de seis bounded contexts de neg
 La Single Page Application desarrollada con Angular aparece fuera del límite del backend debido a que actúa como cliente de los servicios REST expuestos por la aplicación. De igual manera, la base de datos MySQL se representa fuera del límite de componentes del backend como el contenedor encargado de la persistencia de la información.
 
 <p align="center">
-  <img src="./assets/plantuml/chapter-4/c4/component/backend/maquigest-backend-general-component-diagram.png"
+  <img src="./assets/plantuml/chapter-4/c4/component/backend/rentbuild-backend-general-component-diagram.png"
        alt="RentBuild Backend General Components Diagram"
        width="95%">
 </p>
@@ -2681,7 +2681,7 @@ La Interfaces Layer expone los endpoints REST relacionados con autenticación, r
 Las capacidades relacionadas con seguridad son proporcionadas mediante mecanismos como Spring Security, codificación de contraseñas y autenticación basada en tokens. Además, este contexto puede comunicarse con el servicio externo de correo transaccional para soportar operaciones como recuperación de contraseña y notificaciones relacionadas con la cuenta.
 
 <p align="center">
-  <img src="./assets/plantuml/chapter-4/c4/component/backend/maquigest-backend-iam-component-diagram.png"
+  <img src="./assets/plantuml/chapter-4/c4/component/backend/rentbuild-backend-iam-component-diagram.png"
        alt="RentBuild IAM Backend Component Diagram"
        width="90%">
 </p>
@@ -2695,7 +2695,7 @@ La Interfaces Layer expone los endpoints REST relacionados con perfiles. La Appl
 La Domain Layer contiene los conceptos y reglas de negocio relacionados con los perfiles, mientras que la Infrastructure Layer proporciona las implementaciones de repositorios y mecanismos de persistencia. Profiles también colabora con IAM para identificar la cuenta autenticada asociada con cada perfil.
 
 <p align="center">
-  <img src="./assets/plantuml/chapter-4/c4/component/backend/maquigest-backend-profiles-component-diagram.png"
+  <img src="./assets/plantuml/chapter-4/c4/component/backend/rentbuild-backend-profiles-component-diagram.png"
        alt="RentBuild Profiles Backend Component Diagram"
        width="90%">
 </p>
@@ -2711,7 +2711,7 @@ La Domain Layer contiene los conceptos y reglas de negocio asociados con los equ
 Rentals utiliza Inventory para validar la disponibilidad de la maquinaria, mientras que Maintenance interactúa con este contexto cuando las actividades de mantenimiento modifican el estado operativo o la disponibilidad de los equipos.
 
 <p align="center">
-  <img src="./assets/plantuml/chapter-4/c4/component/backend/maquigest-backend-inventory-component-diagram.png"
+  <img src="./assets/plantuml/chapter-4/c4/component/backend/rentbuild-backend-inventory-component-diagram.png"
        alt="RentBuild Inventory Backend Component Diagram"
        width="90%">
 </p>
@@ -2725,7 +2725,7 @@ La Interfaces Layer expone las operaciones REST requeridas por el frontend. La A
 La Infrastructure Layer proporciona las implementaciones necesarias para la persistencia. Rentals colabora con Inventory para verificar la disponibilidad de la maquinaria y con Profiles para obtener la información de las empresas y participantes involucrados en las operaciones de alquiler.
 
 <p align="center">
-  <img src="./assets/plantuml/chapter-4/c4/component/backend/maquigest-backend-rentals-component-diagram.png"
+  <img src="./assets/plantuml/chapter-4/c4/component/backend/rentbuild-backend-rentals-component-diagram.png"
        alt="RentBuild Rentals Backend Component Diagram"
        width="90%">
 </p>
@@ -2741,7 +2741,7 @@ La Domain Layer contiene los conceptos y reglas de negocio relacionados con el m
 Maintenance colabora con Inventory para actualizar el estado y disponibilidad de la maquinaria y con Rentals cuando una actividad de mantenimiento o incidencia afecta a un equipo asociado con un alquiler activo.
 
 <p align="center">
-  <img src="./assets/plantuml/chapter-4/c4/component/backend/maquigest-backend-maintenance-component-diagram.png"
+  <img src="./assets/plantuml/chapter-4/c4/component/backend/rentbuild-backend-maintenance-component-diagram.png"
        alt="RentBuild Maintenance Backend Component Diagram"
        width="90%">
 </p>
@@ -2757,7 +2757,7 @@ La Domain Layer contiene los conceptos y reglas de negocio correspondientes a la
 Este bounded context utiliza IAM para identificar la cuenta autenticada y Profiles para asociar la suscripción con la información de la empresa. Asimismo, un Payment Connector integra el contexto con Stripe para realizar el procesamiento de los pagos correspondientes a las suscripciones.
 
 <p align="center">
-  <img src="./assets/plantuml/chapter-4/c4/component/backend/maquigest-backend-subscriptions-component-diagram.png"
+  <img src="./assets/plantuml/chapter-4/c4/component/backend/rentbuild-backend-subscriptions-component-diagram.png"
        alt="RentBuild Subscriptions Backend Component Diagram"
        width="90%">
 </p>
