@@ -4681,6 +4681,29 @@ Accept-Language: es
 | rentbuild-platform | [cb62152](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/cb62152) | `docs: add rest contracts and ddd references` | Documentación de los contratos REST. |
 | rentbuild-platform | [eb407b6](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/eb407b6) | `feat(platform): add notifications, integrations and Docker setup` | Endpoints de notificaciones, capacidades, verificación, checkout y ubicaciones. |
 
+#### 5.2.4.7. Software Deployment Evidence for Sprint Review
+
+Durante el Sprint 4, el equipo preparó la configuración de despliegue de la versión final de los tres productos de RentBuild.
+
+**Web Services.** El repositorio `rentbuild-platform` incluye un `Dockerfile` multi-etapa con imágenes de SDK y runtime de .NET, y los archivos `compose.stack.yml` y `compose.mysql.yml`, que levantan el API y una base de datos MySQL con volumen persistente. Compose espera a que MySQL supere su health check antes de iniciar el API. El script `scripts/Initialize-Local.ps1` genera un archivo `.env` local, ignorado por Git, con contraseñas aleatorias y la clave de firma JWT, y el script `scripts/Start-Containers.ps1` inicia el stack. Las integraciones de SendGrid/SMTP, Stripe y Google Maps se habilitan mediante variables de entorno del backend y nunca mediante variables `VITE_*` del navegador.
+
+```powershell
+./scripts/Start-Containers.ps1
+Invoke-RestMethod http://127.0.0.1:5080/health
+```
+
+> **Pendiente:** agregar el enlace público del backend desplegado y las capturas del servicio en ejecución. Al 30/11/2026, la URL registrada en el repositorio (`https://rentbuild-platform.vercel.app`) responde HTTP 404.
+
+**Web Application.** La aplicación Vue se compila con `VITE_USE_FAKE_API=false` y `VITE_API_BASE_URL` apuntando al backend, y se publica en Vercel con redirección de las rutas SPA a `index.html`.
+
+**Web Application — Production:** https://dataflux-webapp.vercel.app
+
+**Landing Page.** El sitio en HTML, CSS y JavaScript se compila con `npm ci && npm run build` y se publica el directorio `dist/` en Vercel, con `VITE_WEBAPP_URL` apuntando a la Web Application.
+
+**Landing Page — Production:** https://dataflux-landing-page.vercel.app/
+
+> **Pendiente:** agregar capturas de los paneles de Vercel de la Web Application y la Landing Page con el estado Ready.
+
 ## 5.3. Validation Interviews.
 ### 5.3.1. Diseño de Entrevistas.
 
