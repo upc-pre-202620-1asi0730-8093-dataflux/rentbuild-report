@@ -4692,9 +4692,13 @@ Durante el Sprint 4, el equipo preparó la configuración de despliegue de la ve
 Invoke-RestMethod http://127.0.0.1:5080/health
 ```
 
-> **Pendiente:** agregar el enlace público del backend desplegado y las capturas del servicio en ejecución. Al 30/11/2026, la URL registrada en el repositorio (`https://rentbuild-platform.vercel.app`) responde HTTP 404.
+El backend .NET se ejecuta mediante estos contenedores en el entorno local del equipo y no cuenta con un despliegue público al cierre del Sprint 4. La URL registrada en el repositorio (`https://rentbuild-platform.vercel.app`) responde HTTP 404.
 
-**Web Application.** La aplicación Vue se compila con `VITE_USE_FAKE_API=false` y `VITE_API_BASE_URL` apuntando al backend, y se publica en Vercel con redirección de las rutas SPA a `index.html`.
+**Fake API.** Para la versión publicada de la Web Application, el equipo desplegó en Render la Fake API incluida en el repositorio `rentbuild-webapp` (carpeta `server/`, desarrollada con Express y json-server), preparada para producción en el commit `f0b1a03` (`fix: prepare RentBuild Fake API for deployment`). Esta API expone los mismos recursos REST que consume la Web Application, por ejemplo `GET /api/v1/subscription-plans` y `GET /api/v1/equipment-categories`, que responden HTTP 200.
+
+**Fake API — Production:** https://dataflux-api.onrender.com/api/v1
+
+**Web Application.** La aplicación Vue se compila con `VITE_API_BASE_URL` apuntando a la Fake API de Render y se publica en Vercel con redirección de las rutas SPA a `index.html`. Para conectarla con el backend .NET se compila con `VITE_USE_FAKE_API=false` y `VITE_API_BASE_URL` apuntando a la URL del API.
 
 **Web Application — Production:** https://dataflux-webapp.vercel.app
 
