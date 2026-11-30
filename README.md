@@ -4449,6 +4449,22 @@ La siguiente tabla presenta las User Stories y Technical Stories asignadas al Sp
 | US35 | Utilizar la plataforma en diferentes idiomas | T4-22 | Completar traducciones ES/EN | Agregar los mensajes en español e inglés del dashboard, las notificaciones y los flujos migrados. | 4 | `poluxbinPe` | Done |
 | US30 | Visualizar propuesta de valor | T4-23 | Convertir la Landing Page a HTML, CSS y JavaScript | Reemplazar los componentes Vue por HTML, CSS y JavaScript estándar, conservando el diseño y el contenido bilingüe. | 8 | `V8Z5` | Done |
 
+#### Seguimiento y resultados del Sprint Backlog 4
+
+Las 23 tareas planificadas para el Sprint 4 se encuentran en estado Done, ya que sus cambios fueron integrados en la rama `main` de los repositorios correspondientes mediante los Pull Requests de la organización.
+
+| Status | Cantidad de tareas | Porcentaje |
+|---|---:|---:|
+| To-Do | 0 | 0 % |
+| In-Progress | 0 | 0 % |
+| To-Review | 0 | 0 % |
+| Done | 23 | 100 % |
+| **Total** | **23** | **100 %** |
+
+La estimación total de las tareas es de 164 horas. Con este Sprint se cierran las Technical Stories TS11 y TS16, que permanecían en To-Do al finalizar el Sprint 3, y se incorpora TS17 para el pago de suscripciones.
+
+Las integraciones de SendGrid, Stripe y Google Maps se encuentran desactivadas por defecto y se habilitan mediante variables de entorno del backend, de modo que el entorno local funciona sin credenciales externas. Stripe se utiliza únicamente en modo de prueba.
+
 ## 5.3. Validation Interviews.
 ### 5.3.1. Diseño de Entrevistas.
 
