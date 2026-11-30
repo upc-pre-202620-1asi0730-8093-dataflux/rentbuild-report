@@ -1436,7 +1436,7 @@ El Product Backlog contiene las User Stories y Technical Stories identificadas p
 | 60 | US42 | User Story | Consultar bandeja unificada de notificaciones | Como usuario, quiero consultar una bandeja unificada de notificaciones para revisar en un solo lugar los avisos generados por los diferentes módulos de RentBuild. | — |
 | 61 | TS11 | Technical Story | Enviar notificaciones transaccionales mediante SendGrid | Como desarrollador, quiero integrar SendGrid como servicio externo de correo transaccional para enviar notificaciones generadas por los diferentes módulos de RentBuild. | 5 |
 | 62 | EP01 | Epic | Gestión de usuarios y acceso | Gestiona el registro, acceso, perfil y recuperación de acceso de los usuarios de RentBuild. | — |
-| 63 | US01 | User Story | Registro de usuario | Como usuario, quiero registrarme en MaquiGest para poder acceder a las funcionalidades de la plataforma. | 5 |
+| 63 | US01 | User Story | Registro de usuario | Como usuario, quiero registrarme en RentBuild para poder acceder a las funcionalidades de la plataforma. | 5 |
 | 64 | US02 | User Story | Inicio de sesión | Como usuario, quiero iniciar sesión para acceder de forma segura a mi cuenta. | 3 |
 | 65 | US03 | User Story | Gestionar perfil | Como usuario, quiero gestionar mi perfil para mantener actualizada mi información. | 3 |
 | 66 | US04 | User Story | Recuperar contraseña | Como usuario, quiero recuperar mi contraseña para volver a acceder a mi cuenta en caso de olvidarla. | 3 |
@@ -2462,7 +2462,7 @@ El Frontend General Components Diagram presenta la organización general de la S
 Los mecanismos de layout y routing de la aplicación permiten coordinar la navegación hacia IAM, Profiles, Inventory, Rentals, Maintenance y Subscriptions. Asimismo, Shared Frontend proporciona capacidades reutilizables de interfaz y servicios transversales, mientras que la infraestructura del frontend permite la comunicación con la RentBuild Backend API.
 
 <p align="center">
-  <img src="./assets/plantuml/chapter-4/c4/component/frontend/RentBuild-frontend-general-component-diagram.png"
+  <img src="./assets/plantuml/chapter-4/c4/component/frontend/rentbuild-frontend-general-component-diagram.png"
        alt="RentBuild Frontend General Components Diagram"
        width="95%">
 </p>
@@ -2476,7 +2476,7 @@ La Presentation Layer administra las vistas y las interacciones relacionadas con
 IAM también proporciona información de la cuenta autenticada a otros contextos del frontend y utiliza las capacidades compartidas proporcionadas por Shared Frontend.
 
 <p align="center">
-  <img src="./assets/plantuml/chapter-4/c4/component/frontend/RentBuild-frontend-iam-component-diagram.png"
+  <img src="./assets/plantuml/chapter-4/c4/component/frontend/rentbuild-frontend-iam-component-diagram.png"
        alt="RentBuild IAM Frontend Components Diagram"
        width="90%">
 </p>
@@ -2507,7 +2507,7 @@ La Presentation Layer contiene las vistas y formularios asociados con los perfil
 Este bounded context también utiliza la información de la cuenta autenticada proporcionada por IAM y las capacidades comunes proporcionadas por Shared Frontend.
 
 <p align="center">
-  <img src="./assets/plantuml/chapter-4/c4/component/frontend/RentBuild-frontend-profiles-component-diagram.png"
+  <img src="./assets/plantuml/chapter-4/c4/component/frontend/rentbuild-frontend-profiles-component-diagram.png"
        alt="RentBuild Profiles Frontend Components Diagram"
        width="90%">
 </p>
@@ -2535,7 +2535,7 @@ El bounded context Inventory del frontend administra el catálogo de maquinaria,
 Su Application Layer coordina los flujos relacionados con la gestión y consulta del inventario, comunicándose con las capas Domain e Infrastructure. Inventory también proporciona información sobre maquinaria y disponibilidad requerida por Rentals y coordina con Maintenance los cambios relacionados con el estado de los equipos.
 
 <p align="center">
-  <img src="./assets/plantuml/chapter-4/c4/component/frontend/maquigest-frontend-inventory-component-diagram.png"
+  <img src="./assets/plantuml/chapter-4/c4/component/frontend/rentbuild-frontend-inventory-component-diagram.png"
        alt="RentBuild Inventory Frontend Components Diagram"
        width="90%">
 </p>
@@ -2563,7 +2563,7 @@ El bounded context Rentals del frontend soporta la interacción correspondiente 
 Este contexto utiliza la información de los equipos y su disponibilidad proporcionada por Inventory, así como la información de empresas y participantes administrada por Profiles. Su Infrastructure Layer se encarga de la comunicación con los endpoints de Rentals expuestos por el backend.
 
 <p align="center">
-  <img src="./assets/plantuml/chapter-4/c4/component/frontend/maquigest-frontend-rentals-component-diagram.png"
+  <img src="./assets/plantuml/chapter-4/c4/component/frontend/rentbuild-frontend-rentals-component-diagram.png"
        alt="RentBuild Rentals Frontend Components Diagram"
        width="90%">
 </p>
@@ -2591,7 +2591,7 @@ El bounded context Maintenance del frontend administra las programaciones de man
 Este contexto colabora con Inventory para reflejar cambios en el estado y disponibilidad de los equipos, y con Rentals cuando una incidencia o actividad de mantenimiento afecta a una maquinaria asociada con un alquiler activo.
 
 <p align="center">
-  <img src="./assets/plantuml/chapter-4/c4/component/frontend/maquigest-frontend-maintenance-component-diagram.png"
+  <img src="./assets/plantuml/chapter-4/c4/component/frontend/rentbuild-frontend-maintenance-component-diagram.png"
        alt="RentBuild Maintenance Frontend Components Diagram"
        width="90%">
 </p>
@@ -2619,7 +2619,7 @@ El bounded context Subscriptions del frontend administra los planes disponibles,
 Este contexto utiliza IAM para identificar la cuenta autenticada y Profiles para obtener la información de la empresa asociada con la suscripción. Su Infrastructure Layer se comunica con los servicios correspondientes de Subscriptions disponibles en el backend.
 
 <p align="center">
-  <img src="./assets/plantuml/chapter-4/c4/component/frontend/maquigest-frontend-subscriptions-component-diagram.png"
+  <img src="./assets/plantuml/chapter-4/c4/component/frontend/rentbuild-frontend-subscriptions-component-diagram.png"
        alt="RentBuild Subscriptions Frontend Components Diagram"
        width="90%">
 </p>
@@ -2653,7 +2653,7 @@ Por su parte, la Infrastructure Layer proporciona mecanismos técnicos compartid
 De esta manera, Shared Frontend evita duplicar capacidades técnicas y visuales comunes dentro de los bounded contexts y mantiene dichas responsabilidades separadas de los conceptos específicos del dominio.
 
 <p align="center">
-  <img src="./assets/plantuml/chapter-4/c4/component/frontend/maquigest-frontend-shared-component-diagram.png"
+  <img src="./assets/plantuml/chapter-4/c4/component/frontend/rentbuild-frontend-shared-component-diagram.png"
        alt="RentBuild Shared Frontend Components Diagram"
        width="90%">
 </p>
@@ -2667,7 +2667,7 @@ El contenedor backend está organizado alrededor de seis bounded contexts de neg
 La Single Page Application desarrollada con Angular aparece fuera del límite del backend debido a que actúa como cliente de los servicios REST expuestos por la aplicación. De igual manera, la base de datos MySQL se representa fuera del límite de componentes del backend como el contenedor encargado de la persistencia de la información.
 
 <p align="center">
-  <img src="./assets/plantuml/chapter-4/c4/component/backend/maquigest-backend-general-component-diagram.png"
+  <img src="./assets/plantuml/chapter-4/c4/component/backend/rentbuild-backend-general-component-diagram.png"
        alt="RentBuild Backend General Components Diagram"
        width="95%">
 </p>
@@ -2681,7 +2681,7 @@ La Interfaces Layer expone los endpoints REST relacionados con autenticación, r
 Las capacidades relacionadas con seguridad son proporcionadas mediante mecanismos como Spring Security, codificación de contraseñas y autenticación basada en tokens. Además, este contexto puede comunicarse con el servicio externo de correo transaccional para soportar operaciones como recuperación de contraseña y notificaciones relacionadas con la cuenta.
 
 <p align="center">
-  <img src="./assets/plantuml/chapter-4/c4/component/backend/maquigest-backend-iam-component-diagram.png"
+  <img src="./assets/plantuml/chapter-4/c4/component/backend/rentbuild-backend-iam-component-diagram.png"
        alt="RentBuild IAM Backend Component Diagram"
        width="90%">
 </p>
@@ -2695,7 +2695,7 @@ La Interfaces Layer expone los endpoints REST relacionados con perfiles. La Appl
 La Domain Layer contiene los conceptos y reglas de negocio relacionados con los perfiles, mientras que la Infrastructure Layer proporciona las implementaciones de repositorios y mecanismos de persistencia. Profiles también colabora con IAM para identificar la cuenta autenticada asociada con cada perfil.
 
 <p align="center">
-  <img src="./assets/plantuml/chapter-4/c4/component/backend/maquigest-backend-profiles-component-diagram.png"
+  <img src="./assets/plantuml/chapter-4/c4/component/backend/rentbuild-backend-profiles-component-diagram.png"
        alt="RentBuild Profiles Backend Component Diagram"
        width="90%">
 </p>
@@ -2711,7 +2711,7 @@ La Domain Layer contiene los conceptos y reglas de negocio asociados con los equ
 Rentals utiliza Inventory para validar la disponibilidad de la maquinaria, mientras que Maintenance interactúa con este contexto cuando las actividades de mantenimiento modifican el estado operativo o la disponibilidad de los equipos.
 
 <p align="center">
-  <img src="./assets/plantuml/chapter-4/c4/component/backend/maquigest-backend-inventory-component-diagram.png"
+  <img src="./assets/plantuml/chapter-4/c4/component/backend/rentbuild-backend-inventory-component-diagram.png"
        alt="RentBuild Inventory Backend Component Diagram"
        width="90%">
 </p>
@@ -2725,7 +2725,7 @@ La Interfaces Layer expone las operaciones REST requeridas por el frontend. La A
 La Infrastructure Layer proporciona las implementaciones necesarias para la persistencia. Rentals colabora con Inventory para verificar la disponibilidad de la maquinaria y con Profiles para obtener la información de las empresas y participantes involucrados en las operaciones de alquiler.
 
 <p align="center">
-  <img src="./assets/plantuml/chapter-4/c4/component/backend/maquigest-backend-rentals-component-diagram.png"
+  <img src="./assets/plantuml/chapter-4/c4/component/backend/rentbuild-backend-rentals-component-diagram.png"
        alt="RentBuild Rentals Backend Component Diagram"
        width="90%">
 </p>
@@ -2741,7 +2741,7 @@ La Domain Layer contiene los conceptos y reglas de negocio relacionados con el m
 Maintenance colabora con Inventory para actualizar el estado y disponibilidad de la maquinaria y con Rentals cuando una actividad de mantenimiento o incidencia afecta a un equipo asociado con un alquiler activo.
 
 <p align="center">
-  <img src="./assets/plantuml/chapter-4/c4/component/backend/maquigest-backend-maintenance-component-diagram.png"
+  <img src="./assets/plantuml/chapter-4/c4/component/backend/rentbuild-backend-maintenance-component-diagram.png"
        alt="RentBuild Maintenance Backend Component Diagram"
        width="90%">
 </p>
@@ -2757,7 +2757,7 @@ La Domain Layer contiene los conceptos y reglas de negocio correspondientes a la
 Este bounded context utiliza IAM para identificar la cuenta autenticada y Profiles para asociar la suscripción con la información de la empresa. Asimismo, un Payment Connector integra el contexto con Stripe para realizar el procesamiento de los pagos correspondientes a las suscripciones.
 
 <p align="center">
-  <img src="./assets/plantuml/chapter-4/c4/component/backend/maquigest-backend-subscriptions-component-diagram.png"
+  <img src="./assets/plantuml/chapter-4/c4/component/backend/rentbuild-backend-subscriptions-component-diagram.png"
        alt="RentBuild Subscriptions Backend Component Diagram"
        width="90%">
 </p>
@@ -2766,381 +2766,576 @@ Este bounded context utiliza IAM para identificar la cuenta autenticada y Profil
 
 ### 4.7.1. Class Diagrams
 
+Los diagramas de clases de RentBuild presentan la estructura interna de los Bounded Contexts de la plataforma, siguiendo los principios de Domain-Driven Design (DDD), Clean Architecture y separación de responsabilidades.
+
+Para facilitar su comprensión, los diagramas se organizan en cuatro capas: Domain, Application, Infrastructure e Interfaces. Cada capa cuenta con una vista general y, cuando corresponde, diagramas complementarios que detallan agregados, dependencias entre paquetes y componentes específicos de implementación.
+
 ## Inventory
+
 ### A. Domain Layer
 
-![Class Diagram — Inventory](./assets/md-images-chapter4/inventory-domain.png)
+![Class Diagram — Inventory Domain](./assets/md-images-chapter4/inventory-domain.png)
 
-Explicación del Proceso:
-La capa de dominio contiene el agregado raíz Equipment, el cual encapsula la lógica pura de la maquinaria. Equipment se relaciona con EquipmentCategory para su clasificación, utiliza el Value Object RentalRate para definir costos y gestiona bloques de indisponibilidad mediante AvailabilityBlock y DateRange.
+**Explicación del Proceso:** Representa el dominio de Inventory mediante el agregado `Equipment`, sus entidades, Value Objects, eventos y contratos de repositorio.
 
-Conexión de la Capa:
-Las entidades del dominio declaran los puertos de persistencia (interfaces EquipmentRepository y EquipmentCategoryRepository). Estas interfaces pertenecen al dominio para cumplir con el principio de Inversión de Dependencias (DIP).
+**Conexión de la Capa:** Representa los agregados Equipment y Notification, las entidades, Value Objects, eventos y contratos de repositorio que definen las reglas de negocio de Inventory.
+
+#### A.1. Equipment Aggregate
+
+![Class Diagram — Inventory Domain Equipment Aggregate](./assets/md-images-chapter4/inventory-domain-equipment-agreggate.png)
+
+**Descripción:** Detalla el agregado Equipment, sus Value Objects, estados operativos, reglas de disponibilidad y acontecimientos de creación y cambio de estado.
+
+#### A.2. Notification Aggregate
+
+![Class Diagram — Inventory Domain Notification Aggregate](./assets/md-images-chapter4/inventory-domain-notification-aggregate.png)
+
+**Descripción:** Representa el agregado Notification, sus identificadores, tipos de acontecimientos, estados de lectura y restricciones de consistencia.
 
 ### B. Application Layer
 
-![Class Diagram — Inventory](./assets/md-images-chapter4/inventory-application.png)
+![Class Diagram — Inventory Application](./assets/md-images-chapter4/inventory-application.png)
 
-Explicación del Proceso:
-Contiene la clase InventoryApplicationService, responsable de coordinar los casos de uso como el registro de maquinaria (RegisterEquipmentCommand) y la verificación de disponibilidad para constructoras.
+**Explicación del Proceso:** Presenta los servicios de comandos y consultas que coordinan la gestión de equipos, categorías y disponibilidad.
 
-Conexión de la Capa:
-InventoryApplicationService recibe llamadas desde la capa de Interfaces e interactúa directamente con el dominio invocando los métodos declarados en EquipmentRepository.
+**Conexión de la Capa:** Presenta los servicios de comandos y consultas, los contratos publicados y los event handlers responsables de coordinar las operaciones de inventario y notificaciones.
 
 ### C. Infrastructure Layer
 
-![Class Diagram — Inventory](./assets/md-images-chapter4/inventory-infrastructure.png)
+![Class Diagram — Inventory Infrastructure](./assets/md-images-chapter4/inventory-infrastructure.png)
 
-Explicación del Proceso:
-Implementa el acceso a datos mediante Spring Data JPA (EquipmentRepositoryImpl y EquipmentCategoryRepositoryImpl).
+**Explicación del Proceso:** Presenta los principales componentes de persistencia, adaptadores e integración utilizados por Inventory.
 
-Conexión de la Capa:
-Se conecta con la Capa de Dominio mediante una relación de Realización/Implementación de las interfaces de repositorio (EquipmentRepository), traduciendo los Value Objects del dominio a tablas de MySQL.
+**Conexión de la Capa:** Representa los adaptadores, entidades JPA, repositorios, assemblers y converters utilizados para persistir equipos, categorías y notificaciones.
+
+#### C.1. Infrastructure Packages
+
+![Class Diagram — Inventory Infrastructure Packages](./assets/md-images-chapter4/inventory-infrastructure-packages.png)
+
+**Descripción:** Presenta la organización de los paquetes de persistencia y sus dependencias con los contratos y modelos de las capas internas.
+
+#### C.2. Infrastructure Persistence
+
+![Class Diagram — Inventory Infrastructure Persistence](./assets/md-images-chapter4/inventory-infrastructure-persistence.png)
+
+**Descripción:** Detalla el almacenamiento de equipos, disponibilidad, categorías y notificaciones, manteniendo la separación entre los modelos de dominio y persistencia.
 
 ### D. Interfaces Layer
 
-![Class Diagram — Inventory](./assets/md-images-chapter4/inventory-interfaces.png)
+![Class Diagram — Inventory Interfaces](./assets/md-images-chapter4/inventory-interfaces.png)
 
-Explicación del Proceso:
-A través de InventoryController, expone los endpoints HTTP REST que reciben las solicitudes JSON del cliente Web Angular.
+**Explicación del Proceso:** Presenta los controladores REST, recursos, transformadores y contratos de integración del contexto.
 
-Conexión de la Capa:
-Transforma las peticiones HTTP en objetos Command (ej. RegisterEquipmentCommand) y los envía a InventoryApplicationService.
+**Conexión de la Capa:** Representa los controladores REST, recursos, transformadores, políticas de autorización y contratos publicados de Inventory.
+
+#### D.1. Interfaces Packages
+
+![Class Diagram — Inventory Interfaces Packages](./assets/md-images-chapter4/inventory-interfaces-packages.png)
+
+**Descripción:** Presenta las dependencias entre los paquetes REST, recursos, transformadores, seguridad y servicios de aplicación.
+
+#### D.2. Interfaces REST
+
+![Class Diagram — Inventory Interfaces REST](./assets/md-images-chapter4/inventory-interfaces-rest.png)
+
+**Descripción:** Detalla los recursos y operaciones HTTP utilizados para administrar maquinaria, consultar disponibilidad y gestionar las notificaciones del usuario autenticado.
+
+#### D.3. Interfaces ACL
+
+![Class Diagram — Inventory Interfaces ACL](./assets/md-images-chapter4/inventory-interfaces-acl.png)
+
+**Descripción:** Presenta los contratos de integración publicados por Inventory para facilitar la comunicación con otros Bounded Contexts.
 
 ## Rentals
-### A. Domain Layer
-
-![Class Diagram — Rentals](./assets/md-images-chapter4/rentals-domain.png)
-
-Explicación del Proceso:
-Nace con el agregado RentalRequest en estado PENDING. Al aprobarse, genera la entidad RentalContract, que a su vez se compone de las entidades de seguimiento Delivery y EquipmentReturn.
-
-Conexión de la Capa:
-Declara los repositorios del dominio (RentalRequestRepository, RentalContractRepository, EquipmentReturnRepository, DeliveryRepository) y el puerto de integración InventoryAvailabilityPort para validar disponibilidad.
-
-### B. Application Layer
-
-![Class Diagram — Rentals](./assets/md-images-chapter4/rentals-application.png)
-
-Explicación del Proceso:
-RentalApplicationService orquesta las transacciones operativas: responder solicitudes (acceptRequest), registrar la entrega física en obra (registerDelivery) y procesar la devolución del equipo (registerReturn).
-
-Conexión de la Capa:
-Conecta las peticiones de interfaz con el dominio utilizando los repositorios e invocando el adaptador de disponibilidad hacia el contexto de Inventory.
-
-### C. Infrastructure Layer
-
-![Class Diagram — Rentals](./assets/md-images-chapter4/rentals-infrastructure.png)
-
-Explicación del Proceso:
-Proporciona las clases concretas que implementan los repositorios JPA e incluye el adaptador InventoryAvailabilityAdapter.
-
-Conexión de la Capa:
-Implementa las interfaces definidas en la capa de aplicación/dominio para realizar consultas en la base de datos MySQL.
-
-### D. Interfaces Layer
-
-![Class Diagram — Rentals](./assets/md-images-chapter4/rentals-interfaces.png)
-
-Explicación del Proceso:
-RentalsController gestiona las rutas REST para la creación y cambio de estado de los alquileres.
-
-Conexión de la Capa:
-Invoca los métodos expuestos por RentalApplicationService mapeando las respuestas a objetos DTO Response.
-
-#### Maintenance
 
 ### A. Domain Layer
 
+![Class Diagram — Rentals Domain](./assets/md-images-chapter4/rentals-domain.png)
 
-![Class Diagram — Maintenance](./assets/md-images-chapter4/maintenance-domain.png)
+**Explicación del Proceso:** Representa los agregados `RentalRequest` y `Rental`, las entidades `Delivery` y `EquipmentReturn`, sus Value Objects, eventos y repositorios.
 
+**Conexión de la Capa:** Representa los agregados RentalRequest, Rental y Notification, sus entidades, Value Objects, eventos y contratos de persistencia.
 
-Explicación del Proceso:
+#### A.1. Rental Aggregate
 
-Agrupa los agregados Incident (reportes de fallas) y MaintenanceRecord
-(reparaciones preventivas y correctivas).
+![Class Diagram — Rentals Domain Rental Aggregate](./assets/md-images-chapter4/rentals-domain-rental-agreggate.png)
 
+**Descripción:** Detalla el agregado Rental, sus identificadores, periodo, estados operativos y eventos asociados a la entrega y devolución de maquinaria.
 
-Conexión de la Capa:
+#### A.2. RentalRequest Aggregate
 
-Un Incident en estado no resuelto se relaciona con un MaintenanceRecord.
-Declara la interfaz EquipmentStatusPort para notificar al contexto de
-inventario cuando una máquina entra a taller.
+![Class Diagram — Rentals Domain RentalRequest Aggregate](./assets/md-images-chapter4/rentals-domain-rental-request-agreggate.png)
 
+**Descripción:** Representa las solicitudes de alquiler, sus Value Objects, restricciones de disponibilidad, transiciones de estado y eventos de creación, aprobación y rechazo.
+
+#### A.3. Notification Aggregate
+
+![Class Diagram — Rentals Domain Notification Aggregate](./assets/md-images-chapter4/rentals-domain-notification-aggregate.png)
+
+**Descripción:** Detalla el agregado Notification, sus identificadores, tipos de acontecimientos, estados de lectura y reglas de envío de correo transaccional.
 
 ### B. Application Layer
 
+![Class Diagram — Rentals Application](./assets/md-images-chapter4/rentals-application.png)
 
-![Class Diagram — Maintenance](./assets/md-images-chapter4/maintenance-application.png)
+**Explicación del Proceso:** Representa los servicios y ejecutores transaccionales que coordinan solicitudes, alquileres, entregas y devoluciones.
 
-
-Explicación del Proceso:
-
-MaintenanceApplicationService ejecuta los comandos de reporte de averías
-(reportIncident), programación de mantenimientos (scheduleMaintenance) y cierre
-técnico (completeMaintenance).
-
-
-Conexión de la Capa:
-
-Llama a los repositorios de mantenimiento e informa a través de
-EquipmentStatusPort para cambiar el estado de la máquina a UNDER_MAINTENANCE.
-
+**Conexión de la Capa:** Presenta los servicios de comandos y consultas, ejecutores transaccionales, puertos y event handlers responsables del ciclo de alquiler, las notificaciones y la consulta geográfica.
 
 ### C. Infrastructure Layer
 
+![Class Diagram — Rentals Infrastructure](./assets/md-images-chapter4/rentals-infrastructure.png)
 
-![Class Diagram — Maintenance](./assets/md-images-chapter4/maintenance-infrastructure.png)
+**Explicación del Proceso:** Presenta los componentes de persistencia JPA, adaptadores ACL y mecanismos de publicación de eventos.
 
+**Conexión de la Capa:** Representa los adaptadores de persistencia, las Anti-Corruption Layers y los mecanismos de integración con IAM, Inventory, Subscriptions y Google Maps.
 
-Explicación del Proceso:
+#### C.1. Infrastructure Packages
 
-Contiene IncidentRepositoryImpl, MaintenanceRecordRepositoryImpl y el adaptador
-InventoryEquipmentStatusAdapter.
+![Class Diagram — Rentals Infrastructure Packages](./assets/md-images-chapter4/rentals-infrastructure-packages.png)
 
+**Descripción:** Presenta la organización de los paquetes de persistencia, integración, conversión y geocodificación, junto con sus dependencias hacia los contratos internos.
 
-Conexión de la Capa:
+#### C.2. Infrastructure Persistence
 
-Conecta las llamadas de actualización de estado hacia la base de datos e
-interactúa con el módulo de inventario.
+![Class Diagram — Rentals Infrastructure Persistence](./assets/md-images-chapter4/rentals-infrastructure-persistence.png)
 
+**Descripción:** Detalla las entidades JPA, repositorios, assemblers y converters utilizados para persistir solicitudes, alquileres, entregas, devoluciones y notificaciones.
 
 ### D. Interfaces Layer
 
+![Class Diagram — Rentals Interfaces](./assets/md-images-chapter4/rentals-interfaces.png)
 
-![Class Diagram — Maintenance](./assets/md-images-chapter4/maintenance-interfaces.png)
+**Explicación del Proceso:** Presenta los controladores REST, recursos, transformadores, contratos de integración y componentes de autorización del contexto.
 
+**Conexión de la Capa:** Representa los controladores REST, recursos, transformadores, políticas de autorización y contratos publicados del contexto Rentals.
 
-Explicación del Proceso:
+#### D.1. Interfaces Packages
 
-MaintenanceController mapea los endpoints de gestión de taller técnico.
+![Class Diagram — Rentals Interfaces Packages](./assets/md-images-chapter4/rentals-interfaces-packages.png)
 
+**Descripción:** Presenta la organización y las dependencias de los paquetes REST, seguridad, recursos, transformadores y servicios de aplicación.
 
-Conexión de la Capa:
+#### D.2. Interfaces REST
 
-Envía las acciones del cliente Web a MaintenanceApplicationService.
+![Class Diagram — Rentals Interfaces REST](./assets/md-images-chapter4/rentals-interfaces-rest.png)
 
-#### Subscription
+**Descripción:** Detalla los contratos HTTP utilizados para gestionar el ciclo de alquiler, consultar notificaciones y obtener ubicaciones geográficas.
+
+#### D.3. Interfaces Security
+
+![Class Diagram — Rentals Interfaces Security](./assets/md-images-chapter4/rentals-interfaces-security.png)
+
+**Descripción:** Representa la autorización de actores, los eventos de integración y los mecanismos transaccionales de generación de notificaciones y envío de correos electrónicos.
+
+## Maintenance
 
 ### A. Domain Layer
 
+![Class Diagram — Maintenance Domain](./assets/md-images-chapter4/maintenance-domain.png)
 
-![Class Diagram — Subscription](./assets/md-images-chapter4/subscription-domain.png)
+**Explicación del Proceso:** Representa los agregados `Incident` y `Maintenance`, la entidad `MaintenanceActivity`, sus Value Objects, eventos y repositorios.
 
+**Conexión de la Capa:** Representa los agregados Incident, Maintenance y Notification, sus entidades, Value Objects, eventos y contratos de persistencia.
 
-Explicación del Proceso:
+#### A.1. Incident Aggregate
 
-Contiene el plan de suscripción SubscriptionPlan y la suscripción del usuario
-UserSubscription vinculada mediante el Value Object DateRange. (Asegurarse de
-conectar el Enum BillingCycle con una línea hacia SubscriptionPlan y utilizar
-el tipo de dato Boolean para autoRenew).
+![Class Diagram — Maintenance Domain Incident Aggregate](./assets/md-images-chapter4/maintenance-domain-incident-agreggate.png)
 
+**Descripción:** Detalla el modelo de dominio de los incidentes, sus restricciones de alquiler, estados, línea temporal y acontecimientos de notificación.
 
-Conexión de la Capa:
+#### A.2. Maintenance Aggregate
 
-Declara las interfaces UserSubscriptionRepository, SubscriptionPlanRepository y
-el puerto de pasarela de pago PaymentConnector.
+![Class Diagram — Maintenance Domain Maintenance Aggregate](./assets/md-images-chapter4/maintenance-domain-maintenance-agreggate.png)
 
+**Descripción:** Representa el modelo de dominio del mantenimiento, sus estados, técnicos, Value Objects, costos conceptuales y eventos asociados.
+
+#### A.3. Notification Aggregate
+
+![Class Diagram — Maintenance Domain Notification Aggregate](./assets/md-images-chapter4/maintenance-domain-notification-aggregate.png)
+
+**Descripción:** Detalla las notificaciones de incidentes y mantenimiento, sus identificadores, tipos, estados de lectura y mecanismos de deduplicación.
 
 ### B. Application Layer
 
+![Class Diagram — Maintenance Application](./assets/md-images-chapter4/maintenance-application.png)
 
-![Class Diagram — Subscription](./assets/md-images-chapter4/subscription-application.png)
+**Explicación del Proceso:** Presenta los servicios, ejecutores transaccionales y puertos que coordinan las operaciones de incidentes y mantenimientos.
 
+**Conexión de la Capa:** Presenta los servicios de comandos y consultas, ejecutores transaccionales, puertos y event handlers del contexto Maintenance.
 
-Explicación del Proceso:
+#### B.1. Application Commands
 
-SubscriptionApplicationService coordina la selección de planes y la facturación
-recurrente de los usuarios.
+![Class Diagram — Maintenance Application Commands](./assets/md-images-chapter4/maintenance-application-commands.png)
 
+**Descripción:** Representa los comandos y servicios responsables de gestionar incidentes, mantenimientos, reactivaciones y notificaciones.
 
-Conexión de la Capa:
+#### B.2. Application Queries
 
-Utiliza los repositorios de dominio y delega el cobro al puerto
-PaymentConnector.
+![Class Diagram — Maintenance Application Queries](./assets/md-images-chapter4/maintenance-application-queries.png)
 
+**Descripción:** Detalla los servicios de consulta de incidentes, mantenimientos, actividades, historial de maquinaria y notificaciones.
 
 ### C. Infrastructure Layer
 
+![Class Diagram — Maintenance Infrastructure](./assets/md-images-chapter4/maintenance-infrastructure.png)
 
-![Class Diagram — Subscription](./assets/md-images-chapter4/subscription-infrastructure.png)
+**Explicación del Proceso:** Representa los componentes de persistencia, integración y publicación de eventos del contexto.
 
+**Conexión de la Capa:** Representa los adaptadores de persistencia, Anti-Corruption Layers y mecanismos de publicación de eventos del contexto.
 
-Explicación del Proceso:
+#### C.1. Infrastructure Packages
 
-Contiene las implementaciones JPA y el adaptador externo
-StripePaymentConnector.
+![Class Diagram — Maintenance Infrastructure Packages](./assets/md-images-chapter4/maintenance-infrastructure-packages.png)
 
+**Descripción:** Presenta la organización y las dependencias de los paquetes de persistencia, conversión e integración.
 
-Conexión de la Capa:
+#### C.2. Infrastructure Persistence
 
-Realiza la integración de pagos con servicios de terceros y persiste el estado
-de la suscripción.
+![Class Diagram — Maintenance Infrastructure Persistence](./assets/md-images-chapter4/maintenance-infrastructure-persistence.png)
 
+**Descripción:** Detalla las entidades JPA, repositorios, assemblers y converters utilizados para persistir incidentes, mantenimientos, actividades y notificaciones.
+
+#### C.3. Infrastructure ACL
+
+![Class Diagram — Maintenance Infrastructure ACL](./assets/md-images-chapter4/maintenance-infrastructure-acl.png)
+
+**Descripción:** Detalla los adaptadores que integran Maintenance con Inventory, Rentals y Subscriptions mediante contratos publicados.
+
+#### C.4. Infrastructure Events
+
+![Class Diagram — Maintenance Infrastructure Events](./assets/md-images-chapter4/maintenance-infrastructure-events.png)
+
+**Descripción:** Representa los componentes encargados de gestionar la publicación y propagación de eventos relacionados con el mantenimiento.
 
 ### D. Interfaces Layer
 
+![Class Diagram — Maintenance Interfaces](./assets/md-images-chapter4/maintenance-interfaces.png)
 
-![Class Diagram — Subscription](./assets/md-images-chapter4/subscription-interfaces.png)
+**Explicación del Proceso:** Presenta los controladores REST, recursos, transformadores, manejo de errores y eventos del contexto.
 
+**Conexión de la Capa:** Representa los controladores REST, recursos, transformadores, políticas de autorización y eventos publicados del contexto.
 
-Explicación del Proceso:
+#### D.1. Interfaces Packages
 
-SubscriptionController expone las llamadas de selección, cambio o cancelación
-de planes.
+![Class Diagram — Maintenance Interfaces Packages](./assets/md-images-chapter4/maintenance-interfaces-packages.png)
 
+**Descripción:** Presenta la organización y las dependencias de los paquetes REST, seguridad, recursos, transformadores y servicios de aplicación.
 
-Conexión de la Capa:
+#### D.2. Interfaces REST
 
-Envía las peticiones REST a SubscriptionApplicationService.
+![Class Diagram — Maintenance Interfaces REST](./assets/md-images-chapter4/maintenance-interfaces-rest.png)
 
-#### IAM
+**Descripción:** Detalla los contratos HTTP utilizados para gestionar incidentes, mantenimientos, historial de maquinaria y notificaciones.
+
+#### D.3. Interfaces Events
+
+![Class Diagram — Maintenance Interfaces Events](./assets/md-images-chapter4/maintenance-interfaces-events.png)
+
+**Descripción:** Detalla la transformación de acontecimientos de dominio en eventos de integración y la generación transaccional de notificaciones internas.
+
+## Subscription
 
 ### A. Domain Layer
 
+![Class Diagram — Subscription Domain](./assets/md-images-chapter4/subscription-domain.png)
 
-![Class Diagram — IAM](./assets/md-images-chapter4/iam-domain.png)
+**Explicación del Proceso:** Representa los agregados SubscriptionPlan y UserSubscription, junto con sus Value Objects, eventos y contratos de repositorio.
 
+**Conexión de la Capa:** Representa los agregados SubscriptionPlan, UserSubscription, SubscriptionCheckout y Notification, sus Value Objects, enumeraciones, eventos de dominio y contratos de persistencia.
 
-Explicación del Proceso:
+#### A.1. SubscriptionPlan Aggregate
 
-La entidad raíz User se compone del Value Object Credentials (correo y hash de
-contraseña) y gestiona los permisos con UserRole. (Verificar que UserRole y
-UserStatus estén conectados explícitamente a User).
+![Class Diagram — Subscription Domain SubscriptionPlan Aggregate](./assets/md-images-chapter4/subscription-domain-subscription-plan-agreggate.png)
 
+**Descripción:** Detalla la estructura de los planes de suscripción, sus precios, ciclos de facturación, beneficios, estados y Value Objects asociados.
 
-Conexión de la Capa:
+#### A.2. UserSubscription Aggregate
 
-Declara UserRepository para la búsqueda y registro seguro de cuentas.
+![Class Diagram — Subscription Domain UserSubscription Aggregate](./assets/md-images-chapter4/subscription-domain-user-subscription-agreggate.png)
 
+**Descripción:** Representa el ciclo de vida de las suscripciones, sus periodos de vigencia, estados, reglas de dominio y eventos de activación y cancelación.
+
+#### A.3. SubscriptionCheckout Aggregate
+
+![Class Diagram — Subscription Domain SubscriptionCheckout Aggregate](./assets/md-images-chapter4/subscription-domain-checkout-aggregate.png)
+
+**Descripción:** Representa el agregado SubscriptionCheckout, encargado de gestionar las sesiones de pago mediante Stripe, incluyendo sus identificadores, importes, vencimientos, estados y reglas de confirmación de pagos.
+
+#### A.4. Notification Aggregate
+
+![Class Diagram — Subscription Domain Notification Aggregate](./assets/md-images-chapter4/subscription-domain-notification-aggregate.png)
+
+**Descripción:** Representa el agregado Notification, encargado de gestionar las notificaciones asociadas a la activación y cancelación de suscripciones, incluyendo sus Value Objects, estados de lectura, reglas de dominio y mecanismos de deduplicación.
 
 ### B. Application Layer
 
+![Class Diagram — Subscription Application](./assets/md-images-chapter4/subscription-application.png)
 
-![Class Diagram — IAM](./assets/md-images-chapter4/iam-application.png)
+**Explicación del Proceso:** Presenta los servicios de comandos y consultas, puertos de integración y modelos de lectura utilizados para gestionar suscripciones.
 
+**Conexión de la Capa:** Presenta los servicios de comandos y consultas, puertos, ejecutores transaccionales y event handlers utilizados para gestionar suscripciones, checkout y notificaciones.
 
-Explicación del Proceso:
+#### B.1. Application Packages
 
-AuthenticationService ejecuta la lógica de autenticación, generación de tokens
-SessionToken y validación de credenciales.
+![Class Diagram — Subscription Application Packages](./assets/md-images-chapter4/subscription-application-packages.png)
 
-
-Conexión de la Capa:
-
-Consulta UserRepository para validar el correo y la contraseña cifrada.
-
+**Descripción:** Representa la organización y las dependencias entre los paquetes de aplicación, servicios de comandos y consultas, puertos de integración y procesamiento de eventos.
 
 ### C. Infrastructure Layer
 
+![Class Diagram — Subscription Infrastructure](./assets/md-images-chapter4/subscription-infrastructure.png)
 
-![Class Diagram — IAM](./assets/md-images-chapter4/iam-infrastructure.png)
+**Explicación del Proceso:** Presenta la persistencia JPA, inicialización de planes y adaptadores de integración con IAM.
 
+**Conexión de la Capa:** Presenta los adaptadores de persistencia, mecanismos de publicación de eventos, inicialización de planes e integraciones con IAM y Stripe.
 
-Explicación del Proceso:
+#### C.1. Infrastructure Packages
 
-UserRepositoryImpl implementa la persistencia de los usuarios mediante JPA.
+![Class Diagram — Subscription Infrastructure Packages](./assets/md-images-chapter4/subscription-infrastructure-packages.png)
 
+**Descripción:** Representa la organización y las dependencias entre los paquetes de persistencia, conversión de Value Objects, inicialización de datos e integración externa.
 
-Conexión de la Capa:
+#### C.2. Infrastructure Persistence
 
-Conecta las operaciones de la aplicación con la tabla de usuarios en la base de
-datos.
+![Class Diagram — Subscription Infrastructure Persistence](./assets/md-images-chapter4/subscription-infrastructure-persistence.png)
 
+**Descripción:** Detalla las entidades JPA, repositorios, assemblers, converters y adaptadores utilizados para persistir planes, suscripciones, checkout y notificaciones.
 
 ### D. Interfaces Layer
 
+![Class Diagram — Subscription Interfaces](./assets/md-images-chapter4/subscription-interfaces.png)
 
-![Class Diagram — IAM](./assets/md-images-chapter4/iam-interfaces.png)
+**Explicación del Proceso:** Presenta los controladores REST, recursos, transformadores y contratos publicados por Subscriptions.
 
+**Conexión de la Capa:** Representa los controladores REST, recursos, transformadores, políticas de autorización y contratos publicados por Subscriptions.
 
-Explicación del Proceso:
+#### D.1. Interfaces Packages
 
-IAMController maneja los endpoints de /register, /login y /logout.  
+![Class Diagram — Subscription Interfaces Packages](./assets/md-images-chapter4/subscription-interfaces-packages.png)
 
+**Descripción:** Presenta la organización y las dependencias entre los paquetes REST, seguridad, recursos, transformadores y servicios de aplicación.
 
-Conexión de la Capa:
+#### D.2. Interfaces REST
 
-Recibe RegisterUserCommand o LoginCommand y los procesa con
-AuthenticationService.
+![Class Diagram — Subscription Interfaces REST](./assets/md-images-chapter4/subscription-interfaces-rest.png)
 
-#### Profiles
+**Descripción:** Detalla los contratos HTTP, recursos y mecanismos de autorización utilizados para consultar planes, gestionar suscripciones, procesar checkout y administrar notificaciones.
+
+## IAM
 
 ### A. Domain Layer
 
+![Class Diagram — IAM Domain](./assets/md-images-chapter4/iam-domain.png)
 
-![Class Diagram — Profiles](./assets/md-images-chapter4/profiles-domain.png)
+**Explicación del Proceso:** Representa los agregados User, EmailVerification, PasswordRecovery y Notification, la entidad Role, sus Value Objects, enumeraciones, eventos y contratos de persistencia.
 
+**Conexión de la Capa:** Domain encapsula las reglas de identidad, usuarios, roles, verificación de correo electrónico, recuperación de contraseña y notificaciones, manteniendo su independencia respecto a las tecnologías de autenticación y persistencia.
 
-Explicación del Proceso:
+#### A.1. User Aggregate
 
-CompanyProfile almacena los datos de la organización e integra el Value Object
-Address con coordenadas geográficas GeoCoordinates para la localización.
-ProviderProfile extiende el perfil para las empresas de alquiler con métricas
-de reputación. (Conectar los Enums CompanyType directamente con la entidad).
+![Class Diagram — IAM Domain User Aggregate](./assets/md-images-chapter4/iam-domain-user-aggregate.png)
 
+**Descripción:** Detalla el agregado User, sus credenciales, roles, estados, operaciones de verificación, actualización de contraseña y eventos de registro.
 
-Conexión de la Capa:
+#### A.2. EmailVerification Aggregate
 
-Declara CompanyProfileRepository y ProviderProfileRepository.
+![Class Diagram — IAM Domain EmailVerification Aggregate](./assets/md-images-chapter4/iam-domain-email-verification-aggregate.png)
 
+**Descripción:** Representa el agregado EmailVerification, encargado de gestionar la verificación de correo electrónico mediante tokens, periodos de vigencia, reglas de reemisión y consumo único.
+
+#### A.3. PasswordRecovery Aggregate
+
+![Class Diagram — IAM Domain PasswordRecovery Aggregate](./assets/md-images-chapter4/iam-domain-password-recovery-aggregate.png)
+
+**Descripción:** Representa el agregado PasswordRecovery, encargado de gestionar la recuperación de contraseñas mediante tokens seguros, periodos de vigencia y reglas de validación y consumo.
+
+#### A.4. Notification Aggregate
+
+![Class Diagram — IAM Domain Notification Aggregate](./assets/md-images-chapter4/iam-domain-notification-aggregate.png)
+
+**Descripción:** Representa el agregado Notification, encargado de gestionar las notificaciones de registro de cuentas, sus identificadores, estados de lectura, Value Objects y mecanismos de deduplicación.
 
 ### B. Application Layer
 
+![Class Diagram — IAM Application](./assets/md-images-chapter4/iam-application.png)
 
-![Class Diagram — Profiles](./assets/md-images-chapter4/profiles-application.png)
+**Explicación del Proceso:** Presenta los servicios de comandos y consultas, puertos, ejecutores transaccionales y event handlers utilizados para gestionar identidad, autenticación, verificación, recuperación de contraseña y notificaciones.
 
-
-Explicación del Proceso:
-
-ProfileApplicationService orquesta la creación y actualización de perfiles de
-empresa y de proveedores.
-
-
-Conexión de la Capa:
-
-Transforma los datos enviados por la interfaz e invoca a los repositorios de
-dominio.
-
+**Conexión de la Capa:** Application coordina los casos de uso de identidad y acceso mediante servicios de comandos y consultas, ejecutores transaccionales, eventos y contratos de integración.
 
 ### C. Infrastructure Layer
 
+![Class Diagram — IAM Infrastructure](./assets/md-images-chapter4/iam-infrastructure.png)
 
-![Class Diagram — Profiles](./assets/md-images-chapter4/profiles-infrastructure.png)
+**Conexión de la Capa:** Infrastructure implementa los mecanismos de autenticación, codificación de contraseñas, generación de tokens, persistencia de información y comunicación con el servicio de correo electrónico.
 
+**Conexión de la Capa:** Infrastructure implementa los mecanismos necesarios para autenticar usuarios y persistir información de identidad.
 
-Explicación del Proceso:
+#### C.1. Infrastructure Packages
 
-Implementa los repositorios de perfiles con JPA.
+![Class Diagram — IAM Infrastructure Packages](./assets/md-images-chapter4/iam-infrastructure-packages.png)
 
+**Descripción:** Representa la organización y las dependencias de los paquetes de autenticación, persistencia, conversión de Value Objects e integración externa.
 
-Conexión de la Capa:
+#### C.2. Infrastructure Persistence
 
-Guarda la información de las empresas en la base de datos.
+![Class Diagram — IAM Infrastructure Persistence](./assets/md-images-chapter4/iam-infrastructure-persistence.png)
 
+**Descripción:** Detalla las entidades JPA, repositorios, assemblers, converters y adaptadores utilizados para persistir usuarios, roles, verificaciones, recuperaciones y notificaciones.
+
+#### C.3. Infrastructure Authentication
+
+![Class Diagram — IAM Infrastructure Authentication](./assets/md-images-chapter4/iam-infrastructure-authentication.png)
+
+**Descripción:** Presenta los componentes de Spring Security, JWT y BCrypt utilizados para autenticar usuarios, validar credenciales y controlar el acceso según el estado de las cuentas.
 
 ### D. Interfaces Layer
 
+![Class Diagram — IAM Interfaces](./assets/md-images-chapter4/iam-interfaces.png)
 
-![Class Diagram — Profiles](./assets/md-images-chapter4/profiles-interfaces.png)
+**Explicación del Proceso:** Presenta los controladores REST, recursos, transformadores y contratos de integración publicados por IAM.
 
+**Conexión de la Capa:** Interfaces expone las funcionalidades de identidad y acceso mediante controladores REST y contratos publicados, manteniendo encapsulado el modelo interno del Bounded Context.
 
-Explicación del Proceso:
+#### D.1. Interfaces Packages
 
-ProfilesController gestiona los endpoints REST de lectura y actualización de
-perfiles.
+![Class Diagram — IAM Interfaces Packages](./assets/md-images-chapter4/iam-interfaces-packages.png)
 
+**Descripción:** Representa la organización y las dependencias de los paquetes REST, recursos, transformadores, servicios de aplicación y contratos de integración.
 
-Conexión de la Capa:
+#### D.2. Interfaces REST
 
-Pasa los Comandos DTO a ProfileApplicationService.
+![Class Diagram — IAM Interfaces REST](./assets/md-images-chapter4/iam-interfaces-rest.png)
+
+**Descripción:** Detalla los contratos HTTP utilizados para el registro, autenticación, consulta de identidad, verificación de correo, recuperación de contraseña y gestión de notificaciones.
+
+#### D.3. Interfaces ACL
+
+![Class Diagram — IAM Interfaces ACL](./assets/md-images-chapter4/iam-interfaces-acl.png)
+
+**Descripción:** Presenta los contratos publicados por IAM para proporcionar información de identidad, directorio empresarial y elegibilidad de suscriptores a otros Bounded Contexts.
+
+## Profiles
+
+### A. Domain Layer
+
+![Class Diagram — Profiles Domain](./assets/md-images-chapter4/profiles-domain.png)
+
+**Explicación del Proceso:** Representa los agregados CompanyProfile y Notification, sus Value Objects, enumeraciones, eventos de dominio y contratos de persistencia.
+
+**Conexión de la Capa:** Domain encapsula las reglas de negocio relacionadas con la identidad empresarial, información de contacto, ubicación geográfica y gestión de notificaciones, manteniendo su independencia respecto a la persistencia y los mecanismos de integración.
+
+#### A.1. CompanyProfile Aggregate
+
+![Class Diagram — Profiles Domain CompanyProfile Aggregate](./assets/md-images-chapter4/profiles-domain-company-profile-aggregate.png)
+
+**Descripción:** Detalla el agregado CompanyProfile, sus atributos de identidad empresarial, información de contacto, ubicación geográfica, Value Objects y eventos asociados a la creación y actualización de perfiles.
+
+#### A.2. Notification Aggregate
+
+![Class Diagram — Profiles Domain Notification Aggregate](./assets/md-images-chapter4/profiles-domain-notification-aggregate.png)
+
+**Descripción:** Representa el agregado Notification, encargado de gestionar las notificaciones de creación y actualización de perfiles empresariales, incluyendo sus identificadores, estados de lectura, Value Objects y mecanismos de deduplicación.
+
+### B. Application Layer
+
+![Class Diagram — Profiles Application](./assets/md-images-chapter4/profiles-application.png)
+
+**Explicación del Proceso:** Presenta los servicios de comandos y consultas, ejecutores transaccionales, puertos de integración y event handlers que coordinan la creación, actualización, consulta y aprovisionamiento de perfiles empresariales, así como la gestión de notificaciones.
+
+**Conexión de la Capa:** Application coordina los casos de uso de Profiles mediante los contratos del dominio y los puertos de integración con IAM, gestionando las operaciones transaccionales y el procesamiento de eventos.
+
+### C. Infrastructure Layer
+
+![Class Diagram — Profiles Infrastructure](./assets/md-images-chapter4/profiles-infrastructure.png)
+
+**Explicación del Proceso:** Presenta los adaptadores de persistencia JPA, assemblers, converters, mecanismos de publicación de eventos, integración con IAM y reconciliación automática de perfiles empresariales.
+
+**Conexión de la Capa:** Infrastructure implementa los contratos de persistencia e integración, proporcionando acceso a la base de datos y comunicación con otros Bounded Contexts, sin acoplar las reglas del dominio a las tecnologías utilizadas.
+
+#### C.1. Infrastructure Packages
+
+![Class Diagram — Profiles Infrastructure Packages](./assets/md-images-chapter4/profiles-infrastructure-packages.png)
+
+**Descripción:** Representa la organización y las dependencias de los paquetes de persistencia, adaptación de repositorios, conversión de Value Objects, reconciliación de perfiles e integración con IAM.
+
+#### C.2. Infrastructure Persistence
+
+![Class Diagram — Profiles Infrastructure Persistence](./assets/md-images-chapter4/profiles-infrastructure-persistence.png)
+
+**Descripción:** Detalla las entidades JPA, repositorios, assemblers, embeddables, converters y adaptadores utilizados para almacenar perfiles empresariales y notificaciones, manteniendo la separación entre el modelo de dominio y el modelo de persistencia.
+
+#### C.3. Infrastructure Integration
+
+![Class Diagram — Profiles Infrastructure Integration](./assets/md-images-chapter4/profiles-infrastructure-integration.png)
+
+**Descripción:** Presenta los adaptadores y componentes responsables de obtener información de identidad empresarial mediante los contratos publicados por IAM, aprovisionar perfiles y publicar eventos de integración.
+
+### D. Interfaces Layer
+
+![Class Diagram — Profiles Interfaces](./assets/md-images-chapter4/profiles-interfaces.png)
+
+**Explicación del Proceso:** Presenta los controladores REST, recursos, transformadores, políticas de autorización y eventos de integración utilizados para gestionar perfiles empresariales y notificaciones.
+
+**Conexión de la Capa:** Interfaces comunica las solicitudes externas con los servicios de aplicación mediante contratos HTTP, mecanismos de transformación y políticas de autorización que garantizan el acceso correspondiente a los perfiles y notificaciones.
+
+#### D.1. Interfaces Packages
+
+![Class Diagram — Profiles Interfaces Packages](./assets/md-images-chapter4/profiles-interfaces-package.png)
+
+**Descripción:** Representa la organización y las dependencias entre los paquetes REST, recursos, transformadores, seguridad, servicios de aplicación y eventos de integración.
+
+#### D.2. Interfaces REST
+
+![Class Diagram — Profiles Interfaces REST](./assets/md-images-chapter4/profiles-interfaces-rest.png)
+
+**Descripción:** Detalla los controladores, contratos HTTP, recursos y transformadores utilizados para crear, consultar y actualizar perfiles empresariales, así como consultar y marcar notificaciones como leídas.
+
+#### D.3. Interfaces Events
+
+![Class Diagram — Profiles Interfaces Events](./assets/md-images-chapter4/profiles-interfaces-events.png)
+
+**Descripción:** Presenta los eventos de creación y actualización de perfiles empresariales, los event handlers responsables de generar notificaciones internas y los mecanismos de publicación de eventos de integración posteriores a la confirmación de las transacciones.
 
 ## 4.8. Database Design
 
 ### 4.8.1. Database Diagrams
 
-![Database Diagram — Subscription](./assets/md-images-chapter4/database-diagram1.png)
+#### General Database Diagram
+![General Database Diagram](./assets/md-images-chapter4/database-diagram.jfif)
+
+Presenta la estructura general de la base de datos de RentBuild, destacando las tablas y las relaciones entre sus contextos delimitados.
+
+#### Inventory Database Diagram
+![Database Diagram — Inventory](./assets/md-images-chapter4/inventory-database.jfif)
+
+Describe la persistencia de equipos, categorías y bloques de disponibilidad, incluidas sus relaciones.
+
+#### Rentals Database Diagram
+![Database Diagram — Rentals](./assets/md-images-chapter4/rentals-database.jfif)
+
+Solicitudes de alquiler de modelos, alquileres, entregas, devoluciones y mecanismos de control de concurrencia empleados a lo largo del ciclo de vida del alquiler.
+
+#### Maintenance Database Diagram
+![Database Diagram — Maintenance](./assets/md-images-chapter4/maintenance-database.jfif)
+
+Representa incidentes de mantenimiento, registros de mantenimiento y actividades utilizadas para realizar el seguimiento del mantenimiento de los equipos.
+
+#### Subscription Database Diagram
+![Database Diagram — Subscription](./assets/md-images-chapter4/subscription-database.jfif)
+
+Solicitudes de alquiler de modelos, alquileres, entregas, devoluciones y mecanismos de control de concurrencia empleados a lo largo del ciclo de vida del alquiler.
+
+#### IAM Database Diagram
+![Database Diagram — IAM](./assets/md-images-chapter4/iam-database.jfif)
+
+Ilustra la persistencia de usuarios, roles y sus asociaciones para la gestión de identidades y accesos.
+
+#### Profiles Database Diagram
+![Database Diagram — Profiles](./assets/md-images-chapter4/profiles-database.jfif)
+
+Representa la información del perfil de la empresa, incluidos los datos de contacto y los atributos de dirección integrados.
 
 # Capítulo V: Product Implementation, Validation & Deployment
 
@@ -3954,13 +4149,13 @@ Los principales repositorios relacionados con el desarrollo técnico del Sprint 
 
 **Backend — RentBuild Platform**
 
-https://github.com/upc-pre-202620-1asi0729-7750-dataflux/maquigest-platform
+https://github.com/upc-pre-202620-1asi0729-7750-dataflux/rentBuild-platform
 
 Contiene los servicios REST, la lógica de negocio, los modelos de dominio, los repositorios de persistencia, la configuración de seguridad y la documentación OpenAPI.
 
 **Frontend — RentBuild WebApp**
 
-https://github.com/upc-pre-202620-1asi0729-7750-dataflux/maquigest-webapp
+https://github.com/upc-pre-202620-1asi0729-7750-dataflux/rentBuild-webapp
 
 Contiene la aplicación Angular, sus componentes de interfaz, servicios HTTP, navegación y adaptadores para consumir los recursos proporcionados por el backend.
 
@@ -4090,7 +4285,7 @@ A continuación, se describen los escenarios que forman parte de la revisión de
 
 1. **Landing Page y Acceso a la Plataforma:** Desde el sitio público de RentBuild, los visitantes pueden consultar la propuesta de valor y hacer clic en el botón *"Ir a la aplicación"* para redirigirse al portal de autenticación.
 
-![Landing Page MaquiGest](assets/md-images-chapter5/execution1.png)
+![Landing Page RentBuild](assets/md-images-chapter5/execution1.png)
 
 2. **Registro e inicio de sesión:** un usuario puede registrar una cuenta empresarial, iniciar sesión y recibir un token JWT para acceder a los recursos protegidos.
    ![Registro](assets/md-images-chapter5/singIn.png)
