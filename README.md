@@ -4733,6 +4733,12 @@ La actividad de commits del Sprint 4 se concentró en dos momentos. El 14 y 15 d
 
 > **Pendiente:** agregar las capturas de la página Insights > Commits de cada repositorio.
 
+##### Conclusiones del Sprint 4
+
+El Sprint 4 cerró el ciclo de desarrollo de RentBuild. Los tres productos digitales cuentan con su versión final en la rama `main` de los repositorios de la organización, y se completaron las historias que permanecían pendientes: la bandeja unificada de notificaciones de los seis Bounded Contexts, el envío de correos transaccionales, la verificación de correo, el restablecimiento de contraseña, el pago de suscripciones en modo de prueba con Stripe y la búsqueda geográfica para alquileres activos.
+
+Como aspectos a mejorar, el equipo identificó la necesidad de publicar el backend en un entorno accesible de forma pública, conservar las pruebas automatizadas en la rama principal y distribuir los cambios de integración en commits más pequeños para facilitar su revisión.
+
 ## 5.3. Validation Interviews.
 ### 5.3.1. Diseño de Entrevistas.
 
