@@ -4512,6 +4512,27 @@ La siguiente tabla presenta una selección representativa de los commits del bac
 | rentbuild-platform | develop | [c6a730a](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/c6a730a) | chore(platform): remove automated test project | Sin cuerpo de commit. | 28/11/2026 |
 | rentbuild-platform | main | [6907258](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/6907258) | Merge pull request #8 from upc-pre-202620-1asi0730-8093-dataflux/develop | Sin cuerpo de commit. | 29/11/2026 |
 
+#### Git Commit Evidence — rentbuild-webapp
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
+|---|---|---|---|---|---|
+| rentbuild-webapp | feature/vue-iam-base | [bb30a91](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/commit/bb30a91) | feat(iam): add password recovery service | Sin cuerpo de commit. | 14/11/2026 |
+| rentbuild-webapp | feature/vue-iam-base | [c44d61c](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/commit/c44d61c) | feat(iam): add password recovery view | Sin cuerpo de commit. | 14/11/2026 |
+| rentbuild-webapp | feature/vue-iam-base | [f2267d2](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/commit/f2267d2) | feat(shared): update error handling enabled base type | Sin cuerpo de commit. | 14/11/2026 |
+| rentbuild-webapp | feature/vue-inventory-rentals | [9e84e2d](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/commit/9e84e2d) | feat(inventory): add equipment availability endpoint | Sin cuerpo de commit. | 15/11/2026 |
+| rentbuild-webapp | feature/vue-inventory-rentals | [45de682](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/commit/45de682) | feat(rentals): add delivery and return date policy for Lima | Sin cuerpo de commit. | 15/11/2026 |
+| rentbuild-webapp | feature/vue-inventory-rentals | [f23536a](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/commit/f23536a) | feat(rentals): add rental request rescheduling policy | Sin cuerpo de commit. | 15/11/2026 |
+| rentbuild-webapp | feature/vue-inventory-rentals | [e801566](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/commit/e801566) | feat(rentals): allow rescheduling pending requests | Sin cuerpo de commit. | 15/11/2026 |
+| rentbuild-webapp | feature/vue-integration-dashboard | [336931b](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/commit/336931b) | feat(subscriptions): add confirmed subscription cancellation | Sin cuerpo de commit. | 15/11/2026 |
+| rentbuild-webapp | feature/vue-integration-dashboard | [8e5947d](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/commit/8e5947d) | feat(shared): add operational summary to dashboard view | Sin cuerpo de commit. | 15/11/2026 |
+| rentbuild-webapp | feature/vue-integration-dashboard | [15b5129](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/commit/15b5129) | feat(i18n): add spanish messages for dashboard and migrated flows | Sin cuerpo de commit. | 15/11/2026 |
+| rentbuild-webapp | feature/vue-integration-dashboard | [e527d3c](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/commit/e527d3c) | docs: add angular to vue migration notes | Sin cuerpo de commit. | 15/11/2026 |
+| rentbuild-webapp | feature/maintenance | [3f64fc7](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/commit/3f64fc7) | docs(webapp): add equipment-history.store.js | Sin cuerpo de commit. | 15/11/2026 |
+| rentbuild-webapp | feature/maintenance | [4f43ce6](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/commit/4f43ce6) | docs(webapp): add EquipmentHistory.vue | Sin cuerpo de commit. | 15/11/2026 |
+| rentbuild-webapp | develop | [2cfb09b](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/commit/2cfb09b) | feat(webapp): add notifications, checkout and account flows | Sin cuerpo de commit. Incorpora la campana de notificaciones, la verificación de correo, el restablecimiento de contraseña, el checkout de Stripe y la búsqueda de direcciones. | 28/11/2026 |
+| rentbuild-webapp | develop | [be4935c](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/commit/be4935c) | chore(webapp): remove automated test tooling | Sin cuerpo de commit. | 28/11/2026 |
+| rentbuild-webapp | main | [7528399](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/commit/7528399) | Merge pull request #24 from upc-pre-202620-1asi0730-8093-dataflux/develop | Sin cuerpo de commit. | 29/11/2026 |
+
 ## 5.3. Validation Interviews.
 ### 5.3.1. Diseño de Entrevistas.
 
