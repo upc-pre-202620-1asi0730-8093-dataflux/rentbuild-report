@@ -4704,6 +4704,29 @@ Invoke-RestMethod http://127.0.0.1:5080/health
 
 > **Pendiente:** agregar capturas de los paneles de Vercel de la Web Application y la Landing Page con el estado Ready.
 
+#### 5.2.4.8. Team Collaboration Insights during Sprint
+
+Durante el Sprint 4, los cinco integrantes participaron en la implementación de los productos de RentBuild. El trabajo se distribuyó por Bounded Context en el backend y por módulo en la Web Application, de modo que cada integrante desarrolló en su propia rama `feature/*` y sus cambios se integraron en `develop` mediante Pull Requests antes de promoverse a `main`.
+
+En `rentbuild-platform`, Miroslav desarrolló IAM y los elementos compartidos del dominio; Luis, Inventory y Subscriptions; Bruno, Rentals y Maintenance; Deiby, la persistencia, los datos iniciales y las pruebas; y Marlon, la base inicial del repositorio, las notificaciones, las integraciones externas y la configuración Docker. En `rentbuild-webapp`, el equipo migró los módulos a Vue con la misma distribución y Marlon incorporó la bandeja de notificaciones, el checkout y los flujos de cuenta. En `rentbuild-website`, Marlon convirtió la Landing Page a HTML, CSS y JavaScript.
+
+##### GitHub Contributors
+
+La siguiente tabla resume los commits de desarrollo registrados desde el 13/11/2026 hasta el cierre del Sprint 4 en los repositorios `rentbuild-platform` y `rentbuild-webapp`. No se consideran los commits de merge.
+
+| Team Member | GitHub Username | rentbuild-platform | rentbuild-webapp | Total |
+| :--- | :--- | ---: | ---: | ---: |
+| Cisneros Salas, Luis Angel | `LuisCS03` | 36 | 17 | 53 |
+| Viza Quispe, Marlon Packard | `V8Z5` | 5 | 3 | 8 |
+| Manosalva Tovar, Miroslav Oscar | `Miroa123` | 46 | 11 | 57 |
+| Montalvo Vásquez, Bruno Rodrigo | `TartaroZ` | 54 | 18 | 72 |
+| Vargas Manchinelli, Deiby Juan | `poluxbinPe` | 9 | 9 | 18 |
+| **Total** | | **150** | **58** | **208** |
+
+El número de commits no refleja por sí solo el volumen de trabajo: los commits `eb407b6` y `2cfb09b` de Marlon agrupan 47 y 37 archivos respectivamente, mientras que otros integrantes registraron un commit por archivo.
+
+> **Pendiente:** agregar las capturas de la página Insights > Contributors de cada repositorio.
+
 ## 5.3. Validation Interviews.
 ### 5.3.1. Diseño de Entrevistas.
 
