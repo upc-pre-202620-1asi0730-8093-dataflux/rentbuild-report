@@ -4435,6 +4435,19 @@ La siguiente tabla presenta las User Stories y Technical Stories asignadas al Sp
 | US42 | Consultar bandeja unificada de notificaciones | T4-08 | Exponer bandejas privadas en la API | Implementar los endpoints de consulta y de lectura idempotente de notificaciones por bandeja. | 5 | `V8Z5` | Done |
 | US42 | Consultar bandeja unificada de notificaciones | T4-09 | Implementar campana de notificaciones | Componer las seis bandejas en un componente con contador de no leídas, actualización periódica y accesibilidad por teclado. | 8 | `V8Z5` | Done |
 | TS11 | Enviar notificaciones transaccionales mediante SendGrid | T4-10 | Integrar SendGrid y SMTP | Configurar el envío de correos mediante la API de SendGrid o un servidor SMTP, según la configuración del backend. | 6 | `V8Z5` | Done |
+| US01 | Registro de usuario | T4-11 | Implementar verificación de correo | Emitir un token de un solo uso con expiración de 30 minutos y exponer el reenvío y la verificación del correo. | 6 | `V8Z5` | Done |
+| US04 | Recuperar contraseña | T4-12 | Implementar recuperación y restablecimiento | Desarrollar el envío del correo de recuperación y las vistas de recuperación y restablecimiento de contraseña. | 6 | `Miroa123` | Done |
+| TS17 | Integrar pagos de suscripciones mediante Stripe | T4-13 | Implementar checkout de Stripe | Crear la sesión de pago, confirmarla en el backend y procesar el webhook antes de activar el plan. | 10 | `V8Z5` | Done |
+| TS17 | Integrar pagos de suscripciones mediante Stripe | T4-14 | Integrar checkout en la vista de planes | Iniciar el pago desde la vista de planes y reconciliar el resultado al regresar de Stripe. | 5 | `V8Z5` | Done |
+| TS16 | Integrar servicios de mapas para entregas y devoluciones | T4-15 | Integrar búsqueda geográfica | Consultar una dirección de referencia mediante Google Geocoding, validando la participación del usuario en el alquiler. | 6 | `V8Z5` | Done |
+| TS01 | Exponer API REST de RentBuild | T4-16 | Reconstruir IAM y Shared en .NET | Implementar agregados, repositorios, servicios y fachadas de IAM y los elementos compartidos del dominio. | 12 | `Miroa123` | Done |
+| TS01 | Exponer API REST de RentBuild | T4-17 | Reconstruir Inventory y Subscriptions en .NET | Implementar agregados, contratos, servicios, adaptadores ACL y controladores de Inventory y Subscriptions. | 14 | `LuisCS03` | Done |
+| TS01 | Exponer API REST de RentBuild | T4-18 | Reconstruir Rentals y Maintenance en .NET | Implementar agregados, repositorios, servicios, adaptadores ACL y controladores de Rentals y Maintenance. | 14 | `TartaroZ` | Done |
+| TS12 | Persistir información del dominio | T4-19 | Configurar MySQL y datos iniciales | Configurar la persistencia con Entity Framework Core, el esquema MySQL y la carga inicial de categorías y planes. | 8 | `poluxbinPe` | Done |
+| TS12 | Persistir información del dominio | T4-20 | Configurar contenedores Docker | Crear el Dockerfile multi-etapa del API, los archivos Compose y los scripts de inicialización. | 6 | `V8Z5` | Done |
+| US34 | Utilizar la plataforma desde dispositivos de diferentes tamaños | T4-21 | Migrar la Web Application a Vue | Migrar las vistas de IAM, Inventory, Rentals, Maintenance, Subscriptions y el dashboard a Vue y JavaScript. | 16 | `LuisCS03`, `Miroa123`, `TartaroZ`, `poluxbinPe` | Done |
+| US35 | Utilizar la plataforma en diferentes idiomas | T4-22 | Completar traducciones ES/EN | Agregar los mensajes en español e inglés del dashboard, las notificaciones y los flujos migrados. | 4 | `poluxbinPe` | Done |
+| US30 | Visualizar propuesta de valor | T4-23 | Convertir la Landing Page a HTML, CSS y JavaScript | Reemplazar los componentes Vue por HTML, CSS y JavaScript estándar, conservando el diseño y el contenido bilingüe. | 8 | `V8Z5` | Done |
 
 ## 5.3. Validation Interviews.
 ### 5.3.1. Diseño de Entrevistas.
