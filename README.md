@@ -4485,6 +4485,33 @@ El trabajo se organizó en ramas `feature/*` por Bounded Context, que se integra
 - `rentbuild-webapp`: `feature/vue-inventory-rentals` (PR #19), `feature/vue-integration-dashboard` (PR #20), `feature/vue-iam-base` (PR #21), `feature/maintenance` (PR #22) y las promociones de `develop` a `main` (PR #23 y #24).
 - `rentbuild-website`: `feature/html-css-javascript` (PR #3) y la promoción de `develop` a `main` (PR #4).
 
+#### Git Commit Evidence — rentbuild-platform
+
+La siguiente tabla presenta una selección representativa de los commits del backend durante el Sprint 4. Los mensajes se mantienen en su idioma original para preservar la trazabilidad con GitHub.
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
+|---|---|---|---|---|---|
+| rentbuild-platform | main | [62f7db9](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/62f7db9) | chore: initial commit. | Sin cuerpo de commit. | 15/11/2026 |
+| rentbuild-platform | feature/integration | [ae2181d](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/ae2181d) | build: add entity framework core, openapi, bcrypt, jwt, and mediator packages. | Sin cuerpo de commit. | 15/11/2026 |
+| rentbuild-platform | feature/ddd-iam-profiles | [498266d](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/498266d) | feat(shared): add Aggregate Root | Sin cuerpo de commit. | 15/11/2026 |
+| rentbuild-platform | feature/ddd-iam-profiles | [68dd5a2](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/68dd5a2) | feat(Iam): add User aggregate | Sin cuerpo de commit. | 15/11/2026 |
+| rentbuild-platform | feature/ddd-iam-profiles | [bac92b0](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/bac92b0) | feat(Iam): add Smtp Recovery Mail Sender | Sin cuerpo de commit. | 15/11/2026 |
+| rentbuild-platform | feature/inventory-subscriptions | [69d0242](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/69d0242) | feat(inventory): add equipment aggregate | Sin cuerpo de commit. | 15/11/2026 |
+| rentbuild-platform | feature/inventory-subscriptions | [d5055fb](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/d5055fb) | feat(inventory): add equipment controller | Sin cuerpo de commit. | 15/11/2026 |
+| rentbuild-platform | feature/inventory-subscriptions | [1539874](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/1539874) | feat(subscriptions): implement plan change and cancellation | Sin cuerpo de commit. | 15/11/2026 |
+| rentbuild-platform | feature/inventory-subscriptions | [2750f75](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/2750f75) | feat(subscriptions): add subscriptions controller | Sin cuerpo de commit. | 15/11/2026 |
+| rentbuild-platform | feature/rentals | [e27ed34](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/e27ed34) | rentals(platform): add RentalRequest.cs | Sin cuerpo de commit. | 15/11/2026 |
+| rentbuild-platform | feature/rentals | [1b5b723](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/1b5b723) | rentals(platform): add RentalInventoryAclAdapter.cs | Sin cuerpo de commit. | 15/11/2026 |
+| rentbuild-platform | feature/rentals | [ea59062](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/ea59062) | rentals(platform): add RentalRequestsController.cs | Sin cuerpo de commit. | 15/11/2026 |
+| rentbuild-platform | develop | [f1deac3](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/f1deac3) | maintenance(platform): add MaintenanceInventoryAclAdapter.cs | Sin cuerpo de commit. | 15/11/2026 |
+| rentbuild-platform | develop | [f2254e5](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/f2254e5) | maintenance(platform): add MaintenancesController.cs | Sin cuerpo de commit. | 15/11/2026 |
+| rentbuild-platform | feature/integration | [48e6b04](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/48e6b04) | feat(persistence): add database seeder for categories and plans | Sin cuerpo de commit. | 15/11/2026 |
+| rentbuild-platform | feature/integration | [187785e](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/187785e) | test(architecture): enforce bounded context dependency rules | Sin cuerpo de commit. | 15/11/2026 |
+| rentbuild-platform | feature/integration | [8b30c0b](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/8b30c0b) | chore(infra): add mysql compose configuration | Sin cuerpo de commit. | 15/11/2026 |
+| rentbuild-platform | develop | [eb407b6](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/eb407b6) | feat(platform): add notifications, integrations and Docker setup | Sin cuerpo de commit. Incorpora 47 archivos: notificaciones, verificación de correo, SendGrid/SMTP, Stripe, búsqueda geográfica y Docker. | 28/11/2026 |
+| rentbuild-platform | develop | [c6a730a](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/c6a730a) | chore(platform): remove automated test project | Sin cuerpo de commit. | 28/11/2026 |
+| rentbuild-platform | main | [6907258](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/6907258) | Merge pull request #8 from upc-pre-202620-1asi0730-8093-dataflux/develop | Sin cuerpo de commit. | 29/11/2026 |
+
 ## 5.3. Validation Interviews.
 ### 5.3.1. Diseño de Entrevistas.
 
