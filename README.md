@@ -4650,6 +4650,37 @@ Accept-Language: es
 |---|---|---|---|---|
 | GET | `/api/v1/capabilities` | Sin parámetros. Acceso anónimo. | `200 OK` con los indicadores de verificación de correo, Stripe y mapas. | Consultar las integraciones habilitadas. |
 
+**Verificación de correo (IAM).**
+
+| HTTP Method | Endpoint | Parameters / Request | Response | Descripción |
+|---|---|---|---|---|
+| POST | `/api/v1/authentication/resend-email-verification` | Correo de la cuenta. | `200 OK`. Se puede solicitar un nuevo enlace cada 60 segundos. | Reenviar el enlace de verificación. |
+| POST | `/api/v1/authentication/verify-email` | Token de verificación y contraseña de registro. | `200 OK` si el token es válido; el token es de un solo uso y expira a los 30 minutos. | Verificar el correo de la cuenta. |
+
+**Checkout de suscripciones (Subscriptions).**
+
+| HTTP Method | Endpoint | Parameters / Request | Response | Descripción |
+|---|---|---|---|---|
+| POST | `/api/v1/subscription-checkouts` | `planId` en el cuerpo. Requiere JWT. | `200 OK` con la referencia del checkout y la URL de Stripe Checkout. | Iniciar el pago de un plan. |
+| POST | `/api/v1/subscription-checkouts/{reference}/confirm` | `reference` (ruta). Requiere JWT. | `200 OK` con el estado del checkout; activa la suscripción una sola vez tras confirmar el pago con Stripe. | Confirmar el pago al regresar de Stripe. |
+| POST | `/api/v1/subscription-checkouts/webhook` | Evento firmado de Stripe (máximo 64 KB). Acceso anónimo validado por firma. | `200 OK` al procesar los eventos de sesión completada, expirada o pago asíncrono exitoso. | Recibir los eventos de Stripe. |
+
+**Ubicación de alquileres (Rentals).**
+
+| HTTP Method | Endpoint | Parameters / Request | Response | Descripción |
+|---|---|---|---|---|
+| GET | `/api/v1/rentals/{rentalId}/locations` | `rentalId` (ruta), `address` (query). Requiere JWT. | `200 OK` con la dirección de referencia, sus coordenadas y un enlace a Google Maps. No almacena ubicaciones. | Buscar una dirección para un alquiler en el que participa el usuario. |
+
+> **Pendiente:** agregar capturas de la referencia de la API en Scalar con la ejecución de `GET /api/v1/capabilities` y `GET /api/v1/{inbox}-notifications` usando datos de prueba.
+
+#### Evidencia de desarrollo de la documentación
+
+| Repository | Commit Id | Commit Message | Descripción |
+|---|---|---|---|
+| rentbuild-platform | [ae2181d](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/ae2181d) | `build: add entity framework core, openapi, bcrypt, jwt, and mediator packages.` | Incorporación de los paquetes de OpenAPI. |
+| rentbuild-platform | [cb62152](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/cb62152) | `docs: add rest contracts and ddd references` | Documentación de los contratos REST. |
+| rentbuild-platform | [eb407b6](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/eb407b6) | `feat(platform): add notifications, integrations and Docker setup` | Endpoints de notificaciones, capacidades, verificación, checkout y ubicaciones. |
+
 ## 5.3. Validation Interviews.
 ### 5.3.1. Diseño de Entrevistas.
 
