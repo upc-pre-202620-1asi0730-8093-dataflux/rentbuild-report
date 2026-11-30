@@ -4727,6 +4727,12 @@ El número de commits no refleja por sí solo el volumen de trabajo: los commits
 
 > **Pendiente:** agregar las capturas de la página Insights > Contributors de cada repositorio.
 
+##### Commit Activity
+
+La actividad de commits del Sprint 4 se concentró en dos momentos. El 14 y 15 de noviembre de 2026 se reconstruyó el backend en .NET por Bounded Context, se migró la Web Application a Vue y se convirtió la Landing Page, integrando las ramas `feature/*` en `develop` y `main` en esas mismas fechas. El 28 de noviembre de 2026 se incorporaron las notificaciones, las integraciones externas y la configuración Docker, y el 29 de noviembre se promovieron a `main` mediante los Pull Requests #8 de `rentbuild-platform` y #24 de `rentbuild-webapp`.
+
+> **Pendiente:** agregar las capturas de la página Insights > Commits de cada repositorio.
+
 ## 5.3. Validation Interviews.
 ### 5.3.1. Diseño de Entrevistas.
 
