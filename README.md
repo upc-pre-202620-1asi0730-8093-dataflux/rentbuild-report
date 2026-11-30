@@ -4627,6 +4627,29 @@ Los siguientes endpoints fueron reimplementados en .NET durante el Sprint 4, man
 | Subscriptions | GET, PUT | `/api/v1/user-subscriptions/{id}` | Consultar y cambiar una suscripción. |
 | Subscriptions | PATCH | `/api/v1/user-subscriptions/{id}/cancel` | Cancelar una suscripción. |
 
+#### Endpoints nuevos del Sprint 4: notificaciones y capacidades
+
+**Notificaciones (Shared).** Cada usuario dispone de seis bandejas privadas, una por Bounded Context. El parámetro `{inbox}` admite los valores `iam`, `profile`, `inventory`, `rental`, `maintenance` y `subscriptions`.
+
+| HTTP Method | Endpoint | Parameters | Response | Descripción |
+|---|---|---|---|---|
+| GET | `/api/v1/{inbox}-notifications` | `inbox` (ruta), `limit` (query, por defecto 200) | `200 OK` con la lista de notificaciones del usuario autenticado, ordenadas por fecha. | Consultar las notificaciones de una bandeja. |
+| PATCH | `/api/v1/{inbox}-notifications/{id}/read` | `inbox` y `id` (ruta) | `200 OK` con la notificación marcada como leída. La operación es idempotente. | Marcar una notificación como leída. |
+
+Ejemplo de llamada:
+
+```http
+GET /api/v1/rental-notifications?limit=50
+Authorization: Bearer <token>
+Accept-Language: es
+```
+
+**Capacidades (Shared).** Permite que la Web Application sepa qué integraciones están activas sin exponer claves.
+
+| HTTP Method | Endpoint | Parameters | Response | Descripción |
+|---|---|---|---|---|
+| GET | `/api/v1/capabilities` | Sin parámetros. Acceso anónimo. | `200 OK` con los indicadores de verificación de correo, Stripe y mapas. | Consultar las integraciones habilitadas. |
+
 ## 5.3. Validation Interviews.
 ### 5.3.1. Diseño de Entrevistas.
 
