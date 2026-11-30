@@ -4390,6 +4390,22 @@ A continuación, se presenta la tabla resumen del Sprint Planning 4:
 | Sprint 4 Velocity | 49 Story Points. |
 | Sum of Story Points | 49 Story Points: US01 (5), US04 (3), US36 (2), US37 (2), US38 (3), US39 (5), US40 (3), US41 (3), US42 (5), TS11 (5), TS16 (5) y TS17 (8). Las historias US36 a US42 y TS17 no tenían Story Points en el Product Backlog; los valores indicados se asignaron en el Sprint Planning 4. |
 
+#### 5.2.4.2. Aspect Leaders and Collaborators
+
+Durante el Sprint 4, el equipo DataFlux organizó sus responsabilidades en torno a los aspectos necesarios para cerrar el producto: la reconstrucción del backend por Bounded Context, la migración de la Web Application, la Landing Page, las notificaciones e integraciones externas, la persistencia y el despliegue con contenedores, y la documentación del informe.
+
+La distribución de responsabilidades se representa mediante una Leadership-and-Collaboration Matrix (LACX), en la cual la letra **L** identifica al integrante responsable principal de cada aspecto (Leader) y la letra **C** a los integrantes que participaron como colaboradores (Collaborators). La asignación guarda relación con las tareas del Sprint Backlog 4 y con los commits registrados en GitHub.
+
+| Team Member (Last Name, First Name) | GitHub Username | Backend: IAM y Shared | Backend: Inventory y Subscriptions | Backend: Rentals y Maintenance | Web Application (Vue) | Landing Page | Notificaciones e integraciones | Persistencia, Docker y pruebas | Documentación del informe |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Cisneros Salas, Luis Angel | LuisCS03 | C | **L** | C | **L** | C | C | C | **L** |
+| Viza Quispe, Marlon Packard | V8Z5 | C | C | C | C | **L** | **L** | C | C |
+| Manosalva Tovar, Miroslav Oscar | Miroa123 | **L** | C | C | C | C | C | C | C |
+| Montalvo Vásquez, Bruno Rodrigo | TartaroZ | C | C | **L** | C | C | C | C | C |
+| Vargas Manchinelli, Deiby Juan | poluxbinPe | C | C | C | C | C | C | **L** | C |
+
+Miroslav lideró la implementación del Bounded Context IAM y de los elementos compartidos del backend (Aggregate Root, Result pattern, Command Executor, Business Calendar), además de las vistas de inicio de sesión y recuperación de contraseña en la Web Application. Luis lideró los Bounded Contexts Inventory y Subscriptions del backend y las funcionalidades de disponibilidad y reprogramación de solicitudes en la Web Application. Bruno lideró los Bounded Contexts Rentals y Maintenance del backend y las vistas de mantenimiento, incidencias e historial de maquinaria. Deiby lideró la persistencia con MySQL, los datos iniciales de catálogos y planes, las pruebas de arquitectura e integración y la documentación de la migración a Vue. Marlon lideró la Landing Page, la base inicial compartida de los repositorios y la incorporación de notificaciones, verificación de correo, pagos con Stripe, búsqueda geográfica y la configuración Docker.
+
 ## 5.3. Validation Interviews.
 ### 5.3.1. Diseño de Entrevistas.
 
