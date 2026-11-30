@@ -2462,7 +2462,7 @@ El Frontend General Components Diagram presenta la organización general de la S
 Los mecanismos de layout y routing de la aplicación permiten coordinar la navegación hacia IAM, Profiles, Inventory, Rentals, Maintenance y Subscriptions. Asimismo, Shared Frontend proporciona capacidades reutilizables de interfaz y servicios transversales, mientras que la infraestructura del frontend permite la comunicación con la RentBuild Backend API.
 
 <p align="center">
-  <img src="./assets/plantuml/chapter-4/c4/component/frontend/RentBuild-frontend-general-component-diagram.png"
+  <img src="./assets/plantuml/chapter-4/c4/component/frontend/rentbuild-frontend-general-component-diagram.png"
        alt="RentBuild Frontend General Components Diagram"
        width="95%">
 </p>
@@ -2476,7 +2476,7 @@ La Presentation Layer administra las vistas y las interacciones relacionadas con
 IAM también proporciona información de la cuenta autenticada a otros contextos del frontend y utiliza las capacidades compartidas proporcionadas por Shared Frontend.
 
 <p align="center">
-  <img src="./assets/plantuml/chapter-4/c4/component/frontend/RentBuild-frontend-iam-component-diagram.png"
+  <img src="./assets/plantuml/chapter-4/c4/component/frontend/rentbuild-frontend-iam-component-diagram.png"
        alt="RentBuild IAM Frontend Components Diagram"
        width="90%">
 </p>
@@ -2507,7 +2507,7 @@ La Presentation Layer contiene las vistas y formularios asociados con los perfil
 Este bounded context también utiliza la información de la cuenta autenticada proporcionada por IAM y las capacidades comunes proporcionadas por Shared Frontend.
 
 <p align="center">
-  <img src="./assets/plantuml/chapter-4/c4/component/frontend/RentBuild-frontend-profiles-component-diagram.png"
+  <img src="./assets/plantuml/chapter-4/c4/component/frontend/rentbuild-frontend-profiles-component-diagram.png"
        alt="RentBuild Profiles Frontend Components Diagram"
        width="90%">
 </p>
@@ -2535,7 +2535,7 @@ El bounded context Inventory del frontend administra el catálogo de maquinaria,
 Su Application Layer coordina los flujos relacionados con la gestión y consulta del inventario, comunicándose con las capas Domain e Infrastructure. Inventory también proporciona información sobre maquinaria y disponibilidad requerida por Rentals y coordina con Maintenance los cambios relacionados con el estado de los equipos.
 
 <p align="center">
-  <img src="./assets/plantuml/chapter-4/c4/component/frontend/maquigest-frontend-inventory-component-diagram.png"
+  <img src="./assets/plantuml/chapter-4/c4/component/frontend/rentbuild-frontend-inventory-component-diagram.png"
        alt="RentBuild Inventory Frontend Components Diagram"
        width="90%">
 </p>
@@ -2563,7 +2563,7 @@ El bounded context Rentals del frontend soporta la interacción correspondiente 
 Este contexto utiliza la información de los equipos y su disponibilidad proporcionada por Inventory, así como la información de empresas y participantes administrada por Profiles. Su Infrastructure Layer se encarga de la comunicación con los endpoints de Rentals expuestos por el backend.
 
 <p align="center">
-  <img src="./assets/plantuml/chapter-4/c4/component/frontend/maquigest-frontend-rentals-component-diagram.png"
+  <img src="./assets/plantuml/chapter-4/c4/component/frontend/rentbuild-frontend-rentals-component-diagram.png"
        alt="RentBuild Rentals Frontend Components Diagram"
        width="90%">
 </p>
@@ -2591,7 +2591,7 @@ El bounded context Maintenance del frontend administra las programaciones de man
 Este contexto colabora con Inventory para reflejar cambios en el estado y disponibilidad de los equipos, y con Rentals cuando una incidencia o actividad de mantenimiento afecta a una maquinaria asociada con un alquiler activo.
 
 <p align="center">
-  <img src="./assets/plantuml/chapter-4/c4/component/frontend/maquigest-frontend-maintenance-component-diagram.png"
+  <img src="./assets/plantuml/chapter-4/c4/component/frontend/rentbuild-frontend-maintenance-component-diagram.png"
        alt="RentBuild Maintenance Frontend Components Diagram"
        width="90%">
 </p>
@@ -2619,7 +2619,7 @@ El bounded context Subscriptions del frontend administra los planes disponibles,
 Este contexto utiliza IAM para identificar la cuenta autenticada y Profiles para obtener la información de la empresa asociada con la suscripción. Su Infrastructure Layer se comunica con los servicios correspondientes de Subscriptions disponibles en el backend.
 
 <p align="center">
-  <img src="./assets/plantuml/chapter-4/c4/component/frontend/maquigest-frontend-subscriptions-component-diagram.png"
+  <img src="./assets/plantuml/chapter-4/c4/component/frontend/rentbuild-frontend-subscriptions-component-diagram.png"
        alt="RentBuild Subscriptions Frontend Components Diagram"
        width="90%">
 </p>
@@ -2653,7 +2653,7 @@ Por su parte, la Infrastructure Layer proporciona mecanismos técnicos compartid
 De esta manera, Shared Frontend evita duplicar capacidades técnicas y visuales comunes dentro de los bounded contexts y mantiene dichas responsabilidades separadas de los conceptos específicos del dominio.
 
 <p align="center">
-  <img src="./assets/plantuml/chapter-4/c4/component/frontend/maquigest-frontend-shared-component-diagram.png"
+  <img src="./assets/plantuml/chapter-4/c4/component/frontend/rentbuild-frontend-shared-component-diagram.png"
        alt="RentBuild Shared Frontend Components Diagram"
        width="90%">
 </p>
