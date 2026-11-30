@@ -4368,6 +4368,24 @@ El Sprint 4 corresponde a la iteración final del proyecto RentBuild y se desarr
 
 Sobre esa base, el Sprint 4 incorporó las funcionalidades que permanecían pendientes al cierre del Sprint 3: la gestión de notificaciones de los seis Bounded Contexts (EP09), el envío de correos transaccionales mediante SendGrid o SMTP (TS11), la verificación de correo electrónico y el restablecimiento de contraseña, el pago de suscripciones en modo de prueba mediante Stripe (TS17), la búsqueda geográfica de direcciones para alquileres activos (TS16) y la configuración de contenedores Docker para el backend y la base de datos MySQL.
 
+#### 5.2.4.1. Sprint Planning 4
+
+El Sprint Planning 4 tuvo como propósito definir el alcance de la última iteración del proyecto antes de la entrega TB2. El equipo revisó los resultados del Sprint 3, las observaciones recibidas en la AV2 y las Technical Stories que quedaron en estado To-Do (TS11 y TS16), y priorizó las historias de la épica EP09 Gestión de notificaciones junto con las integraciones externas pendientes.
+
+A continuación, se presenta la tabla resumen del Sprint Planning 4:
+
+| Campo | Descripción |
+| :--- | :--- |
+| **Sprint #** | Sprint 4 |
+| **Sprint Planning Background** | |
+| Date | 2026-11-13 |
+| Time | 09:00 PM |
+| Location | Reunión virtual mediante Discord. |
+| Prepared By | Cisneros Salas, Luis Angel |
+| Attendees (to planning meeting) | Cisneros Salas, Luis Angel / Viza Quispe, Marlon Packard / Manosalva Tovar, Miroslav Oscar / Montalvo Vásquez, Bruno Rodrigo / Vargas Manchinelli, Deiby Juan |
+| Sprint 3 Review Summary | En el Sprint 3 se implementaron los servicios REST de los Bounded Contexts IAM, Profiles, Inventory, Rentals, Maintenance y Subscriptions, se integraron con la Web Application y se documentaron mediante OpenAPI. Quedaron pendientes la integración de notificaciones transaccionales (TS11) y la integración de servicios de mapas (TS16). |
+| Sprint 3 Retrospective Summary | El equipo valoró la separación por Bounded Contexts y el uso de ramas feature, pero identificó como oportunidades de mejora alinear los repositorios de la organización con el stack definido por el equipo, distribuir de forma más equilibrada los commits entre los integrantes, completar las integraciones externas pendientes y contar con una forma reproducible de levantar el backend y la base de datos. |
+
 ## 5.3. Validation Interviews.
 ### 5.3.1. Diseño de Entrevistas.
 
