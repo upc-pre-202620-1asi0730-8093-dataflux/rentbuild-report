@@ -4465,6 +4465,26 @@ La estimación total de las tareas es de 164 horas. Con este Sprint se cierran l
 
 Las integraciones de SendGrid, Stripe y Google Maps se encuentran desactivadas por defecto y se habilitan mediante variables de entorno del backend, de modo que el entorno local funciona sin credenciales externas. Stripe se utiliza únicamente en modo de prueba.
 
+#### 5.2.4.4. Development Evidence for Sprint Review
+
+Durante el Sprint 4, el equipo DataFlux desarrolló la versión final de los tres productos digitales de RentBuild en los repositorios de la organización. El backend se reconstruyó con .NET 10, ASP.NET Core y Entity Framework Core, organizado en los Bounded Contexts IAM, Profiles, Inventory, Rentals, Maintenance y Subscriptions, más un módulo Shared. La Web Application se migró a Vue, JavaScript, PrimeVue y Pinia, y la Landing Page se convirtió a HTML, CSS y JavaScript estándar.
+
+#### Repositorios utilizados
+
+| Producto | Repositorio | Tecnologías |
+|---|---|---|
+| Web Services | [rentbuild-platform](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform) | .NET 10, ASP.NET Core, Entity Framework Core, MySQL, SQLite (desarrollo), JWT, Docker |
+| Web Application | [rentbuild-webapp](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp) | Vue, JavaScript, PrimeVue, Pinia, Vite |
+| Landing Page | [rentbuild-website](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-website) | HTML, CSS, JavaScript, Vite |
+
+#### Organización del desarrollo mediante GitFlow
+
+El trabajo se organizó en ramas `feature/*` por Bounded Context, que se integraron en `develop` mediante Pull Requests y luego se promovieron a `main`:
+
+- `rentbuild-platform`: `feature/integration` (PR #1), `feature/inventory-subscriptions` (PR #2), `feature/ddd-iam-profiles` (PR #3), `feature/rentals` (PR #5) y las promociones de `develop` a `main` (PR #6, #7 y #8).
+- `rentbuild-webapp`: `feature/vue-inventory-rentals` (PR #19), `feature/vue-integration-dashboard` (PR #20), `feature/vue-iam-base` (PR #21), `feature/maintenance` (PR #22) y las promociones de `develop` a `main` (PR #23 y #24).
+- `rentbuild-website`: `feature/html-css-javascript` (PR #3) y la promoción de `develop` a `main` (PR #4).
+
 ## 5.3. Validation Interviews.
 ### 5.3.1. Diseño de Entrevistas.
 
