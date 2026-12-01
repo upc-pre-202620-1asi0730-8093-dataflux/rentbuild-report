@@ -4553,27 +4553,47 @@ Durante el Sprint se desarrollaron pruebas de arquitectura, dominio e integraci�
 Durante el Sprint 4 se completaron los flujos finales de RentBuild en la Web Application y la Landing Page. A continuación, se describen los escenarios que forman parte de la revisión del Sprint 4.
 
 1. **Landing Page en HTML, CSS y JavaScript:** el sitio público conserva el diseño, el contenido en español e inglés, los planes, los formularios de contacto y demostración, y el enlace hacia la Web Application.
-   > **[Insertar imagen — Figura 2]** Landing Page de RentBuild en HTML, CSS y JavaScript.
+   ![Landing Page de RentBuild en HTML, CSS y JavaScript](assets/images/sprint-4/fig02-landing-page.jpg)
+
+   *Figura 2. Landing Page de RentBuild en HTML, CSS y JavaScript.*
 
 2. **Verificación de correo:** después del registro, el usuario puede reenviar el enlace de verificación y confirmar su correo desde la vista `/iam/verify-email`.
-   > **[Insertar imagen — Figura 3]** Vista de verificación de correo electrónico.
+   ![Vista de verificación de correo electrónico](assets/images/sprint-4/fig03-verify-email.jpg)
+
+   *Figura 3. Vista de verificación de correo electrónico.*
 
 3. **Recuperación y restablecimiento de contraseña:** el usuario solicita el correo de recuperación y define una nueva contraseña desde la vista `/iam/reset-password`.
-   > **[Insertar imagen — Figura 4]** Vista de restablecimiento de contraseña.
+   ![Vista de restablecimiento de contraseña](assets/images/sprint-4/fig04-reset-password.jpg)
+
+   *Figura 4. Vista de restablecimiento de contraseña.*
 
 4. **Bandeja unificada de notificaciones:** la campana del encabezado reúne las notificaciones de IAM, Profiles, Inventory, Rentals, Maintenance y Subscriptions, muestra el número de no leídas, se actualiza cada 30 segundos y permite marcar cada notificación como leída.
-   > **[Insertar imagen — Figura 5]** Campana de notificaciones con la bandeja unificada.
+   ![Campana de notificaciones con la bandeja unificada](assets/images/sprint-4/fig05-notifications.png)
+
+   *Figura 5. Campana de notificaciones con la bandeja unificada.*
 
 5. **Pago de suscripción con Stripe:** desde la vista de planes, una empresa de alquiler inicia el checkout de Stripe, paga con una tarjeta de prueba y, al regresar, el backend confirma el pago y activa el plan.
-   > **[Insertar imagen — Figura 6]** Vista de planes de suscripción.
+   ![Vista de planes de suscripción](assets/images/sprint-4/fig06-plans.png)
 
-   > **[Insertar imagen — Figura 7]** Checkout de Stripe en modo de prueba.
+   *Figura 6. Vista de planes de suscripción.*
+
+   ![Checkout de Stripe en modo de prueba](assets/images/sprint-4/fig07-stripe-checkout.jpg)
+
+   *Figura 7. Checkout de Stripe en modo de prueba.*
+
+   ![Suscripción Professional activa después del pago de prueba en Stripe](assets/images/sprint-4/fig07a-subscription-active.png)
+
+   *Figura 7a. Suscripción Professional activa después de confirmar el pago de prueba en Stripe.*
 
 6. **Búsqueda de dirección de un alquiler activo:** desde la vista de alquileres activos, el usuario consulta una dirección de referencia y abre el resultado en Google Maps.
-   > **[Insertar imagen — Figura 8]** Búsqueda de la dirección de referencia en alquileres activos.
+   ![Búsqueda de la dirección de referencia en alquileres activos](assets/images/sprint-4/fig08-location-lookup.jpg)
+
+   *Figura 8. Búsqueda de la dirección de referencia en alquileres activos.*
 
 7. **Reprogramación de solicitudes pendientes y disponibilidad:** una empresa constructora consulta la disponibilidad de una maquinaria y modifica el periodo de una solicitud mientras está pendiente.
-   > **[Insertar imagen — Figura 9]** Reprogramación del periodo de una solicitud pendiente.
+   ![Reprogramación del periodo de una solicitud pendiente](assets/images/sprint-4/fig09-reschedule.png)
+
+   *Figura 9. Reprogramación del periodo de una solicitud pendiente.*
 
 ---
 
@@ -4673,9 +4693,9 @@ Accept-Language: es
 |---|---|---|---|---|
 | GET | `/api/v1/rentals/{rentalId}/locations` | `rentalId` (ruta), `address` (query). Requiere JWT. | `200 OK` con la dirección de referencia, sus coordenadas y un enlace a Google Maps. No almacena ubicaciones. | Buscar una dirección para un alquiler en el que participa el usuario. |
 
-> **[Insertar imagen — Figura 10]** Ejecución de `GET /api/v1/capabilities` en la referencia de la API.
+![Ejecución de GET /api/v1/rental-notifications con datos de prueba](assets/images/sprint-4/fig10-rental-notifications.png)
 
-> **[Insertar imagen — Figura 11]** Ejecución de `GET /api/v1/{inbox}-notifications` con datos de prueba.
+*Figura 10. Ejecución de `GET /api/v1/{inbox}-notifications` (bandeja `rental`) contra el API desplegado, con datos de prueba.*
 
 #### Evidencia de desarrollo de la documentación
 
@@ -4700,27 +4720,25 @@ Para la versión de producción, el backend se desplegó en Render como Web Serv
 
 **Backend — Production:** https://rentbuild-platform.onrender.com/api/v1
 
-> **[Insertar imagen — Figura 12a]** Servicio `rentbuild-platform` desplegado en Render y respuesta de `GET /health`.
+![Servicio rentbuild-platform desplegado en Render](assets/images/sprint-4/fig11-render-backend.jpg)
 
-**Fake API.** Para la versión publicada de la Web Application, el equipo desplegó en Render la Fake API incluida en el repositorio `rentbuild-webapp` (carpeta `server/`, desarrollada con Express y json-server), preparada para producción en el commit `f0b1a03` (`fix: prepare RentBuild Fake API for deployment`). Esta API expone los mismos recursos REST que consume la Web Application, por ejemplo `GET /api/v1/subscription-plans` y `GET /api/v1/equipment-categories`, que responden HTTP 200.
+*Figura 11. Servicio `rentbuild-platform` (API) desplegado en Render.*
 
-**Fake API — Production:** https://dataflux-api.onrender.com/api/v1
+**Web Application.** La aplicación Vue se publica en Vercel con redirección de las rutas SPA a `index.html` y se compila con `VITE_USE_FAKE_API=false` y `VITE_API_BASE_URL=https://rentbuild-platform.onrender.com/api/v1`, de modo que consume directamente el API desplegado en Render.
 
-**Web Application.** La aplicación Vue se publica en Vercel con redirección de las rutas SPA a `index.html`. La versión conectada al backend .NET se compila con `VITE_USE_FAKE_API=false` y `VITE_API_BASE_URL=https://rentbuild-platform.onrender.com/api/v1`. La versión anterior, compilada contra la Fake API de Render, se mantiene publicada como referencia.
-
-**Web Application — Production (backend .NET):** https://dataflux-webapp-eight.vercel.app
-
-**Web Application — Production (Fake API):** https://dataflux-webapp.vercel.app
+**Web Application — Production:** https://dataflux-webapp-eight.vercel.app
 
 **Landing Page.** El sitio en HTML, CSS y JavaScript se compila con `npm ci && npm run build` y se publica el directorio `dist/` en Vercel, con `VITE_WEBAPP_URL` apuntando a la Web Application.
 
 **Landing Page — Production:** https://dataflux-landing-page.vercel.app/
 
-> **[Insertar imagen — Figura 12]** Servicio de la Fake API desplegado en Render.
+![Despliegue de la Web Application en Vercel](assets/images/sprint-4/fig12-vercel-webapp.jpg)
 
-> **[Insertar imagen — Figura 13]** Despliegue de la Web Application en Vercel.
+*Figura 12. Despliegue de la Web Application en Vercel.*
 
-> **[Insertar imagen — Figura 14]** Despliegue de la Landing Page en Vercel.
+![Despliegue de la Landing Page en Vercel](assets/images/sprint-4/fig13-vercel-landing.jpg)
+
+*Figura 13. Despliegue de la Landing Page en Vercel.*
 
 #### 5.2.4.8. Team Collaboration Insights during Sprint
 
@@ -4743,17 +4761,25 @@ La siguiente tabla resume los commits de desarrollo registrados desde el 13/11/2
 
 El número de commits no refleja por sí solo el volumen de trabajo: los commits `eb407b6` y `2cfb09b` de Marlon agrupan 47 y 37 archivos respectivamente, mientras que otros integrantes registraron un commit por archivo.
 
-> **[Insertar imagen — Figura 15]** GitHub Contributors del repositorio `rentbuild-platform`.
+![GitHub Contributors del repositorio rentbuild-platform](assets/images/sprint-4/fig14-contributors-platform.jpg)
 
-> **[Insertar imagen — Figura 16]** GitHub Contributors del repositorio `rentbuild-webapp`.
+*Figura 14. GitHub Contributors del repositorio `rentbuild-platform`.*
+
+![GitHub Contributors del repositorio rentbuild-webapp](assets/images/sprint-4/fig15-contributors-webapp.jpg)
+
+*Figura 15. GitHub Contributors del repositorio `rentbuild-webapp`.*
 
 ##### Commit Activity
 
 La actividad de commits del Sprint 4 se concentró en dos momentos. El 14 y 15 de noviembre de 2026 se reconstruyó el backend en .NET por Bounded Context, se migró la Web Application a Vue y se convirtió la Landing Page, integrando las ramas `feature/*` en `develop` y `main` en esas mismas fechas. El 28 de noviembre de 2026 se incorporaron las notificaciones, las integraciones externas y la configuración Docker, y el 29 de noviembre se promovieron a `main` mediante los Pull Requests #8 de `rentbuild-platform` y #24 de `rentbuild-webapp`.
 
-> **[Insertar imagen — Figura 17]** Actividad de commits del repositorio `rentbuild-platform`.
+![Actividad de commits del repositorio rentbuild-platform](assets/images/sprint-4/fig16-commits-platform.jpg)
 
-> **[Insertar imagen — Figura 18]** Actividad de commits del repositorio `rentbuild-webapp`.
+*Figura 16. Actividad de commits del repositorio `rentbuild-platform`.*
+
+![Actividad de commits del repositorio rentbuild-webapp](assets/images/sprint-4/fig17-commits-webapp.jpg)
+
+*Figura 17. Actividad de commits del repositorio `rentbuild-webapp`.*
 
 ##### Conclusiones del Sprint 4
 
