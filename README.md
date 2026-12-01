@@ -4623,6 +4623,10 @@ El Sprint Backlog 4 descompone las historias del Sprint en tareas verificables. 
 
 **Sprint Goal:** completar en RentBuild el ciclo de un alquiler, desde la solicitud hasta la devolución, con avisos para ambos segmentos en cada paso.
 
+**Sprint Backlog Board:** [Sprint Backlog 4 - Dataflux](https://trello.com/b/ZPua6Lec/sprint-backlog-4-dataflux)
+
+![Tablero Trello del Sprint Backlog 4](./assets/md-images-chapter5/sprint4-trello-sprint-backlog.jpeg)
+
 | Sprint # | Story Id | Story Title | Task Id | Task Title | Task Description | Estimation (Hours) | Assigned To (Name) | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :---: | :--- | :--- |
 | Sprint 4 | US39, US42 | Notificaciones del ciclo de alquiler y bandeja unificada | T4-01 | Notificaciones por contexto en el backend | Persistir avisos de IAM, Profiles, Inventory, Rentals, Maintenance y Subscriptions con bandejas privadas por usuario y lectura idempotente. | 8 | Viza Quispe, Marlon Packard | Done |
@@ -4630,15 +4634,15 @@ El Sprint Backlog 4 descompone las historias del Sprint en tareas verificables. 
 | Sprint 4 | TS11 | Notificaciones transaccionales | T4-03 | Correo y verificación de cuenta | Envío opcional por SMTP o SendGrid y verificación de correo con token de un solo uso. | 5 | Viza Quispe, Marlon Packard | Done |
 | Sprint 4 | TS17 | Pagos de suscripciones | T4-04 | Pago de prueba con Stripe | Checkout de prueba con referencia idempotente y activación del plan tras confirmar el pago. | 5 | Viza Quispe, Marlon Packard | Done |
 | Sprint 4 | TS16 | Servicios de mapas | T4-05 | Búsqueda de ubicación | Consulta de dirección de referencia para entregas y devoluciones, limitada a los participantes del alquiler. | 4 | Viza Quispe, Marlon Packard | Done |
-| Sprint 4 | US19 | Confirmar o rechazar una solicitud | T4-06 | Aprobación con el backend | La Web Application solo actualiza la solicitud; el backend reserva la maquinaria y crea el alquiler. | 4 | Vargas Manchinelli, Deiby Juan | In Review (webapp PR #25) |
-| Sprint 4 | US22 | Gestionar entregas y devoluciones | T4-07 | Entrega y devolución con el backend | Registrar la operación y volver a leer el alquiler, sin modificar desde el navegador el estado de la maquinaria. | 4 | Vargas Manchinelli, Deiby Juan | In Review (webapp PR #25) |
-| Sprint 4 | US02, US03 | Inicio de sesión y gestión de perfil | T4-08 | Mensajes y validaciones del front | Traducir los errores del backend al idioma de la aplicación y validar el formato del teléfono. | 3 | Vargas Manchinelli, Deiby Juan | In Review (webapp PR #26) |
-| Sprint 4 | US15, US16 | Consultar y seleccionar planes | T4-09 | Carga de planes al abrir la página | Esperar la consulta de la suscripción antes de cargar los planes cuando se abre la ruta directamente. | 2 | Vargas Manchinelli, Deiby Juan | In Review (webapp PR #26) |
-| Sprint 4 | TS15 | Documentar la API mediante OpenAPI | T4-10 | Swagger UI público | Publicar `/swagger`, `/openapi/v1.json` y `/scalar/v1` también en producción. | 3 | Vargas Manchinelli, Deiby Juan | In Review (platform PR #9) |
-| Sprint 4 | TS01 | Exponer la API REST | T4-11 | Despliegue de la API en Render | Blueprint `render.yaml` sobre el Dockerfile existente, con clave JWT generada y origen de la Web Application permitido. | 3 | Vargas Manchinelli, Deiby Juan | In Review (platform PR #9) |
+| Sprint 4 | US19 | Confirmar o rechazar una solicitud | T4-06 | Aprobación con el backend | La Web Application solo actualiza la solicitud; el backend reserva la maquinaria y crea el alquiler. | 4 | Vargas Manchinelli, Deiby Juan | Done (webapp PR #25) |
+| Sprint 4 | US22 | Gestionar entregas y devoluciones | T4-07 | Entrega y devolución con el backend | Registrar la operación y volver a leer el alquiler, sin modificar desde el navegador el estado de la maquinaria. | 4 | Vargas Manchinelli, Deiby Juan | Done (webapp PR #25) |
+| Sprint 4 | US02, US03 | Inicio de sesión y gestión de perfil | T4-08 | Mensajes y validaciones del front | Traducir los errores del backend al idioma de la aplicación y validar el formato del teléfono. | 3 | Vargas Manchinelli, Deiby Juan | Done (webapp PR #26) |
+| Sprint 4 | US15, US16 | Consultar y seleccionar planes | T4-09 | Carga de planes al abrir la página | Esperar la consulta de la suscripción antes de cargar los planes cuando se abre la ruta directamente. | 2 | Vargas Manchinelli, Deiby Juan | Done (webapp PR #26) |
+| Sprint 4 | TS15 | Documentar la API mediante OpenAPI | T4-10 | Swagger UI público | Publicar `/swagger`, `/openapi/v1.json` y `/scalar/v1` también en producción. | 3 | Vargas Manchinelli, Deiby Juan | Done (platform PR #9) |
+| Sprint 4 | TS01 | Exponer la API REST | T4-11 | Despliegue de la API en Render | Blueprint `render.yaml` sobre el Dockerfile existente, con clave JWT generada y origen de la Web Application permitido. | 3 | Vargas Manchinelli, Deiby Juan | Done (platform PR #9) |
 | Sprint 4 | US33 | Acceder a la Web Application | T4-12 | Acciones de la Landing Page | Conectar los botones de la Landing Page con la Web Application desplegada. | 2 | Viza Quispe, Marlon Packard | Done |
 | Sprint 4 | — | Informe | T4-13 | Arquitectura y diseño | Actualizar diagramas de componentes, de clases y de base de datos, el Design-Level EventStorming y el Product Backlog. | 6 | Montalvo Vásquez, Bruno Rodrigo | Done |
-| Sprint 4 | — | Informe | T4-14 | Documentación del Sprint 4 | Documentar planificación, backlog, evidencias y colaboración del Sprint 4. | 6 | Cisneros Salas, Luis Angel / Vargas Manchinelli, Deiby Juan | In Progress |
+| Sprint 4 | — | Informe | T4-14 | Documentación del Sprint 4 | Documentar planificación, backlog, evidencias y colaboración del Sprint 4. | 6 | Cisneros Salas, Luis Angel / Vargas Manchinelli, Deiby Juan | Done |
 
 **Total estimado:** 61 horas en 14 tareas.
 
@@ -4674,16 +4678,18 @@ En el Sprint 4 el equipo trabajó en los cuatro repositorios de la organización
 
 **Pull Requests del Sprint 4**
 
-| Repositorio | Pull Request | Autor | Estado al 30/11/2026 |
+| Repositorio | Pull Request | Autor | Estado al 01/12/2026 |
 | :--- | :--- | :--- | :--- |
 | rentbuild-platform | [#8 merge develop to main](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/pull/8) | Montalvo Vásquez, Bruno Rodrigo | Merged |
-| rentbuild-platform | [#9 publish swagger and add render deployment](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/pull/9) | Vargas Manchinelli, Deiby Juan | Open |
+| rentbuild-platform | [#9 publish swagger and add render deployment](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/pull/9) | Vargas Manchinelli, Deiby Juan | Merged |
 | rentbuild-webapp | [#24 merge Develop to main](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/pull/24) | Montalvo Vásquez, Bruno Rodrigo | Merged |
-| rentbuild-webapp | [#25 integrate the rental lifecycle with the platform](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/pull/25) | Vargas Manchinelli, Deiby Juan | Open |
-| rentbuild-webapp | [#26 translate backend errors and fix plans and phone validation](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/pull/26) | Vargas Manchinelli, Deiby Juan | Open |
+| rentbuild-webapp | [#25 integrate the rental lifecycle with the platform](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/pull/25) | Vargas Manchinelli, Deiby Juan | Merged (a `main` con el PR #27) |
+| rentbuild-webapp | [#26 translate backend errors and fix plans and phone validation](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/pull/26) | Vargas Manchinelli, Deiby Juan | Merged (a `main` con el PR #28) |
 | rentbuild-report | [#62](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-report/pull/62) y [#63 Feature/sprint 4](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-report/pull/63) | Montalvo Vásquez, Bruno Rodrigo | Merged |
 
 #### 5.2.4.5. Execution Evidence for Sprint Review
+
+**Execution Evidence Video for Sprint 4 Review:** [Ver Execution Evidence](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202111529_upc_edu_pe/IQAF3DvlVf9mRYZTwjsCXrLJASwrNkFhtHtXkR3YfoLyGTE?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=GTONi3)
 
 La evidencia de ejecución del Sprint 4 recorre todas las pantallas de la Web Application para los dos segmentos, incluidos los mensajes de error que ve el usuario. Las capturas se tomaron el 30/11/2026 con la Web Application conectada al RESTful Web Service real (`rentbuild-platform`, rama `main`, con los cambios de los Pull Requests del Sprint), ejecutados en un entorno local porque la API aún no está desplegada (ver 5.2.4.7). Se usaron dos cuentas de prueba: una empresa de alquiler (`alquiler.demo@rentbuild.example`) y una empresa constructora (`constructora.demo@rentbuild.example`).
 
@@ -4824,7 +4830,7 @@ Ejemplo del contrato de `POST /api/v1/deliveries` en Swagger UI:
 
 ![Swagger UI - Registrar entrega](./assets/md-images-chapter5/execution-evidence/sprint4-35-swagger-deliveries.png)
 
-Las capturas corresponden a la API ejecutada en local. La API desplegada en Render publicará la misma documentación en `https://rentbuild-platform.onrender.com/swagger` cuando se integre el Pull Request #9 de `rentbuild-platform`.
+Las capturas corresponden a la API ejecutada en local. El Pull Request #9 de `rentbuild-platform` ya está integrado; la API desplegada en Render publicará la misma documentación en `https://rentbuild-platform.onrender.com/swagger` en su siguiente despliegue.
 
 #### 5.2.4.7. Software Deployment Evidence for Sprint Review
 
@@ -4853,8 +4859,16 @@ Verificación del 30/11/2026:
 1. `GET https://rentbuild-platform.onrender.com/health` responde HTTP 200.
 2. Desde la Web Application desplegada se registraron cuentas de prueba para ambos segmentos, y el mensaje de credenciales inválidas se muestra traducido.
 3. En producción está activa la verificación de correo, por lo que una cuenta nueva debe confirmar su correo antes de iniciar sesión.
+4. `GET https://rentbuild-platform.onrender.com/api/v1/capabilities` responde `verificationRequired`, `stripeEnabled` y `mapsEnabled` en `true`.
 
-El archivo `render.yaml` del Pull Request #9 deja esta configuración como un Blueprint reproducible. Quedan pendientes al cierre del Sprint integrar ese Pull Request para publicar Swagger UI en la API desplegada y publicar la primera release de `rentbuild-platform` (`v1.0.0`).
+Las integraciones externas se habilitaron en Render mediante variables de entorno, sin incluir credenciales en el repositorio:
+
+- **Correo transaccional y verificación de correo:** envío por SMTP a través de Brevo (`smtp-relay.brevo.com`, puerto 2525) con un remitente verificado. Los correos de verificación, recuperación de contraseña y del ciclo de alquiler usan este canal.
+- **Pagos con Stripe:** checkout en modo de prueba con una clave `sk_test_`. El webhook apunta a `https://rentbuild-platform.onrender.com/api/v1/subscription-checkouts/webhook` y escucha `checkout.session.completed`, `checkout.session.expired` y `checkout.session.async_payment_succeeded`.
+- **Búsqueda geográfica:** consulta a la Geocoding API de Google con una clave de servidor restringida a ese servicio.
+- **Base de datos:** SQLite dentro del contenedor; en la instancia gratuita los datos no persisten entre despliegues o reinicios del servicio.
+
+El archivo `render.yaml` del Pull Request #9 deja esta configuración como un Blueprint reproducible. Ese Pull Request ya está integrado. Quedan pendientes redesplegar el servicio para publicar Swagger UI en la API desplegada y publicar la primera release de `rentbuild-platform` (`v1.0.0`).
 
 #### 5.2.4.8. Team Collaboration Insights during Sprint
 
