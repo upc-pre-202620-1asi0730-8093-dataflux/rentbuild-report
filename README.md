@@ -69,7 +69,7 @@ Producto<br>
 
 <br>
 
-<p><strong>Noviembre, 2026</strong></p>
+<p><strong>Diciembre, 2026</strong></p>
 
 </div>
 
@@ -5290,9 +5290,9 @@ En este anexo se consolidan los principales recursos digitales utilizados para e
 | **Sprint Backlog 2**          | Tablero de Trello utilizado para organizar y realizar seguimiento de las User Stories, Work-items y Tasks correspondientes al Sprint 1. | [Ver Sprint Backlog 2](https://trello.com/invite/b/6ac862d08565a1f49df535d7/ATTI8c0d4b7ea1228b131197ba4affe8fd8320E5EBEA/sprint-backlog-2-rentbuild) |
 | **Web Applications Mock-ups** | Web Application Mock ups                                                                                                                | [Ver Sprint Backlog 2](https://www.figma.com/design/OIBiedVSqvMmmqYcjx14Ec/Sin-t%C3%ADtulo?node-id=0-1) |
 | **Web Applications WireFlow** | Web Application WireFlow                                                                                                                | [Ver Sprint Backlog 2](https://www.figma.com/board/x7IvCSgobEyo1SbH3PRnqg/Rent-Build-WireFlow) |
-Aplicación: https://rentbuild-webapp-gamma.vercel.app
+Aplicación: https://dataflux-webapp-eight.vercel.app
 GitHub frontend: https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp
-API de Render (base): https://rentbuild-api.onrender.com/api/v1
+API de Render (base): https://rentbuild-platform.onrender.com/api/v1
 
 ## Anexo C. Videos del proyecto
 
@@ -5307,3 +5307,14 @@ En este anexo se consolidan los principales recursos audiovisuales utilizados co
 | **Execution Evidence 3**   | **Cantidad:** 1 video<br>**Nomenclatura:** `upc-pre-202620-1asi0730-8093-dataflux-execution-evidence-sprint-3`<br>**Formato:** `.mp4`   | Presenta la navegación por la segunda versión implementada y desplegada de la plataforma, esta vez incluyendo el backend. El video demuestra las principales secciones y elementos interactivos desarrollados durante el Sprint 3.                                                                                                   | [Ver Execution Evidence 3](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202111529_upc_edu_pe/IQDsbZJtKUySRKezQDMLI30NAWzBEOFgnHdd1caqmSUQy78?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=ZN4ckw)   |
 | **Execution Evidence 4**   | **Cantidad:** 1 video<br>**Nomenclatura:** `upc-pre-202620-1asi0730-8093-dataflux-execution-evidence-sprint-4`<br>**Formato:** `.mp4`   | Presenta la navegación por la segunda versión implementada y desplegada de la plataforma, esta vez incluyendo el backend. El video demuestra las principales secciones y elementos interactivos desarrollados durante el Sprint 4.                                                                                                   | [Ver Execution Evidence 4](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202111529_upc_edu_pe/IQAF3DvlVf9mRYZTwjsCXrLJASwrNkFhtHtXkR3YfoLyGTE?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=GTONi3)   |
 | **About the team**         | **Cantidad:** 1 video<br>**Nomenclatura:** `upc-pre-202620-1asi0730-8093-dataflux-about-the-product-sprint-3`<br>**Formato:** `.mp4`    | Orientación promocional, resumiendo el modelo de negocio, las características y beneficios del producto, incluyendo algunas escenas de interacción con el producto y al menos una opinión por каждый segmento objetivo.                                                                                                              | [Ver About the team](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202111529_upc_edu_pe/IQDohingEBxBS6oqtcHxlPTFAckGryU7V0M-zSQXtJfEpIQ?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=Ak4a0R)         |
+
+## Anexo D. Usuarios de prueba
+
+Las siguientes cuentas permiten probar la Web Application desplegada con cada segmento objetivo. Son cuentas de demostración con datos ficticios.
+
+| Segmento | Correo | Contraseña | Funcionalidades para probar |
+| :--- | :--- | :--- | :--- |
+| Empresa de alquiler | `alquiler.demo@rentbuild.example` | `RentBuild2026!` | Plan y suscripción, registro de maquinaria, solicitudes de alquiler, entregas, devoluciones, mantenimiento e incidencias. |
+| Empresa constructora | `constructora.demo@rentbuild.example` | `RentBuild2026!` | Búsqueda de maquinaria, consulta de disponibilidad, solicitudes de alquiler y reprogramación de fechas. |
+
+**Web Application:** https://dataflux-webapp-eight.vercel.app/
