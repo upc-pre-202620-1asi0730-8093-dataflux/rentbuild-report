@@ -4410,13 +4410,15 @@ Miroslav lideró la implementación del Bounded Context IAM y de los elementos c
 
 El objetivo principal del Sprint 4 fue completar RentBuild como producto final: reconstruir el backend y la Web Application sobre el stack de la organización, incorporar la gestión de notificaciones de los seis Bounded Contexts y cerrar las integraciones externas de correo, pagos y geolocalización que quedaron pendientes en el Sprint 3.
 
-Para organizar y controlar el avance de las tareas se utilizó Trello, mediante un tablero estructurado bajo un flujo Kanban con las listas To-Do, In-Progress, To-Review y Done.
+Para organizar y controlar el avance de las tareas se utilizó Trello, mediante un tablero estructurado bajo un flujo Kanban con las listas To-Do, In-Progress, Review y Done.
 
 **Sprint Goal:** Entregar la versión final de RentBuild con notificaciones unificadas, verificación de correo, restablecimiento de contraseña, pagos de suscripción en modo de prueba, búsqueda geográfica para alquileres activos y una configuración de contenedores para el backend y la base de datos.
 
-**Sprint Backlog Board:** Pendiente de incorporar el enlace público del tablero Trello del Sprint 4.
+**Sprint Backlog Board:** [Sprint Backlog 4 - Dataflux](https://trello.com/b/ZPua6Lec/sprint-backlog-4-dataflux)
 
-> **[Insertar imagen — Figura 1]** Tablero Trello del Sprint Backlog 4 de RentBuild.
+![Tablero Trello del Sprint Backlog 4 de RentBuild](assets/images/sprint-4/fig01-trello-sprint-backlog-4.jpeg)
+
+*Figura 1. Tablero Trello del Sprint Backlog 4 de RentBuild.*
 
 La siguiente tabla presenta las User Stories y Technical Stories asignadas al Sprint, junto con las tareas resultantes de su descomposición. Las estimaciones están expresadas en horas y los responsables corresponden a los autores de los commits registrados en GitHub.
 
