@@ -4715,6 +4715,12 @@ Recuperación de contraseña:
 
 ![Web Application - Recuperar contraseña](./assets/md-images-chapter5/execution-evidence/sprint4-05-recuperar-contrasena.png)
 
+Verificación de correo y restablecimiento de contraseña desde el enlace recibido por correo (Web Application desplegada):
+
+![Web Application - Verificar correo](./assets/md-images-chapter5/execution-evidence/sprint4-38-verificar-correo.jpg)
+
+![Web Application - Restablecer contraseña](./assets/md-images-chapter5/execution-evidence/sprint4-39-restablecer-contrasena.jpg)
+
 **Empresa de alquiler**
 
 Panel principal y bandeja de notificaciones con los avisos de cada contexto:
@@ -4734,6 +4740,12 @@ Cambio de plan de suscripción:
 ![Web Application - Cambiar plan](./assets/md-images-chapter5/execution-evidence/sprint4-10-alquiler-cambiar-plan.png)
 
 ![Web Application - Plan cambiado](./assets/md-images-chapter5/execution-evidence/sprint4-11-alquiler-plan-cambiado.png)
+
+Pago de la suscripción con Stripe en modo de prueba y plan activo al regresar a la Web Application desplegada:
+
+![Stripe Checkout en modo de prueba](./assets/md-images-chapter5/execution-evidence/sprint4-40-stripe-checkout.jpg)
+
+![Web Application - Suscripción activa tras el pago](./assets/md-images-chapter5/execution-evidence/sprint4-41-suscripcion-activa.png)
 
 Registro de maquinaria y error al repetir un código ya registrado:
 
@@ -4791,6 +4803,10 @@ Aprobación: el backend reserva la maquinaria y crea el alquiler confirmado. Sol
 
 ![Web Application - Alquileres confirmados](./assets/md-images-chapter5/execution-evidence/sprint4-29-alquiler-alquileres-confirmados.png)
 
+Búsqueda de la dirección de referencia de un alquiler con Google Geocoding y enlace a Google Maps (Web Application desplegada):
+
+![Web Application - Buscar ubicación](./assets/md-images-chapter5/execution-evidence/sprint4-42-buscar-ubicacion.jpg)
+
 Registro de la entrega; el alquiler pasa a activo:
 
 ![Web Application - Registrar entrega](./assets/md-images-chapter5/execution-evidence/sprint4-30-alquiler-registrar-entrega.png)
@@ -4830,6 +4846,10 @@ Ejemplo del contrato de `POST /api/v1/deliveries` en Swagger UI:
 
 ![Swagger UI - Registrar entrega](./assets/md-images-chapter5/execution-evidence/sprint4-35-swagger-deliveries.png)
 
+Ejecución de `GET /api/v1/rental-notifications` contra la API desplegada en Render, con datos de prueba:
+
+![API - Bandeja de notificaciones de alquiler](./assets/md-images-chapter5/execution-evidence/sprint4-43-api-rental-notifications.png)
+
 Las capturas corresponden a la API ejecutada en local. El Pull Request #9 de `rentbuild-platform` ya está integrado; la API desplegada en Render publicará la misma documentación en `https://rentbuild-platform.onrender.com/swagger` en su siguiente despliegue.
 
 #### 5.2.4.7. Software Deployment Evidence for Sprint Review
@@ -4849,6 +4869,14 @@ La siguiente tabla resume el estado de despliegue de los productos digitales de 
 **Web Application desplegada**
 
 ![Web Application desplegada](./assets/md-images-chapter5/execution-evidence/sprint4-37-webapp-desplegada.png)
+
+**Proyectos en Vercel y servicio en Render**
+
+![Vercel - Web Application](./assets/md-images-chapter5/execution-evidence/sprint4-45-vercel-webapp.jpg)
+
+![Vercel - Landing Page](./assets/md-images-chapter5/execution-evidence/sprint4-46-vercel-landing.jpg)
+
+![Render - RESTful Web Service](./assets/md-images-chapter5/execution-evidence/sprint4-44-render-api.jpg)
 
 **Despliegue del RESTful Web Service**
 
@@ -4896,6 +4924,12 @@ Las siguientes capturas muestran la vista *Insights → Contributors* de cada re
 ![Contributors - RESTful Web Service](./assets/md-images-chapter5/sprint4-contributors-platform.png)
 
 ![Contributors - Report](./assets/md-images-chapter5/sprint4-contributors-report.png)
+
+Actividad semanal de commits (*Insights → Commits*) de los repositorios del producto:
+
+![Commit activity - RESTful Web Service](./assets/md-images-chapter5/sprint4-commit-activity-platform.jpg)
+
+![Commit activity - Web Application](./assets/md-images-chapter5/sprint4-commit-activity-webapp.jpg)
 
 ## 5.3. Validation Interviews.
 ### 5.3.1. Diseño de Entrevistas.
