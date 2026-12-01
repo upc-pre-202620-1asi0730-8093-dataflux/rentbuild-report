@@ -2667,7 +2667,7 @@ El contenedor backend está organizado alrededor de seis bounded contexts de neg
 La Single Page Application desarrollada con Angular aparece fuera del límite del backend debido a que actúa como cliente de los servicios REST expuestos por la aplicación. De igual manera, la base de datos MySQL se representa fuera del límite de componentes del backend como el contenedor encargado de la persistencia de la información.
 
 <p align="center">
-  <img src="./assets/plantuml/chapter-4/c4/component/backend/rentbuild-backend-general-component-diagram.png"
+  <img src="./assets/plantuml/chapter-4/c4/component/backend/rentbuild-backend-general.png"
        alt="RentBuild Backend General Components Diagram"
        width="95%">
 </p>
