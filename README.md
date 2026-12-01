@@ -5216,7 +5216,7 @@ Ajustar los contrastes y el tamaño de los componentes de llamada a la acción (
 
 **Captura:**
 
-![Evidencia de la heurística violada](assets/md-images-chapter5/dashboard-rental.png)
+![Evidencia de la heurística violada](./assets/md-images-chapter5/execution-evidence/sprint4-06-alquiler-panel-principal.png)
 
 ---
 
@@ -5235,7 +5235,7 @@ Implementar validaciones dinámicas que marquen en línea los campos correctos o
 
 **Captura:**
 
-![Evidencia de la heurística violada](assets/md-images-chapter5/equipment-rental.png)
+![Evidencia de la heurística violada](./assets/md-images-chapter5/execution-evidence/sprint4-14-alquiler-inventario.png)
 
 ---
 
@@ -5254,7 +5254,7 @@ Utilizar códigos de color más contrastados (por ejemplo, verde para activo, ro
 
 **Captura:**
 
-![Evidencia de la heurística violada](assets/md-images-chapter5/rentalRequest-rental.png)
+![Evidencia de la heurística violada](./assets/md-images-chapter5/execution-evidence/sprint4-10-alquiler-cambiar-plan.png)
 
 ---
 
@@ -5273,7 +5273,7 @@ Asegurar tooltips flotantes o descripciones emergentes claras al pasar el cursor
 
 **Captura:**
 
-![Evidencia de la heurística violada](assets/md-images-chapter5/subscription-rental.png)
+![Evidencia de la heurística violada](./assets/md-images-chapter5/execution-evidence/sprint4-11-alquiler-plan-cambiado.png)
 
 ---
 
@@ -5281,7 +5281,7 @@ Asegurar tooltips flotantes o descripciones emergentes claras al pasar el cursor
 
 El video About-the-Product presenta de manera clara y dinámica la propuesta de valor de la solución, explicando el problema identificado, el segmento de usuarios objetivo y las principales funcionalidades que ofrece la plataforma. Asimismo, se muestra el recorrido de los usuarios a través de las interfaces desarrolladas, destacando cómo la aplicación contribuye a mejorar su experiencia y satisfacer sus necesidades. El contenido incluye una breve introducción al modelo de negocio, una demostración de las características más relevantes del producto y testimonios obtenidos durante el proceso de validación con usuarios potenciales.
 
-**Video About-the-Product:** [Ver About the Product](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202111529_upc_edu_pe/IQAkAV0EyCf0TrrGhPGFabLVAcRREtXOO8o3F7kus1pUKY4?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=KNNbkx
+**Video About-the-Product:** [Ver About the Product](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202111529_upc_edu_pe/IQAkAV0EyCf0TrrGhPGFabLVAcRREtXOO8o3F7kus1pUKY4?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=KNNbkx)
 
 # Conclusiones
 
@@ -5346,15 +5346,15 @@ En este anexo se consolidan los principales recursos digitales utilizados para e
 | **Project Report**            | Repositorio principal utilizado para la elaboración colaborativa, documentación y versionamiento del informe.                           | [Ver Project Report](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-report)                                                      |
 | **Landing Page Repository**   | Repositorio que contiene el código fuente de la Landing Page.                                                                           | [Ver Landing Page Repository](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-website)                                            |
 | **Web App Repository**        | Repositorio que contiene el código fuente de la Web App.                                                                                | [Ver Web APP Repository](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp)                                                  |
+| **PLatform Repository**       | Repositorio que contiene el bakend.                                                                                                     | [Ver Platform Repository](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform)                                               |
 | **Landing Page Deployment**   | Versión desplegada de la Landing Page correspondiente                                                                                   | [Ver Website](https://dataflux-landing-page.vercel.app/)                                                                                             |
-| **Web App Deployment**        | Versión desplegada de la Web App correspondiente                                                                                        | [Ver Website](https://dataflux-webapp.vercel.app/iam/sign-in)                                                                                        
-| **Sprint Backlog 1**          | Tablero de Trello utilizado para organizar y realizar seguimiento de las User Stories, Work-items y Tasks correspondientes al Sprint 1. | [Ver Sprint Backlog 1](https://trello.com/invite/b/6b0e402834c5830aa8e3059d/ATTI5a8a23e121047f6529a77d4602aeff6e9D9B73A1/sprint-backlog-1-dataflux) |
-| **Sprint Backlog 2**          | Tablero de Trello utilizado para organizar y realizar seguimiento de las User Stories, Work-items y Tasks correspondientes al Sprint 1. | [Ver Sprint Backlog 2](https://trello.com/invite/b/6ac862d08565a1f49df535d7/ATTI8c0d4b7ea1228b131197ba4affe8fd8320E5EBEA/sprint-backlog-2-rentbuild) |
-| **Web Applications Mock-ups** | Web Application Mock ups                                                                                                                | [Ver Sprint Backlog 2](https://www.figma.com/design/OIBiedVSqvMmmqYcjx14Ec/Sin-t%C3%ADtulo?node-id=0-1) |
-| **Web Applications WireFlow** | Web Application WireFlow                                                                                                                | [Ver Sprint Backlog 2](https://www.figma.com/board/x7IvCSgobEyo1SbH3PRnqg/Rent-Build-WireFlow) |
-Aplicación: https://rentbuild-webapp-gamma.vercel.app
-GitHub frontend: https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp
-API de Render (base): https://rentbuild-api.onrender.com/api/v1
+| **Web App Deployment**        | Versión desplegada de la Web App correspondiente                                                                                        | [Ver Website](https://dataflux-webapp-eight.vercel.app/)                                                                                             
+| **Sprint Backlog 1**          | Tablero de Trello utilizado para organizar y realizar seguimiento de las User Stories, Work-items y Tasks correspondientes al Sprint 1. | [Ver Sprint Backlog 1](https://trello.com/invite/b/6b0e402834c5830aa8e3059d/ATTI5a8a23e121047f6529a77d4602aeff6e9D9B73A1/sprint-backlog-1-dataflux)  |
+| **Sprint Backlog 2**          | Tablero de Trello utilizado para organizar y realizar seguimiento de las User Stories, Work-items y Tasks correspondientes al Sprint 2. | [Ver Sprint Backlog 2](https://trello.com/invite/b/6ac862d08565a1f49df535d7/ATTI8c0d4b7ea1228b131197ba4affe8fd8320E5EBEA/sprint-backlog-2-rentbuild) |
+| **Sprint Backlog 3**          | Tablero de Trello utilizado para organizar y realizar seguimiento de las User Stories, Work-items y Tasks correspondientes al Sprint 3. | [Ver Sprint Backlog 3](https://trello.com/invite/b/6b0e381952bbaa431cdd4810/ATTI3eeb77c113279a62dc5233b5ebebc5953133745C/sprint-backlog-3-dataflux)  |
+| **Sprint Backlog 4**          | Tablero de Trello utilizado para organizar y realizar seguimiento de las User Stories, Work-items y Tasks correspondientes al Sprint 4. | [Ver Sprint Backlog 4](https://trello.com/b/ZPua6Lec/sprint-backlog-4-dataflux)                                                                      |
+| **Web Applications Mock-ups** | Web Application Mock ups                                                                                                                | [Ver Web Application Mock ups](https://www.figma.com/design/OIBiedVSqvMmmqYcjx14Ec/Sin-t%C3%ADtulo?node-id=0-1)                                      |
+| **Web Applications WireFlow** | Web Application WireFlow                                                                                                                | [Ver Web Application Wireframes](https://www.figma.com/board/x7IvCSgobEyo1SbH3PRnqg/Rent-Build-WireFlow)                                             |
 
 ## Anexo C. Videos del proyecto
 
