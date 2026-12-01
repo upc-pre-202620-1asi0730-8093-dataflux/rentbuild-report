@@ -1341,7 +1341,7 @@ Las User Stories y Technical Stories representan los requisitos funcionales y t�
 | US35 | Utilizar la plataforma en diferentes idiomas | Como usuario, quiero utilizar RentBuild en diferentes idiomas para comprender y utilizar la plataforma. | **Scenario 1: Cambio de idioma exitoso**<br><br>**Given** existen diferentes idiomas disponibles,<br>**When** el usuario selecciona uno de ellos,<br>**Then** el sistema presenta el contenido de la plataforma en el idioma seleccionado.<br><br>**Scenario 2: Idioma no disponible**<br><br>**Given** el usuario intenta seleccionar un idioma que no está disponible,<br>**When** confirma su selección,<br>**Then** el sistema mantiene el idioma actual e informa que la opción no está disponible. | EP08 |
 | TS01 | Exponer API REST de RentBuild | Como desarrollador, quiero disponer de una API REST organizada para exponer los servicios de RentBuild y permitir que la Web Application consuma las funcionalidades del dominio. | **Scenario 1: Solicitud exitosa**<br><br>**Given** la API REST se encuentra disponible y existe un recurso válido,<br>**When** un cliente realiza una solicitud a dicho recurso,<br>**Then** la API procesa la solicitud y devuelve la respuesta HTTP correspondiente.<br><br>**Scenario 2: Recurso inexistente**<br><br>**Given** el cliente solicita un recurso que no está definido en la API,<br>**When** realiza la petición,<br>**Then** la API devuelve una respuesta de recurso no encontrado.<br><br>**Scenario 3: Método no permitido**<br><br>**Given** el cliente utiliza un método HTTP no permitido para el recurso solicitado,<br>**When** realiza la petición,<br>**Then** la API rechaza la operación e informa que el método no está permitido. | Transversal |
 | TS10 | Gestionar autenticación y autorización mediante API REST | Como desarrollador, quiero disponer de mecanismos REST de autenticación y autorización para proteger los recursos de RentBuild y controlar el acceso según el tipo de usuario. | **Scenario 1: Autenticación exitosa**<br><br>**Given** existe una cuenta registrada y el cliente proporciona credenciales válidas,<br>**When** solicita autenticarse mediante el recurso correspondiente,<br>**Then** la API permite establecer una sesión autorizada.<br><br>**Scenario 2: Acceso sin autenticación**<br><br>**Given** un cliente no dispone de una autorización válida,<br>**When** intenta acceder a un recurso protegido,<br>**Then** la API rechaza el acceso.<br><br>**Scenario 3: Permisos insuficientes**<br><br>**Given** el usuario está autenticado, pero no posee los permisos necesarios para acceder a un recurso,<br>**When** intenta realizar la operación,<br>**Then** la API rechaza la solicitud por falta de autorización. | US01, US02, US04, US05 |
-| TS12 | Persistir información del dominio mediante JPA y MySQL | Como desarrollador, quiero persistir las entidades del dominio mediante Spring Data JPA y MySQL para conservar la información operativa de RentBuild. | **Scenario 1: Persistencia exitosa**<br><br>**Given** se recibe una operación válida de registro,<br>**When** la operación finaliza correctamente,<br>**Then** la información queda almacenada en la base de datos mediante JPA y MySQL.<br><br>**Scenario 2: Consulta de información persistida**<br><br>**Given** existe un registro almacenado en la base de datos,<br>**When** se consulta mediante el recurso correspondiente,<br>**Then** la API devuelve la información persistida.<br><br>**Scenario 3: Error de persistencia**<br><br>**Given** ocurre un error durante una operación de persistencia,<br>**When** el sistema intenta almacenar la información,<br>**Then** informa el fallo y evita comunicar que el registro se realizó correctamente. | TS02, TS03, TS05, TS08, TS09 |
+| TS12 | Persistir información del dominio mediante Entity Framework Core y MySQL / PostgreSQL | Como desarrollador, quiero persistir las entidades del dominio mediante Entity Framework Core (C#) y MySQL Server / PostgreSQL para conservar la información operativa de RentBuild. | **Scenario 1: Persistencia exitosa**<br><br>**Given** se recibe una operación válida de registro,<br>**When** la operación finaliza correctamente,<br>**Then** la información queda almacenada en la base de datos relacional mediante Entity Framework Core.<br><br>**Scenario 2: Consulta de información persistida**<br><br>**Given** existe un registro almacenado en la base de datos,<br>**When** se consulta mediante el recurso correspondiente,<br>**Then** la API devuelve la información persistida.<br><br>**Scenario 3: Error de persistencia**<br><br>**Given** ocurre un error durante una operación de persistencia,<br>**When** el sistema intenta almacenar la información,<br>**Then** informa el fallo y evita comunicar que el registro se realizó correctamente. | TS02, TS03, TS05, TS08, TS09 |
 | TS13 | Validar solicitudes de la API REST | Como desarrollador, quiero validar los datos recibidos por la API REST para evitar que información incompleta o inválida ingrese al dominio de RentBuild. | **Scenario 1: Validación exitosa**<br><br>**Given** una solicitud contiene todos los datos obligatorios con valores válidos,<br>**When** la API procesa la petición,<br>**Then** permite continuar con la operación solicitada.<br><br>**Scenario 2: Datos incompletos o inválidos**<br><br>**Given** una solicitud contiene campos obligatorios ausentes o valores inválidos,<br>**When** la API procesa la petición,<br>**Then** rechaza la solicitud e identifica los errores de validación.<br><br>**Scenario 3: Fechas incompatibles**<br><br>**Given** un periodo de alquiler contiene fechas incompatibles o inválidas,<br>**When** el cliente solicita la operación,<br>**Then** la API rechaza el periodo e informa el error correspondiente. | TS02, TS03, TS04, TS05, TS07, TS09 |
 | TS14 | Gestionar errores y respuestas HTTP de la API REST | Como desarrollador, quiero centralizar el tratamiento de errores de la API REST para devolver respuestas consistentes ante operaciones exitosas o fallidas. | **Scenario 1: Respuesta exitosa**<br><br>**Given** una operación se completa correctamente,<br>**When** la API genera la respuesta,<br>**Then** devuelve el código HTTP correspondiente y la información esperada.<br><br>**Scenario 2: Recurso inexistente**<br><br>**Given** el cliente solicita un recurso que no existe,<br>**When** la API procesa la petición,<br>**Then** devuelve una respuesta HTTP que representa el recurso no encontrado.<br><br>**Scenario 3: Datos inválidos**<br><br>**Given** una solicitud contiene datos que no cumplen las validaciones,<br>**When** la API procesa la petición,<br>**Then** devuelve una respuesta de error de validación consistente.<br><br>**Scenario 4: Error inesperado**<br><br>**Given** ocurre un error inesperado durante una operación,<br>**When** la API procesa la solicitud,<br>**Then** devuelve una respuesta controlada sin exponer detalles internos sensibles. | TS01, TS02, TS03, TS04, TS05, TS06, TS07, TS08, TS09, TS10 |
 | TS15 | Documentar los recursos de la API REST mediante OpenAPI | Como desarrollador, quiero documentar los recursos, parámetros, respuestas y errores de la API REST mediante OpenAPI para facilitar su comprensión y consumo desde la Web Application. | **Scenario 1: Consulta de documentación**<br><br>**Given** la API REST expone recursos disponibles,<br>**When** un desarrollador consulta la documentación OpenAPI,<br>**Then** puede visualizar los endpoints y métodos disponibles.<br><br>**Scenario 2: Documentación de parámetros**<br><br>**Given** un recurso REST recibe parámetros o un cuerpo de solicitud,<br>**When** el desarrollador consulta su documentación,<br>**Then** puede identificar los datos requeridos y sus restricciones principales.<br><br>**Scenario 3: Documentación de respuestas**<br><br>**Given** un recurso REST puede devolver respuestas exitosas o errores previstos,<br>**When** el desarrollador consulta su documentación,<br>**Then** puede visualizar los códigos HTTP y las respuestas correspondientes. | TS01, TS02, TS03, TS04, TS05, TS06, TS07, TS08, TS09, TS10 |
@@ -1422,7 +1422,7 @@ El Product Backlog contiene las User Stories y Technical Stories identificadas p
 | 46 | US35 | User Story | Utilizar la plataforma en diferentes idiomas | Como usuario, quiero utilizar RentBuild en diferentes idiomas para comprender y utilizar la plataforma. | 5 |
 | 47 | TS01 | Technical Story | Exponer API REST de RentBuild | Como desarrollador, quiero disponer de una API REST organizada para exponer los servicios de RentBuild y permitir que la Web Application consuma las funcionalidades del dominio. | 5 |
 | 48 | TS10 | Technical Story | Gestionar autenticación y autorización mediante API REST | Como desarrollador, quiero disponer de mecanismos REST de autenticación y autorización para proteger los recursos de RentBuild y controlar el acceso según el tipo de usuario. | 5 |
-| 49 | TS12 | Technical Story | Persistir información del dominio mediante JPA y MySQL | Como desarrollador, quiero persistir las entidades del dominio mediante Spring Data JPA y MySQL para conservar la información operativa de RentBuild. | 5 |
+| 49 | TS12 | Technical Story | Persistir información del dominio mediante Entity Framework Core y MySQL / PostgreSQL | Como desarrollador, quiero persistir las entidades del dominio mediante Entity Framework Core (C#) y MySQL Server / PostgreSQL para conservar la información operativa de RentBuild. | 5 |
 | 50 | TS13 | Technical Story | Validar solicitudes de la API REST | Como desarrollador, quiero validar los datos recibidos por la API REST para evitar que información incompleta o inválida ingrese al dominio de RentBuild. | 3 |
 | 51 | TS14 | Technical Story | Gestionar errores y respuestas HTTP de la API REST | Como desarrollador, quiero centralizar el tratamiento de errores de la API REST para devolver respuestas consistentes ante operaciones exitosas o fallidas. | 3 |
 | 52 | TS15 | Technical Story | Documentar los recursos de la API REST mediante OpenAPI | Como desarrollador, quiero documentar los recursos, parámetros, respuestas y errores de la API REST mediante OpenAPI para facilitar su comprensión y consumo desde la Web Application. | 3 |
@@ -3489,8 +3489,6 @@ Una vez importado el proyecto, Vercel genera el Production Deployment, el cual q
 | Location                       | Vía Discord                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | Prepared By                    | Luis Angel Cisneros Salas                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | Attendees                      | Cisneros Salas, Luis Angel<br>Viza Quispe, Marlon Packard<br>Manosalva Tovar, Miroslav Oscar<br>Montalvo Vásquez, Bruno Rodrigo<br>Vargas Manchinelli, Deiby Juan                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| Sprint 0 Review Summary        | El Sprint Backlog histórico registra 13 tareas Done y 10 tareas pendientes o en proceso. Se documentaron capturas y commits de landing y pantallas iniciales, pero esa evidencia no declara todas las tareas completadas ni permite verificar horas reales o velocity aceptada. Los pendientes de perfil, detalle, solicitudes y mantenimiento deben conciliarse con los responsables y la evidencia de TB1.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| Sprint 0 Retrospective Summary | En esta sección tuvimos varios aciertos, ya que la división de tareas entre diseño (Figma), desarrollo del Landing Page (HTML/CSS/JS) y desarrollo de las pantallas de la Web Application permitió avanzar en paralelo sin bloqueos. Sin embargo, nos quedamos con dos pendientes específicos: la definición temprana de la herramienta de despliegue y la integración de la lógica de negocio en algunas pantallas de la Web Application, lo cual puso a prueba nuestra capacidad de resolución de problemas sobre la marcha.                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | **Sprint Goal & User Stories** |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | Sprint 1 Goal                  | Nuestro enfoque se centra en lanzar la primera versión funcional de la plataforma RentBuild —que incluye la Landing Page pública y los módulos principales de la Web Application para la gestión de usuarios, el inventario de maquinaria, las solicitudes de alquiler, el seguimiento de incidencias y el catálogo de búsqueda— desplegada en un entorno de producción accesible públicamente. Creemos que esto aporta una presencia digital validada, autonomía operativa para los primeros usuarios administradores y una experiencia fluida de descubrimiento y solicitud de alquiler para los clientes. Esto se confirmará cuando los usuarios potenciales puedan acceder públicamente a la Landing Page, y los operadores autorizados consigan gestionar usuarios, dar de alta maquinaria, tramitar solicitudes de alquiler, registrar incidencias de mantenimiento y navegar por el catálogo de búsqueda en el entorno de producción real. |
 | Sprint 1 Velocity              | 59                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
@@ -3501,12 +3499,12 @@ Una vez importado el proyecto, Vercel genera el Production Deployment, el cual q
 En esta sección se presenta el Leadership-and-Collaboration Matrix (LACX) elaborado por el equipo para el Sprint 1, el cual identifica al líder y a los colaboradores responsables de cada aspecto dentro del alcance definido para este sprint.
 
 | Team Member (Last, First) | GitHub Username | Diseño visual y maquetación (Landing Page) | Desarrollo Web Application | Despliegue (Vercel) |
-| :--- | :--- | :---: | :---: | :---: |
-| Cisneros Salas, Luis Angel | LuisCS03 | C | L | C |
-| Viza Quispe, Marlon Packard | V8Z5 | L | C | C |
-| Manosalva Tovar, Miroslav Oscar | Miroa123 | C | C | L |
-| Montalvo Vásquez, Bruno Rodrigo | TartaroZ | C | C | C |
-| Vargas Manchinelli, Deiby Juan | poluxbinPe | C | C | C |
+| :--- | :--- | :---: |:--------------------------:| :---: |
+| Cisneros Salas, Luis Angel | LuisCS03 | C |             L              | C |
+| Viza Quispe, Marlon Packard | V8Z5 | L |             C              | C |
+| Manosalva Tovar, Miroslav Oscar | Miroa123 | C |             C              | L |
+| Montalvo Vásquez, Bruno Rodrigo | TartaroZ | C |             L              | C |
+| Vargas Manchinelli, Deiby Juan | poluxbinPe | C |             C              | C |
 
 #### 5.2.1.3. Sprint Backlog 1
 
@@ -3520,20 +3518,29 @@ A continuación, se presenta el Sprint Backlog correspondiente al Sprint 1:
 | :--- | :--- |
 
 | Story Id | Story Title | Task Id | Task Title | Task Description | Estimation (Hours) | Assigned To | Status |
-| :---: | :--- | :---: | :--- | :--- | :---: | :--- | :---: |
-| US30 | Visualizar propuesta de valor | TS01 | Implement Home section | Implementar la sección principal del Landing Page con la propuesta de valor, descripción general de RentBuild y sus principales Call-to-Action. | 4 hrs | Delgado Perez, James Caleb | Done |
-| US31 | Explorar funcionalidades principales | TS02 | Implement Benefits section | Implementar la sección de beneficios para comunicar el valor que RentBuild ofrece a sus segmentos objetivo. | 4 hrs | Montalvo Vasquez, Bruno Rodrigo | Done |
-| US31 | Explorar funcionalidades principales | TS03 | Implement Features section | Implementar la sección que presenta las principales funcionalidades ofrecidas por RentBuild. | 4 hrs | Delgado Perez, James Caleb | Done |
-| US27 | Consultar información de RentBuild | TS04 | Implement About Us section | Implementar la sección informativa sobre Dataflux y RentBuild, incluyendo misión, visión y valores. | 4 hrs | Montalvo Vasquez, Bruno Rodrigo | Done |
-| US32 | Identificar la solución para mi empresa | TS05 | Implement Solutions section | Implementar las soluciones diferenciadas para empresas de alquiler de maquinaria y empresas constructoras. | 4 hrs | Montalvo Vasquez, Bruno Rodrigo | Done |
-| US15 | Visualizar planes disponibles | TS06 | Implement Plans section | Implementar la sección de planes mostrando las alternativas disponibles, sus características y precios. | 4 hrs | Delgado Perez, James Caleb | Done |
-| US28 | Solicitar demostración | TS07 | Implement Request Demo section | Implementar el formulario mediante el cual un potencial cliente puede solicitar una demostración de RentBuild. | 4 hrs | Montalvo Vasquez, Bruno Rodrigo | Done |
-| US29 | Contactar con RentBuild | TS08 | Implement Contact section | Implementar el formulario de contacto para permitir que los visitantes realicen consultas al equipo de RentBuild. | 4 hrs | Manosalva Tovar, Miroslav Oscar | Done |
-| US27 | Consultar información de RentBuild | TS09 | Implement Footer | Implementar el footer con información complementaria, navegación y enlaces correspondientes al Landing Page. | 4 hrs | Manosalva Tovar, Miroslav Oscar | Done |
-| US34 | Consultar el Landing Page en diferentes dispositivos | TS10 | Implement responsive layout | Adaptar la estructura, navegación, cards, formularios y contenido del Landing Page para diferentes resoluciones de pantalla. | 4 hrs | Daga Chávez, Joaquín Leonardo | Done |
-| US35 | Cambiar el idioma del Landing Page | TS11 | Implement language switching | Implementar el cambio de idioma del Landing Page manteniendo la estructura, navegación y funcionalidades disponibles. | 4 hrs | Delgado Perez, James Caleb | Done |
+| :---: | :--- |:-------:| :--- | :--- | :---: | :--- | :---: |
+| US30 | Visualizar propuesta de valor |  T1-01  | Design and structure Hero banner | Maquetar la estructura principal del Landing Page (Navbar y Hero section) presentando la propuesta de valor y descripción general de RentBuild. | 2 hrs | Montalvo Vasquez, Bruno Rodrigo | Done |
+| US30 | Visualizar propuesta de valor |  T1-02   | Implement Hero CTAs and visual assets | Implementar los botones principales de Call-to-Action (CTA) con redirección suave e integrar los recursos gráficos del Hero. | 2 hrs | Montalvo Vasquez, Bruno Rodrigo | Done |
+| US31 | Explorar funcionalidades principales |  T1-03   | Implement Benefits cards layout | Maquetar y estilizar las tarjetas de la sección de beneficios para comunicar el valor que RentBuild ofrece a sus segmentos objetivo. | 2 hrs | Vargas, Deiby | Done |
+| US31 | Explorar funcionalidades principales |  T1-04   | Implement Key Features grid | Implementar la cuadrícula interactiva de funcionalidades clave (inventario, alquileres, mantenimiento) con iconografía Material Design. | 2 hrs | Viza, Marlon | Done |
+| US31 | Explorar funcionalidades principales |  T1-05   | Integrate Platform Overview & demo video | Implementar la vista general de la plataforma y el componente multimedia explicativo sobre el flujo de alquiler. | 2 hrs | Luis Angel | Done |
+| US27 | Consultar información de RentBuild |  T1-06   | Implement About Us & Dataflux section | Implementar la sección informativa sobre la startup Dataflux y RentBuild, detallando misión, visión y valores corporativos. | 2 hrs | Montalvo Vasquez, Bruno Rodrigo | Done |
+| US27 | Consultar información de RentBuild |  T1-07   | Implement Our Team section | Maquetar la sección de presentación del equipo de desarrollo de Dataflux con sus roles y fotografías. | 2 hrs | Vargas, Deiby | Done |
+| US27 | Consultar información de RentBuild |  T1-08   | Implement Footer navigation and links | Implementar el pie de página con navegación rápida, enlaces legales (Términos y Condiciones), redes sociales e información de contacto. | 2 hrs | Manosalva Tovar, Miroslav Oscar | Done |
+| US32 | Identificar la solución para mi empresa |  T1-09   | Implement Rental Company solution view | Maquetar y estilizar el bloque de soluciones y flujo operativo enfocado en empresas propietarias/alquiladoras de maquinaria. | 2 hrs | Viza, Marlon | Done |
+| US32 | Identificar la solución para mi empresa |  T1-10   | Implement Construction Company solution view | Maquetar y estilizar el bloque de soluciones enfocado en empresas constructoras y contratistas que requieren maquinaria. | 2 hrs | Luis Angel | Done |
+| US15 | Visualizar planes disponibles |  T1-11   | Design Pricing cards UI | Maquetar las tarjetas comparativas de planes de suscripción mostrando precios, ciclos de facturación y beneficios incluidos. | 2 hrs | Montalvo Vasquez, Bruno Rodrigo | Done |
+| US15 | Visualizar planes disponibles |  T1-12   | Implement Pricing selection interactions | Implementar la interactividad de selección de planes, estados destacados y redirección al flujo de registro/suscripción. | 2 hrs | Viza, Marlon | Done |
+| US28 | Solicitar demostración |  T1-13   | Build Request Demo form UI | Maquetar el formulario modal/sección para que clientes potenciales puedan solicitar una demostración guiada de RentBuild. | 2 hrs | Vargas, Deiby | Done |
+| US28 | Solicitar demostración |  T1-14   | Add Request Demo form validation & feedback | Implementar las validaciones de campos (correo corporativo, empresa, teléfono) y mensajes de confirmación en JavaScript. | 2 hrs | Luis Angel | Done |
+| US29 | Contactar con RentBuild |  T1-15   | Build Contact section form UI | Implementar la interfaz del formulario de contacto general para consultas comerciales o de soporte de los visitantes. | 2 hrs | Manosalva Tovar, Miroslav Oscar | Done |
+| US29 | Contactar con RentBuild |  T1-16   | Implement Contact form validation & submission | Desarrollar la lógica de validación de datos, manejo de estados de envío y alertas de confirmación al usuario. | 2 hrs | Manosalva Tovar, Miroslav Oscar | Done |
+| US34 | Consultar el Landing Page en diferentes dispositivos |  T1-17   | Implement responsive header and mobile menu | Adaptar la barra de navegación superior e implementar el menú desplegable (drawer/hamburguesa) para pantallas móviles y tablets. | 2 hrs | Vargas, Deiby | Done |
+| US34 | Consultar el Landing Page en diferentes dispositivos |  T1-18   | Adjust grids, cards and forms breakpoints | Configurar media queries y reglas flex/grid para garantizar la correcta visualización de tarjetas y formularios en múltiples resoluciones. | 2 hrs | Luis Angel | Done |
+| US35 | Cambiar el idioma del Landing Page |  T1-19   | Configure i18n locale dictionaries (ES/EN) | Estructurar los archivos de traducción (`es.json` y `en.json`) con todos los textos estáticos y dinámicos del Landing Page. | 2 hrs | Viza, Marlon | Done |
+| US35 | Cambiar el idioma del Landing Page |  T1-20   | Implement Language Switcher component | Desarrollar el selector de idioma en la barra de navegación con persistencia de preferencia y actualización reactiva de la interfaz. | 2 hrs | Manosalva Tovar, Miroslav Oscar | Done |
 
-**Trello:** https://trello.com/invite/b/6aae122df20cec3612b47569/ATTI06c8d708807538ede9c79fd09c1cf6974064CD0D/sprint-backlog-1-maquigest
+**Trello:** https://trello.com/invite/b/6b0e402834c5830aa8e3059d/ATTI5a8a23e121047f6529a77d4602aeff6e9D9B73A1/sprint-backlog-1-dataflux
 
 #### 5.2.1.4. Development Evidence for Sprint Review
 
@@ -3721,78 +3728,78 @@ El propósito central de este Sprint es completar el flujo principal de alquiler
 | Sprint # | Sprint 2 |
 | :--- | :--- |
 
-| Story Id | Story Title | Task Id | Task Title | Task Description | Estimation (Hours) | Assigned To | Status |
+| Story ID | Story Title | Task ID | Task Title | Task Description | Estimation (Hours) | Assigned To | Status |
 | :---: | :--- | :---: | :--- | :--- | :---: | :--- | :---: |
-| US01 | Registro de usuario | T2-01 | Construir formulario de registro | Presentar los campos necesarios y sus validaciones en la Web App. | 5 | `JAmsy06` | Done |
-| US01 | Registro de usuario | T2-02 | Integrar flujo de registro | Enviar los datos a la API simulada y mostrar el resultado al usuario. | 4 | `JAmsy06` | Done |
-| US02 | Inicio de sesión | T2-03 | Construir vista de inicio de sesión | Presentar y validar los campos de acceso. | 4 | `JAmsy06` | Done |
-| US02 | Inicio de sesión | T2-04 | Gestionar sesión de usuario | Procesar el acceso y dirigir al usuario a la vista correspondiente. | 5 | `JAmsy06` | Done |
-| US03 | Gestionar perfil | T2-05 | Mostrar información del perfil | Consultar y presentar los datos del usuario autenticado. | 4 | `JAmsy06` | Done |
-| US03 | Gestionar perfil | T2-06 | Editar información del perfil | Permitir la actualización de los datos editables y mostrar el resultado. | 5 | `JAmsy06` | Done |
-| US04 | Cerrar sesión | T2-07 | Incorporar acción de cierre de sesión | Agregar la opción de salir en la navegación de la Web App. | 2 | `JAmsy06` | Done |
-| US04 | Cerrar sesión | T2-08 | Finalizar la sesión activa | Limpiar los datos de sesión y redirigir a la vista de acceso. | 3 | `JAmsy06` | Done |
-| US05 | Recuperar contraseña | T2-09 | Construir vista de recuperación | Permitir el ingreso del dato necesario para solicitar la recuperación. | 4 | `JAmsy06` | Done |
-| US05 | Recuperar contraseña | T2-10 | Mostrar resultado de la solicitud | Validar el formulario y comunicar al usuario el resultado del proceso. | 3 | `JAmsy06` | Done |
-| US06 | Registrar maquinaria | T2-11 | Construir formulario de maquinaria | Capturar los datos requeridos para registrar un equipo. | 5 | `JAmsy06` | Done |
-| US06 | Registrar maquinaria | T2-12 | Guardar maquinaria registrada | Integrar el formulario con la fuente de datos utilizada por la Web App. | 5 | `JAmsy06` | Done |
-| US07 | Consultar maquinaria | T2-13 | Construir listado de maquinaria | Mostrar los equipos registrados con su información resumida. | 4 | `JAmsy06` | Done |
-| US07 | Consultar maquinaria | T2-14 | Vincular listado y detalle | Permitir abrir la información de un equipo desde el listado. | 3 | `JAmsy06` | Done |
-| US08 | Actualizar información de maquinaria | T2-15 | Precargar datos del equipo | Mostrar la información actual de la maquinaria en un formulario editable. | 4 | `JAmsy06` | Done |
-| US08 | Actualizar información de maquinaria | T2-16 | Guardar cambios de maquinaria | Validar y enviar las modificaciones realizadas por el usuario. | 4 | `JAmsy06` | Done |
-| US09 | Consultar disponibilidad de maquinaria | T2-17 | Mostrar disponibilidad | Incorporar el estado de disponibilidad en las vistas de maquinaria. | 4 | `JAmsy06` | Done |
-| US09 | Consultar disponibilidad de maquinaria | T2-18 | Actualizar resultado de consulta | Presentar la disponibilidad correspondiente a los equipos consultados. | 4 | `JAmsy06` | Done |
-| US10 | Consultar estado de maquinaria | T2-19 | Mostrar estado del equipo | Presentar la condición registrada de cada maquinaria. | 3 | `JAmsy06` | Done |
-| US10 | Consultar estado de maquinaria | T2-20 | Incorporar estado en el detalle | Permitir consultar la condición del equipo junto con sus demás datos. | 3 | `JAmsy06` | Done |
-| US11 | Buscar maquinaria | T2-21 | Incorporar búsqueda | Permitir localizar maquinaria mediante un término ingresado por el usuario. | 4 | `JAmsy06` | Done |
-| US11 | Buscar maquinaria | T2-22 | Incorporar filtros | Permitir acotar los resultados según los criterios disponibles. | 4 | `JAmsy06` | Done |
-| US12 | Consultar información de maquinaria | T2-23 | Construir vista de detalle | Presentar las características de la maquinaria seleccionada. | 4 | `JAmsy06` | Done |
-| US12 | Consultar información de maquinaria | T2-24 | Cargar información seleccionada | Obtener y mostrar los datos del equipo abierto desde el listado o la búsqueda. | 3 | `JAmsy06` | Done |
-| US13 | Consultar disponibilidad para un periodo | T2-25 | Capturar periodo solicitado | Permitir que el usuario indique las fechas que desea consultar. | 3 | `JAmsy06` | Done |
-| US13 | Consultar disponibilidad para un periodo | T2-26 | Evaluar disponibilidad del periodo | Mostrar el resultado de la consulta para la maquinaria y las fechas seleccionadas. | 5 | `JAmsy06` | Done |
-| US14 | Solicitar alquiler de maquinaria | T2-27 | Construir solicitud de alquiler | Presentar los datos de la maquinaria y el periodo solicitado. | 5 | `JAmsy06` | Done |
-| US14 | Solicitar alquiler de maquinaria | T2-28 | Registrar solicitud | Enviar la solicitud y comunicar al usuario el resultado del registro. | 5 | `JAmsy06` | Done |
-| US15 | Consultar planes | T2-29 | Mostrar planes disponibles | Presentar las alternativas de suscripción en la Web App. | 4 | `JAmsy06` | Done |
-| US15 | Consultar planes | T2-30 | Mostrar características de cada plan | Permitir comparar la información relevante de las alternativas. | 3 | `JAmsy06` | Done |
-| US16 | Seleccionar plan | T2-31 | Incorporar selección de plan | Permitir elegir una de las alternativas presentadas. | 4 | `JAmsy06` | Done |
-| US16 | Seleccionar plan | T2-32 | Aplicar acceso según plan | Reflejar en la Web App las condiciones del plan seleccionado. | 5 | `JAmsy06` | Done |
-| US17 | Gestionar suscripción | T2-33 | Mostrar suscripción actual | Presentar al usuario la información de su plan vigente. | 4 | `JAmsy06` | Done |
-| US17 | Gestionar suscripción | T2-34 | Incorporar gestión del plan | Permitir realizar las acciones de administración disponibles para la suscripción. | 5 | `JAmsy06` | Done |
-| US18 | Gestionar solicitudes de alquiler | T2-35 | Mostrar solicitudes recibidas | Presentar a la empresa de alquiler sus solicitudes de maquinaria. | 4 | `JAmsy06` | Done |
-| US18 | Gestionar solicitudes de alquiler | T2-36 | Consultar detalle de solicitud | Permitir revisar los datos de una solicitud seleccionada. | 4 | `JAmsy06` | Done |
-| US19 | Confirmar o rechazar una solicitud | T2-37 | Incorporar acciones de decisión | Presentar las opciones de confirmación y rechazo de una solicitud. | 4 | `JAmsy06` | Done |
-| US19 | Confirmar o rechazar una solicitud | T2-38 | Registrar la decisión | Actualizar el estado de la solicitud y mostrar el resultado. | 4 | `JAmsy06` | Done |
-| US20 | Consultar alquileres activos | T2-39 | Mostrar alquileres en curso | Presentar las operaciones de alquiler que se encuentran activas. | 4 | `JAmsy06` | Done |
-| US20 | Consultar alquileres activos | T2-40 | Mostrar detalle del alquiler | Permitir revisar la maquinaria y los datos asociados a una operación activa. | 3 | `JAmsy06` | Done |
-| US21 | Consultar estado de una solicitud de alquiler | T2-41 | Listar solicitudes propias | Mostrar al solicitante sus solicitudes de alquiler. | 4 | `JAmsy06` | Done |
-| US21 | Consultar estado de una solicitud de alquiler | T2-42 | Mostrar estado de solicitud | Presentar el estado actual de la solicitud seleccionada. | 3 | `JAmsy06` | Done |
-| US22 | Gestionar entregas y devoluciones | T2-43 | Registrar entrega | Permitir registrar la entrega de la maquinaria asociada a un alquiler. | 5 | `JAmsy06` | Done |
-| US22 | Gestionar entregas y devoluciones | T2-44 | Registrar devolución | Permitir registrar el retorno de la maquinaria y actualizar la operación. | 5 | `JAmsy06` | Done |
-| US23 | Registrar mantenimiento | T2-45 | Construir formulario de mantenimiento | Capturar los datos de una intervención asociada a una maquinaria. | 4 | `JAmsy06` | Done |
-| US23 | Registrar mantenimiento | T2-46 | Guardar registro de mantenimiento | Registrar la intervención y mostrarla en la información del equipo. | 5 | `JAmsy06` | Done |
-| US24 | Programar mantenimiento | T2-47 | Capturar programación | Permitir indicar la maquinaria, fecha y datos de un mantenimiento futuro. | 4 | `JAmsy06` | Done |
-| US24 | Programar mantenimiento | T2-48 | Mostrar mantenimientos programados | Presentar las intervenciones registradas para próximas fechas. | 4 | `JAmsy06` | Done |
-| US25 | Registrar incidencia de maquinaria | T2-49 | Construir formulario de incidencia | Permitir describir una incidencia y asociarla a una maquinaria. | 4 | `JAmsy06` | Done |
-| US25 | Registrar incidencia de maquinaria | T2-50 | Guardar incidencia | Registrar el problema reportado y mostrar la confirmación correspondiente. | 4 | `JAmsy06` | Done |
-| US26 | Consultar historial de maquinaria | T2-51 | Mostrar historial de mantenimiento | Presentar las intervenciones registradas para el equipo seleccionado. | 4 | `JAmsy06` | Done |
-| US26 | Consultar historial de maquinaria | T2-52 | Mostrar historial de incidencias | Presentar los problemas registrados anteriormente para ese equipo. | 4 | `JAmsy06` | Done |
-| US27 | Consultar información de RentBuild | T2-53 | Presentar información del producto | Mostrar qué es RentBuild y a quién está dirigido en el Landing Page. | 3 | `TartaroZ` | Done |
-| US27 | Consultar información de RentBuild | T2-54 | Presentar información del equipo | Mostrar la información institucional correspondiente a Dataflux. | 3 | `Miroa123` | Done |
-| US28 | Solicitar demostración | T2-55 | Construir formulario de demostración | Permitir que un visitante ingrese su solicitud desde el Landing Page. | 4 | `TartaroZ` | Done |
-| US28 | Solicitar demostración | T2-56 | Validar solicitud de demostración | Revisar los campos del formulario y mostrar su resultado al visitante. | 3 | `CarlossUPC` | Done |
-| US29 | Contactar con RentBuild | T2-57 | Construir formulario de contacto | Permitir que el visitante redacte y envíe su consulta. | 4 | `Miroa123` | Done |
-| US29 | Contactar con RentBuild | T2-58 | Mostrar confirmación de contacto | Informar al visitante si su consulta fue registrada. | 2 | `CarlossUPC` | Done |
-| US30 | Visualizar propuesta de valor | T2-59 | Presentar propuesta principal | Mostrar el mensaje principal de RentBuild en la vista inicial. | 3 | `JAmsy06` | Done |
-| US30 | Visualizar propuesta de valor | T2-60 | Incorporar llamada a la acción | Dar al visitante una opción visible para continuar desde la vista inicial. | 2 | `CarlossUPC` | Done |
-| US31 | Explorar funcionalidades principales | T2-61 | Presentar funcionalidades | Mostrar las capacidades principales de RentBuild en el Landing Page. | 4 | `JAmsy06` | Done |
-| US31 | Explorar funcionalidades principales | T2-62 | Presentar beneficios | Explicar los beneficios vinculados con esas funcionalidades. | 3 | `TartaroZ` | Done |
-| US32 | Identificar la solución para mi empresa | T2-63 | Presentar segmento de alquiler | Explicar la propuesta para empresas que alquilan maquinaria. | 3 | `TartaroZ` | Done |
-| US32 | Identificar la solución para mi empresa | T2-64 | Presentar segmento constructor | Explicar la propuesta para empresas que necesitan alquilar maquinaria. | 3 | `Miroa123` | Done |
-| US33 | Acceder a la Web Application | T2-65 | Vincular acceso desde el Landing Page | Configurar los enlaces que dirigen al visitante hacia la Web App. | 3 | `JAmsy06` | Done |
-| US33 | Acceder a la Web Application | T2-66 | Comprobar enlaces de acceso | Revisar el destino y la navegación de los enlaces publicados. | 2 | `Eshnikeee` | Done |
-| US34 | Utilizar la plataforma desde dispositivos de diferentes tamaños | T2-67 | Adaptar vistas a distintos anchos | Ajustar la presentación de las vistas principales en pantallas de distintos tamaños. | 5 | `CarlossUPC` | Done |
-| US34 | Utilizar la plataforma desde dispositivos de diferentes tamaños | T2-68 | Revisar navegación adaptable | Comprobar que menús, formularios y controles puedan utilizarse en esos tamaños. | 3 | `Miroa123` | Done |
-| US35 | Utilizar la plataforma en diferentes idiomas | T2-69 | Incorporar textos en español e inglés | Preparar los textos necesarios para las vistas incluidas en el alcance. | 5 | `JAmsy06` | Done |
-| US35 | Utilizar la plataforma en diferentes idiomas | T2-70 | Incorporar cambio de idioma | Permitir alternar los textos disponibles durante la navegación. | 3 | `Eshnikeee` | Done |
+| US06 | Registrar maquinaria | T2-11 | Construir formulario de maquinaria | Capturar los datos requeridos para registrar un equipo. | 5 | Vargas, Deiby | Done |
+| US06 | Registrar maquinaria | T2-12 | Guardar maquinaria registrada | Integrar el formulario con la fuente de datos utilizada por la Web App. | 5 | Montalvo Vasquez, Bruno Rodrigo | Done |
+| US07 | Consultar maquinaria | T2-13 | Construir listado de maquinaria | Mostrar los equipos registrados con su información resumida. | 4 | Manosalva Tovar, Miroslav Oscar | Done |
+| US07 | Consultar maquinaria | T2-14 | Vincular listado y detalle | Permitir abrir la información de un equipo desde el listado. | 3 | Viza, Marlon | Done |
+| US08 | Actualizar información de maquinaria | T2-15 | Precargar datos del equipo | Mostrar la información actual de la maquinaria en un formulario editable. | 4 | Montalvo Vasquez, Bruno Rodrigo | Done |
+| US08 | Actualizar información de maquinaria | T2-16 | Guardar cambios de maquinaria | Validar y enviar las modificaciones realizadas por el usuario. | 4 | Luis Angel | Done |
+| US09 | Consultar disponibilidad de maquinaria | T2-17 | Mostrar disponibilidad | Incorporar el estado de disponibilidad en las vistas de maquinaria. | 4 | Manosalva Tovar, Miroslav Oscar | Done |
+| US09 | Consultar disponibilidad de maquinaria | T2-18 | Actualizar resultado de consulta | Presentar la disponibilidad correspondiente a los equipos consultados. | 4 | Vargas, Deiby | Done |
+| US10 | Consultar estado de maquinaria | T2-19 | Mostrar estado del equipo | Presentar la condición registrada de cada maquinaria. | 3 | Viza, Marlon | Done |
+| US10 | Consultar estado de maquinaria | T2-20 | Incorporar estado en el detalle | Permitir consultar la condición del equipo junto con sus demás datos. | 3 | Luis Angel | Done |
+| US11 | Buscar maquinaria | T2-21 | Incorporar búsqueda | Permitir localizar maquinaria mediante un término ingresado por el usuario. | 4 | Montalvo Vasquez, Bruno Rodrigo | Done |
+| US11 | Buscar maquinaria | T2-22 | Incorporar filtros | Permitir acotar los resultados según los criterios disponibles. | 4 | Vargas, Deiby | Done |
+| US12 | Consultar información de maquinaria | T2-23 | Construir vista de detalle | Presentar las características de la maquinaria seleccionada. | 4 | Manosalva Tovar, Miroslav Oscar | Done |
+| US12 | Consultar información de maquinaria | T2-24 | Cargar información seleccionada | Obtener y mostrar los datos del equipo abierto desde el listado o la búsqueda. | 3 | Viza, Marlon | Done |
+| US13 | Consultar disponibilidad para un periodo | T2-25 | Capturar periodo solicitado | Permitir que el usuario indique las fechas que desea consultar. | 3 | Luis Angel | Done |
+| US13 | Consultar disponibilidad para un periodo | T2-26 | Evaluar disponibilidad del periodo | Mostrar el resultado de la consulta para la maquinaria y las fechas seleccionadas. | 5 | Vargas, Deiby | Done |
+| US14 | Solicitar alquiler de maquinaria | T2-27 | Construir solicitud de alquiler | Presentar los datos de la maquinaria y el periodo solicitado. | 5 | Montalvo Vasquez, Bruno Rodrigo | Done |
+| US14 | Solicitar alquiler de maquinaria | T2-28 | Registrar solicitud | Enviar la solicitud y comunicar al usuario el resultado del registro. | 5 | Viza, Marlon | Done |
+| US18 | Gestionar solicitudes de alquiler | T2-35 | Mostrar solicitudes recibidas | Presentar a la empresa de alquiler sus solicitudes de maquinaria. | 4 | Manosalva Tovar, Miroslav Oscar | Done |
+| US18 | Gestionar solicitudes de alquiler | T2-36 | Consultar detalle de solicitud | Permitir revisar los datos de una solicitud seleccionada. | 4 | Montalvo Vasquez, Bruno Rodrigo | Done |
+| US19 | Confirmar o rechazar una solicitud | T2-37 | Incorporar acciones de decisión | Presentar las opciones de confirmación y rechazo de una solicitud. | 4 | Luis Angel | Done |
+| US19 | Confirmar o rechazar una solicitud | T2-38 | Registrar la decisión | Actualizar el estado de la solicitud y mostrar el resultado. | 4 | Vargas, Deiby | Done |
+| US20 | Consultar alquileres activos | T2-39 | Mostrar alquileres en curso | Presentar las operaciones de alquiler que se encuentran activas. | 4 | Viza, Marlon | Done |
+| US20 | Consultar alquileres activos | T2-40 | Mostrar detalle del alquiler | Permitir revisar la maquinaria y los datos asociados a una operación activa. | 3 | Montalvo Vasquez, Bruno Rodrigo | Done |
+| US21 | Consultar estado de una solicitud de alquiler | T2-41 | Listar solicitudes propias | Mostrar al solicitante sus solicitudes de alquiler. | 4 | Manosalva Tovar, Miroslav Oscar | Done |
+| US21 | Consultar estado de una solicitud de alquiler | T2-42 | Mostrar estado de solicitud | Presentar el estado actual de la solicitud seleccionada. | 3 | Luis Angel | Done |
+| US22 | Gestionar entregas y devoluciones | T2-43 | Registrar entrega | Permitir registrar la entrega de la maquinaria asociada a un alquiler. | 5 | Vargas, Deiby | Done |
+| US22 | Gestionar entregas y devoluciones | T2-44 | Registrar devolución | Permitir registrar el retorno de la maquinaria y actualizar la operación. | 5 | Montalvo Vasquez, Bruno Rodrigo | Done |
+| US23 | Registrar mantenimiento | T2-45 | Construir formulario de mantenimiento | Capturar los datos de una intervención asociada a una maquinaria. | 4 | Viza, Marlon | Done |
+| US23 | Registrar mantenimiento | T2-46 | Guardar registro de mantenimiento | Registrar la intervención y mostrarla en la información del equipo. | 5 | Manosalva Tovar, Miroslav Oscar | Done |
+| US24 | Programar mantenimiento | T2-47 | Capturar programación | Permitir indicar la maquinaria, fecha y datos de un mantenimiento futuro. | 4 | Luis Angel | Done |
+| US24 | Programar mantenimiento | T2-48 | Mostrar mantenimientos programados | Presentar las intervenciones registradas para próximas fechas. | 4 | Montalvo Vasquez, Bruno Rodrigo | Done |
+| US25 | Registrar incidencia de maquinaria | T2-49 | Construir formulario de incidencia | Permitir describir una incidencia y asociarla a una maquinaria. | 4 | Vargas, Deiby | Done |
+| US25 | Registrar incidencia de maquinaria | T2-50 | Guardar incidencia | Registrar el problema reportado y mostrar la confirmación correspondiente. | 4 | Viza, Marlon | Done |
+| US26 | Consultar historial de maquinaria | T2-51 | Mostrar historial de mantenimiento | Presentar las intervenciones registradas para el equipo seleccionado. | 4 | Manosalva Tovar, Miroslav Oscar | Done |
+| US26 | Consultar historial de maquinaria | T2-52 | Mostrar historial de incidencias | Presentar los problemas registrados anteriormente para ese equipo. | 4 | Luis Angel | Done |
+| US15 | Consultar planes | T2-29 | Mostrar planes disponibles | Presentar las alternativas de suscripción en la Web App. | 4 | Montalvo Vasquez, Bruno Rodrigo | Done |
+| US15 | Consultar planes | T2-30 | Mostrar características de cada plan | Permitir comparar la información relevante de las alternativas. | 3 | Vargas, Deiby | Done |
+| US16 | Seleccionar plan | T2-31 | Incorporar selección de plan | Permitir elegir una de las alternativas presentadas. | 4 | Viza, Marlon | Done |
+| US16 | Seleccionar plan | T2-32 | Aplicar acceso según plan | Reflejar en la Web App las condiciones del plan seleccionado. | 5 | Montalvo Vasquez, Bruno Rodrigo | Done |
+| US17 | Gestionar suscripción | T2-33 | Mostrar suscripción actual | Presentar al usuario la información de su plan vigente. | 4 | Manosalva Tovar, Miroslav Oscar | Done |
+| US17 | Gestionar suscripción | T2-34 | Incorporar gestión del plan | Permitir realizar las acciones de administración disponibles para la suscripción. | 5 | Luis Angel | Done |
+| US27 | Consultar información de RentBuild | T2-53 | Presentar información del producto | Mostrar qué es RentBuild y a quién está dirigido en el Landing Page. | 3 | Montalvo Vasquez, Bruno Rodrigo | Done |
+| US27 | Consultar información de RentBuild | T2-54 | Presentar información del equipo | Mostrar la información institucional correspondiente a DataFlux. | 3 | Vargas, Deiby | Done |
+| US28 | Solicitar demostración | T2-55 | Construir formulario de demostración | Permitir que un visitante ingrese su solicitud desde el Landing Page. | 4 | Viza, Marlon | Done |
+| US28 | Solicitar demostración | T2-56 | Validar solicitud de demostración | Revisar los campos del formulario y mostrar su resultado al visitante. | 3 | Luis Angel | Done |
+| US29 | Contactar con RentBuild | T2-57 | Construir formulario de contacto | Permitir que el visitante redacte y envíe su consulta. | 4 | Montalvo Vasquez, Bruno Rodrigo | Done |
+| US29 | Contactar con RentBuild | T2-58 | Mostrar confirmación de contacto | Informar al visitante si su consulta fue registrada. | 2 | Manosalva Tovar, Miroslav Oscar | Done |
+| US30 | Visualizar propuesta de valor | T2-59 | Presentar propuesta principal | Mostrar el mensaje principal de RentBuild en la vista inicial. | 3 | Vargas, Deiby | Done |
+| US30 | Visualizar propuesta de valor | T2-60 | Incorporar llamada a la acción | Dar al visitante una opción visible para continuar desde la vista inicial. | 2 | Viza, Marlon | Done |
+| US31 | Explorar funcionalidades principales | T2-61 | Presentar funcionalidades | Mostrar las capacidades principales de RentBuild en el Landing Page. | 4 | Luis Angel | Done |
+| US31 | Explorar funcionalidades principales | T2-62 | Presentar beneficios | Explicar los beneficios vinculados con esas funcionalidades. | 3 | Montalvo Vasquez, Bruno Rodrigo | Done |
+| US32 | Identificar la solución para mi empresa | T2-63 | Presentar segmento de alquiler | Explicar la propuesta para empresas que alquilan maquinaria. | 3 | Manosalva Tovar, Miroslav Oscar | Done |
+| US32 | Identificar la solución para mi empresa | T2-64 | Presentar segmento constructor | Explicar la propuesta para empresas que necesitan alquilar maquinaria. | 3 | Vargas, Deiby | Done |
+| US33 | Acceder a la Web Application | T2-65 | Vincular acceso desde el Landing Page | Configurar los enlaces que dirigen al visitante hacia la Web App. | 3 | Viza, Marlon | Done |
+| US33 | Acceder a la Web Application | T2-66 | Comprobar enlaces de acceso | Revisar el destino y la navegación de los enlaces publicados. | 2 | Montalvo Vasquez, Bruno Rodrigo | Done |
+| US34 | Utilizar la plataforma desde dispositivos de diferentes tamaños | T2-67 | Adaptar vistas a distintos anchos | Ajustar la presentación de las vistas principales en pantallas de distintos tamaños. | 5 | Luis Angel | Done |
+| US34 | Utilizar la plataforma desde dispositivos de diferentes tamaños | T2-68 | Revisar navegación adaptable | Comprobar que menús, formularios y controles puedan utilizarse en esos tamaños. | 3 | Manosalva Tovar, Miroslav Oscar | Done |
+| US35 | Utilizar la plataforma en diferentes idiomas | T2-69 | Incorporar textos en español e inglés | Preparar los textos necesarios para las vistas incluidas en el alcance. | 5 | Vargas, Deiby | Done |
+| US35 | Utilizar la plataforma en diferentes idiomas | T2-70 | Incorporar cambio de idioma | Permitir alternar los textos disponibles durante la navegación. | 3 | Montalvo Vasquez, Bruno Rodrigo | Done |
+| US03 | Gestionar perfil | T2-05 | Mostrar información del perfil | Consultar y presentar los datos del usuario autenticado. | 4 | Manosalva Tovar, Miroslav Oscar | Done |
+| US03 | Gestionar perfil | T2-06 | Editar información del perfil | Permitir la actualización de los datos editables y mostrar el resultado. | 5 | Viza, Marlon | Done |
+| US01 | Registro de usuario | T2-01 | Construir formulario de registro | Presentar los campos necesarios y sus validaciones en la Web App. | 5 | Luis Angel | Done |
+| US01 | Registro de usuario | T2-02 | Integrar flujo de registro | Enviar los datos a la API simulada y mostrar el resultado al usuario. | 4 | Montalvo Vasquez, Bruno Rodrigo | Done |
+| US02 | Inicio de sesión | T2-03 | Construir vista de inicio de sesión | Presentar y validar los campos de acceso. | 4 | Manosalva Tovar, Miroslav Oscar | Done |
+| US02 | Inicio de sesión | T2-04 | Gestionar sesión de usuario | Procesar el acceso y dirigir al usuario a la vista correspondiente. | 5 | Vargas, Deiby | Done |
+| US04 | Recuperar contraseña | T2-09 | Construir vista de recuperación | Permitir el ingreso del dato necesario para solicitar la recuperación. | 4 | Viza, Marlon | Done |
+| US04 | Recuperar contraseña | T2-10 | Mostrar resultado de la solicitud | Validar el formulario y comunicar al usuario el resultado del proceso. | 3 | Luis Angel | Done |
+| US05 | Cerrar sesión | T2-07 | Incorporar acción de cierre de sesión | Agregar la opción de salir en la navegación de la Web App. | 2 | Manosalva Tovar, Miroslav Oscar | Done |
+| US05 | Cerrar sesión | T2-08 | Finalizar la sesión activa | Limpiar los datos de sesión y redirigir a la vista de acceso. | 3 | Vargas, Deiby | Done |
 
 #### 5.2.2.4. Development Evidence for Sprint Review
 
@@ -3878,6 +3885,11 @@ Plan y suscripción, con la comparación de los tres planes disponibles:
 
 Dado que el alcance del Sprint 2 se centró en la primera versión del Frontend de la Web Application, no se implementaron Web Services propios en este sprint. La Web Application consume una fake API con datos de prueba, por lo que aún no se cuenta con endpoints documentados con OpenAPI. La documentación del RESTful API se incorporará a partir del Sprint 3.
 
+| EndPoint                                          | Funciones |
+|:--------------------------------------------------| :--- |
+| `https://dataflux-landing-page.vercel.app/`       | Desplegar la Landing Page informativa del producto. |
+| `https://dataflux-webapp-eight.vercel.app/`       | Desplegar el Frontend de la aplicación web para interacción del usuario. |
+
 #### 5.2.2.7. Software Deployment Evidence for Sprint Review
 
 Durante el Sprint 2 se realizó el despliegue de la Web Application de RentBuild utilizando Vercel, plataforma empleada también para el Landing Page. Asimismo, se implementó una Fake API mediante JSON Server, desplegada en Render, con el propósito de proporcionar datos simulados para el funcionamiento y las pruebas de la aplicación.
@@ -3898,7 +3910,7 @@ Para publicar la Web Application se realizaron los siguientes pasos:
 ![paso-3-confirmacion.png](assets/sprint2-deployment/vercel/paso-3-confirmacion.png)
 ![paso-4-produccion.png](assets/sprint2-deployment/vercel/paso-4-produccion.png)
 
-**URL pública de la Web Application:** https://rentbuild-webapp.vercel.app/
+**URL pública de la Web Application:** https://dataflux-webapp-eight.vercel.app/
 
 **Despliegue de la Fake API en Render**
 
@@ -3925,6 +3937,7 @@ El procedimiento realizado fue el siguiente:
 **URL pública de la Landing Page:** https://dataflux-landing-page.vercel.app/
 
 De esta manera, se logró disponer de la Web Application y de la Fake API en entornos públicos, permitiendo realizar las pruebas de integración y demostrar los avances desarrollados durante el Sprint 2.
+
 #### 5.2.2.8. Team Collaboration Insights during Sprint
 
 Durante el Sprint 2, el equipo Dataflux trabajó colaborativamente en la estructura, desarrollo, integración y despliegue de la primera versión funcional de la Web Application de RentBuild. Esta iteración permitió continuar el trabajo realizado durante el Sprint 1, pasando de la presentación de la propuesta de valor mediante el Landing Page hacia una primera experiencia funcional dentro de la plataforma.
@@ -3988,13 +4001,11 @@ Asimismo, la actividad registrada es consistente con la Leadership-and-Collabora
 
 El Sprint 3 representa la transición de RentBuild desde una Web Application respaldada por una API simulada hacia una solución distribuida que incorpora un RESTful Web Service desarrollado con Java, Spring Boot, Spring Data JPA y MySQL.
 
-
-
 #### 5.2.3.1. Sprint Planning 3
 
-El Sprint 3 de RentBuild estuvo orientado a la consolidación funcional de la plataforma mediante el desarrollo de un RESTful Web Service propio, su integración con la Web Application implementada en Angular y la incorporación de persistencia de datos mediante MySQL. Durante la planificación, el equipo DataFlux priorizó la sustitución de la Fake API utilizada en el Sprint 2 por servicios reales desarrollados con Java y Spring Boot, organizados siguiendo principios de Domain-Driven Design (DDD), arquitectura por capas y Command Query Responsibility Segregation (CQRS).
+El Sprint 3 de RentBuild estuvo orientado a la consolidación funcional de la plataforma mediante el desarrollo de Web Services propios bajo el estilo arquitectónico RESTful API, su integración con la Frontend Web Application implementada en Vue Framework (utilizando HTML5, CSS3, JavaScript y PrimeVue bajo el lenguaje de diseño Material Design) y la incorporación de persistencia de datos relacional mediante MySQL Server / PostgreSQL. Durante la planificación, el equipo DataFlux priorizó la sustitución de la Fake API utilizada en el Sprint 2 por servicios reales desarrollados con ASP.NET Core Framework y Entity Framework Core, utilizando C# como lenguaje de programación, organizados siguiendo principios de Domain-Driven Design (DDD), arquitectura por capas y Command Query Responsibility Segregation (CQRS).
 
-Asimismo, se consideraron la implementación de los principales procesos de negocio, la documentación de los endpoints mediante OpenAPI y Swagger UI, la ejecución de pruebas y la preparación de los entornos de despliegue correspondientes a la entrega AV2. La planificación y coordinación general del Sprint estuvieron lideradas por Delgado Perez, James Caleb, quien organizó el seguimiento de los avances técnicos, la integración de los componentes y las actividades necesarias para consolidar los entregables del proyecto.
+Asimismo, se consideraron la implementación de los principales procesos de negocio, la documentación de los endpoints mediante OpenAPI Specification vía Swagger, la ejecución de pruebas y la preparación de los entornos de despliegue correspondientes a la entrega AV2. La planificación y coordinación general del Sprint estuvieron lideradas por Montalvo Vásquez, Bruno Rodrigo y Manosalva Tovar, Miroslav Oscar (junto al equipo conformado por Cisneros Salas, Luis Angel; Viza Quispe, Marlon Packard y Vargas Manchinelli, Deiby Juan), quienes organizaron el seguimiento de los avances técnicos, la integración de los componentes y las actividades necesarias para consolidar los entregables del proyecto.
 
 A continuación, se presenta la tabla resumen del Sprint Planning 3:
 
@@ -4005,106 +4016,108 @@ A continuación, se presenta la tabla resumen del Sprint Planning 3:
 | Date | 2026-11-04 |
 | Time | 05:00 PM |
 | Location | Reunión virtual mediante Discord. |
-| Prepared By | Delgado Perez, James Caleb |
-| Attendees (to planning meeting) | Delgado Perez, James Caleb / Montalvo Vasquez, Bruno Rodrigo / Manosalva Tovar, Miroslav Oscar / Paredes Chavez, Carlos Augusto |
-| Sprint 2 Review Summary | Durante el Sprint 2 se desarrolló y desplegó la primera versión funcional de la Web Application de RentBuild utilizando Angular. Esta versión incorporó interfaces para autenticación, administración de perfiles empresariales, gestión de inventario, solicitudes de alquiler, entregas, devoluciones, mantenimiento y suscripciones. Para representar los principales recorridos funcionales se utilizó una Fake API implementada con JSON Server y desplegada en Render. Asimismo, se estableció la navegación entre la Landing Page y la Web Application, publicadas en Netlify y Vercel, respectivamente. Como resultado, el equipo consolidó una primera experiencia funcional que permitió establecer las bases para la integración con servicios RESTful propios durante el Sprint 3. |
-| Sprint 2 Retrospective Summary | El equipo identificó como principales fortalezas el desarrollo progresivo de las funcionalidades de la Web Application, la organización colaborativa mediante Git y GitHub y la disponibilidad de versiones desplegadas de los productos digitales. Como oportunidades de mejora, se reconoció la necesidad de sustituir la API simulada por un backend real, incorporar persistencia mediante MySQL, reforzar la seguridad y autorización de los servicios, mejorar la correspondencia entre los artefactos arquitectónicos y la implementación, y fortalecer las pruebas de integración. Asimismo, se identificó la importancia de mantener actualizadas las evidencias técnicas y la documentación de los servicios para facilitar su revisión durante la siguiente entrega. |
+| Prepared By | Montalvo Vásquez, Bruno Rodrigo |
+| Attendees (to planning meeting) | Montalvo Vásquez, Bruno Rodrigo / Manosalva Tovar, Miroslav Oscar / Cisneros Salas, Luis Angel / Viza Quispe, Marlon Packard / Vargas Manchinelli, Deiby Juan |
+| Sprint 2 Review Summary | Durante el Sprint 2 se desarrolló y desplegó la primera versión funcional de la Web Application de RentBuild utilizando Vue Framework (con HTML5, CSS3, JavaScript y PrimeVue bajo el lenguaje de diseño Material Design). Esta versión incorporó interfaces para autenticación, administración de perfiles empresariales, gestión de inventario, solicitudes de alquiler, entregas, devoluciones, mantenimiento y suscripciones. Para representar los principales recorridos funcionales se utilizó una Fake API implementada con JSON Server y desplegada en Render. Asimismo, se estableció la navegación entre la Landing Page y la Web Application, publicadas en Vercel. Como resultado, el equipo consolidó una primera experiencia funcional que permitió establecer las bases para la integración con servicios RESTful propios durante el Sprint 3. |
+| Sprint 2 Retrospective Summary | El equipo identificó como principales fortalezas el desarrollo progresivo de las funcionalidades de la Web Application, la organización colaborativa mediante Git y GitHub y la disponibilidad de versiones desplegadas de los productos digitales. Como oportunidades de mejora, se reconoció la necesidad de sustituir la API simulada por un backend real, incorporar persistencia relacional mediante MySQL Server / PostgreSQL, reforzar la seguridad y autorización de los servicios, mejorar la correspondencia entre los artefactos arquitectónicos y la implementación, y fortalecer las pruebas de integración. Asimismo, se identificó la importancia de mantener actualizadas las evidencias técnicas y la documentación de los servicios para facilitar su revisión durante la siguiente entrega. |
 | **Sprint Goal & User Stories** | |
-| Sprint 3 Goal | **Nuestro enfoque está en** permitir que las empresas constructoras y las empresas de alquiler de maquinaria utilicen los principales procesos de RentBuild mediante una Web Application integrada con servicios RESTful propios y persistencia real de información.<br><br>**Creemos que esto proporcionará** una experiencia más confiable y funcional para ambos segmentos objetivo, al permitir consultar maquinaria, gestionar solicitudes de alquiler y acceder a información actualizada de sus operaciones mediante una plataforma integrada, sin depender de una API simulada.<br><br>**Esto se confirmará cuando** una empresa constructora pueda registrarse, autenticarse, consultar maquinaria disponible y registrar una solicitud de alquiler desde la Web Application; una empresa de alquiler pueda consultar y gestionar las solicitudes correspondientes; y los servicios REST utilizados estén disponibles mediante el backend desarrollado con Spring Boot y documentados a través de OpenAPI y Swagger UI. |
+| Sprint 3 Goal | **Nuestro enfoque está en** permitir que las empresas constructoras y las empresas de alquiler de maquinaria gestionen sus principales operaciones comerciales desde RentBuild, facilitando la consulta de maquinaria, la administración de solicitudes de alquiler y el seguimiento de los servicios contratados.<br><br>**Creemos que esto proporcionará** una experiencia más eficiente para ambos segmentos de clientes, al mejorar la coordinación entre las empresas constructoras y las empresas de alquiler, centralizar la información de sus operaciones y facilitar la administración de sus actividades comerciales.<br><br>**Esto se confirmará cuando** una empresa constructora pueda consultar maquinaria disponible y solicitar su alquiler, mientras que una empresa de alquiler pueda administrar las solicitudes recibidas, gestionar las reservas, registrar entregas y devoluciones y supervisar el mantenimiento de sus equipos, manteniendo la información de sus operaciones disponible y actualizada dentro de RentBuild. |
 | Sprint 3 Velocity | 86 Story Points completados en `develop` al corte documentado del Sprint 3, con 8 Story Points en progreso. Esta cifra representa el avance observado; la capacidad estimada inicialmente para el Sprint no consta por separado en el registro disponible. |
 | Sum of Story Points | 94 Story Points registrados para el Sprint 3. |
 
 #### 5.2.3.2. Aspect Leaders and Collaborators
 
-Durante el Sprint 3, el equipo DataFlux organizó sus responsabilidades considerando los principales aspectos funcionales y técnicos necesarios para consolidar RentBuild. Estas actividades comprendieron el desarrollo del backend mediante Spring Boot, la integración de la Web Application desarrollada en Angular, la planificación y actualización del Sprint Backlog, las entrevistas de validación, la revisión de los artefactos arquitectónicos y de base de datos, la documentación técnica y el despliegue de la plataforma.
+Durante el Sprint 3, el equipo DataFlux organizó sus responsabilidades considerando los principales aspectos funcionales y técnicos necesarios para consolidar RentBuild. Estas actividades comprendieron el desarrollo de los Web Services bajo el estilo arquitectónico RESTful API mediante ASP.NET Core Framework con Entity Framework Core (C#), la integración de la Frontend Web Application desarrollada en Vue Framework (utilizando HTML5, CSS3, JavaScript y PrimeVue bajo Material Design), la planificación y actualización del Sprint Backlog, las entrevistas de validación, la revisión de los artefactos arquitectónicos y de base de datos, la documentación técnica (incluyendo OpenAPI Specification vía Swagger) y el despliegue de la plataforma.
 
-El liderazgo general y la coordinación del Sprint estuvieron a cargo de Delgado Perez, James Caleb, quien asumió la organización de las actividades de desarrollo, integración, documentación y despliegue, así como el seguimiento de los entregables correspondientes a la AV2. Los demás integrantes participaron en la implementación de funcionalidades y asumieron responsabilidades específicas según las actividades asignadas.
+El liderazgo general y la coordinación del Sprint estuvieron a cargo de Montalvo Vásquez, Bruno Rodrigo y Cisneros Salas, Luis Angel, quienes asumieron la organización de las actividades de desarrollo, integración, documentación y despliegue, así como el seguimiento de los entregables correspondientes a la AV2. Los demás integrantes (Manosalva Tovar, Miroslav Oscar; Viza Quispe, Marlon Packard y Vargas Manchinelli, Deiby Juan) participaron activamente en la implementación de funcionalidades y asumieron responsabilidades específicas según las actividades asignadas.
 
 La distribución de responsabilidades se representa mediante una Leadership-and-Collaboration Matrix (LACX), en la cual la letra **L** identifica al integrante responsable principal de cada aspecto (Leader), mientras que la letra **C** identifica a los integrantes que participaron como colaboradores (Collaborators). Esta matriz permite visualizar la distribución de responsabilidades y mantener una coordinación efectiva durante el desarrollo del Sprint.
 
 Los aspectos considerados fueron el desarrollo de servicios RESTful, la integración de la Web Application, las entrevistas de validación, la planificación del Sprint Backlog, la documentación técnica, el diseño de base de datos y el despliegue de la solución.
 
 | Team Member (Last Name, First Name) | GitHub Username | Backend REST Services | Web Application Integration | Validation Interview | Sprint Backlog | Documentation | Database Design | Deployment |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| Delgado Perez, James Caleb | JAmsy06 | **L** | **L** | C | C | **L** | C | **L** |
-| Montalvo Vasquez, Bruno Rodrigo | TartaroZ | C | C | **L** | **L** | C | C | C |
-| Manosalva Tovar, Miroslav Oscar | Miroa123 | C | C | C | C | C | C | C |
-| Paredes Chavez, Carlos Augusto | CarlossUPC | C | C | C | C | C | **L** | C |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |:---------------:|:----------:|
+| Montalvo Vásquez, Bruno Rodrigo | TartaroZ | C | **L** | **L** | **L** | **L** |        C        |   **L**    |
+| Cisneros Salas, Luis Angel | LuisAngelCS | **L** | **L** | C | C | C |        C        |   **L**    |
+| Viza Quispe, Marlon Packard | MarlonViza | C | C | C | C | C |      **L**      |     C      |
+| Manosalva Tovar, Miroslav Oscar | Miroa123 | C | C | C | C | C |        C        |     C      |
+| Vargas Manchinelli, Deiby Juan | DeibyVargas | C | C | C | C | C |        C        |     C      |
 
-En el desarrollo del backend, el equipo colaboró en la implementación de los servicios correspondientes a los Bounded Contexts IAM, Profiles, Inventory, Rentals, Maintenance y Subscriptions, junto con las capacidades transversales de Shared. James asumió la coordinación técnica general de estas actividades, participando en la integración de los componentes y en la preparación de la plataforma para su funcionamiento junto con la Web Application.
+En el desarrollo del backend, el equipo colaboró en la implementación de los servicios correspondientes a los Bounded Contexts IAM, Profiles, Inventory, Rentals, Maintenance y Subscriptions, junto con las capacidades transversales de Shared. Luis Angel asumió la coordinación técnica general del desarrollo backend en ASP.NET Core y Entity Framework Core, participando en la integración de los componentes y en la preparación de la plataforma para su funcionamiento junto con la Web Application en Vue.
 
-Bruno contribuyó al desarrollo e integración del backend y asumió responsabilidades principales relacionadas con las entrevistas de validación, las evaluaciones heurísticas y la actualización de los artefactos de planificación, incluyendo las User Stories y el Product Backlog del Sprint 2. Asimismo, participó en la preparación de las evidencias de ejecución correspondientes al Sprint 3 y en las correcciones del Event Storming.
-
+Bruno y Luis Angel contribuyeron conjuntamente al desarrollo e integración entre el backend y la Web Application; además, Bruno asumió responsabilidades principales relacionadas con las entrevistas de validación, las evaluaciones heurísticas y la actualización de los artefactos de planificación, incluyendo las User Stories y el Product Backlog del Sprint 2. Asimismo, participó en la preparación de las evidencias de ejecución correspondientes al Sprint 3 y en las correcciones del Event Storming.
 
 Miroslav participó en la implementación de funcionalidades del backend relacionadas con la gestión de maquinaria, las reglas de negocio, la disponibilidad y los servicios RESTful. También contribuyó a la revisión del Design-Level Event Storming y al análisis de las entrevistas de validación considerando criterios de usabilidad, arquitectura de información e Inclusive Design.
 
-Carlos participó en el desarrollo del backend y asumió responsabilidades principales relacionadas con la corrección y actualización de los diagramas C4, los diagramas de clases, la representación de los componentes del backend y el diseño de base de datos. Estas actividades permitieron mejorar la coherencia entre los artefactos arquitectónicos, la estructura de persistencia y la implementación técnica de RentBuild.
+Marlon participó en el desarrollo del backend y asumió responsabilidades principales relacionadas con la corrección y actualización de los diagramas C4, los diagramas de clases, la representación de los componentes del backend y el diseño de base de datos relacional. Estas actividades permitieron mejorar la coherencia entre los artefactos arquitectónicos, la estructura de persistencia y la implementación técnica de RentBuild.
 
-Adicionalmente, James lideró la documentación de los apartados del Sprint 3, incluyendo Sprint Backlog 3, Development Evidence for Sprint Review, Services Documentation Evidence for Sprint Review y Software Deployment Evidence for Sprint Review. También coordinó las actividades de integración y despliegue del backend en Northflank, la Web Application en Vercel y la Landing Page en Netlify, así como la preparación del video About the Product y la presentación About the Team.
+Deiby colaboró en el desarrollo e implementación de módulos clave del backend en ASP.NET Core, apoyando en la construcción de endpoints RESTful, validaciones de dominio, lógica de negocio y pruebas funcionales de los servicios para asegurar su correcta integración con la base de datos.
 
-Esta organización permitió distribuir las responsabilidades entre los cuatro integrantes, mantener una coordinación técnica centralizada y promover la colaboración durante las actividades de desarrollo, validación, documentación y despliegue. Como resultado, el equipo avanzó en la consolidación de RentBuild como una plataforma web integrada con servicios RESTful propios y una base de datos MySQL.
+Adicionalmente, Bruno lideró la documentación de los apartados del Sprint 3, incluyendo Sprint Backlog 3, Development Evidence for Sprint Review, Services Documentation Evidence for Sprint Review y Software Deployment Evidence for Sprint Review. También coordinó las actividades de integración y despliegue del backend en Northflank, la Web Application en Vercel y la Landing Page en Vercel / Netlify, así como la preparación del video About the Product y la presentación About the Team.
 
-
+Esta organización permitió distribuir las responsabilidades entre los integrantes, mantener una coordinación técnica centralizada y promover la colaboración durante las actividades de desarrollo, validación, documentación y despliegue. Como resultado, el equipo avanzó en la consolidación de RentBuild como una plataforma web integrada con servicios RESTful propios y una base de datos relacional (MySQL Server / PostgreSQL).
 
 ### 5.2.3.3. Sprint Backlog 3
 
-Durante el Sprint 3, el equipo DataFlux orientó sus actividades al desarrollo e integración del backend de RentBuild, plataforma SaaS destinada a la gestión y alquiler de maquinaria de construcción. El propósito principal fue sustituir los servicios simulados utilizados en iteraciones anteriores por una API REST funcional, desarrollada con Java 27, Spring Boot y MySQL, e integrada con la Web Application implementada en Angular.
+Durante el Sprint 3, el equipo DataFlux orientó sus actividades al desarrollo e integración del backend de RentBuild, plataforma SaaS destinada a la gestión y alquiler de maquinaria de construcción. El propósito principal fue sustituir los servicios simulados utilizados en iteraciones anteriores por Web Services reales bajo el estilo arquitectónico RESTful API, desarrollados con ASP.NET Core Framework, Entity Framework Core (C#) y persistencia relacional en MySQL Server / PostgreSQL, e integrados con la Frontend Web Application implementada en Vue Framework (utilizando HTML5, CSS3, JavaScript y PrimeVue bajo el lenguaje de diseño Material Design).
 
-La planificación comprendió la implementación de servicios para autenticación, perfiles empresariales, gestión de maquinaria, disponibilidad, solicitudes de alquiler, entregas, devoluciones, mantenimiento, incidencias y suscripciones. Asimismo, se contemplaron actividades relacionadas con la persistencia de datos, validación de solicitudes, gestión de respuestas HTTP y documentación OpenAPI.
+La planificación comprendió la implementación de servicios para autenticación, perfiles empresariales, gestión de maquinaria, disponibilidad, solicitudes de alquiler, entregas, devoluciones, mantenimiento, incidencias y suscripciones. Asimismo, se contemplaron actividades relacionadas con la persistencia de datos, validación de solicitudes, gestión de respuestas HTTP y documentación mediante OpenAPI Specification vía Swagger.
 
-Para organizar y supervisar el avance de estas actividades se utilizó Trello, mediante un tablero denominado **Spring Backlog 3 - RentBuild**, estructurado bajo un flujo Kanban con las listas To-Do, In-Progress, Review y Done.
+Para organizar y supervisar el avance de estas actividades se utilizó Trello, mediante un tablero denominado **Sprint Backlog 3 - RentBuild**, estructurado bajo un flujo Kanban con las listas To-Do, In-Progress, Review y Done.
 
-**Sprint Goal:** Implementar e integrar los servicios principales del backend de RentBuild con la Web Application y la base de datos MySQL, permitiendo la ejecución de operaciones reales mediante endpoints REST y reduciendo la dependencia de los servicios simulados.
+**Sprint Goal:** **Nuestro enfoque está en** permitir que las empresas constructoras y las empresas de alquiler de maquinaria gestionen sus principales operaciones comerciales desde RentBuild, facilitando la consulta de maquinaria, la administración de solicitudes de alquiler y el seguimiento de los servicios contratados. **Creemos que esto proporcionará** una experiencia más eficiente para ambos segmentos de clientes, al mejorar la coordinación entre las empresas constructoras y las empresas de alquiler, centralizar la información de sus operaciones y facilitar la administración de sus actividades comerciales. **Esto se confirmará cuando** una empresa constructora pueda consultar maquinaria disponible y solicitar su alquiler, mientras que una empresa de alquiler pueda administrar las solicitudes recibidas, gestionar las reservas, registrar entregas y devoluciones y supervisar el mantenimiento de sus equipos, manteniendo la información de sus operaciones disponible y actualizada dentro de RentBuild.
 
-**Sprint Backlog Board:** Pendiente de incorporar el enlace compartido del tablero Trello.
+**Sprint Backlog Board:** https://trello.com/invite/b/6b0e381952bbaa431cdd4810/ATTI3eeb77c113279a62dc5233b5ebebc5953133745C/sprint-backlog-3-dataflux
 
 #### Evidencias del Sprint Backlog 3
 
 Las siguientes capturas muestran la organización del Sprint Backlog 3, sus Technical Stories y el estado de avance de las actividades registradas por el equipo.
 
-![Vista general del Sprint Backlog 3](assets/images/sprint-3/trello/trello-sprint3-1.png)
-
-*Figura 1. Vista general del tablero Trello correspondiente al Sprint 3 de RentBuild.*
-
-![Actividades de alquileres y mantenimiento](assets/images/sprint-3/trello/trello-sprint3-2.png)
-
-*Figura 2. Evidencia de las actividades técnicas relacionadas con alquileres, entregas, devoluciones y mantenimiento.*
-
-![Actividades de backend e infraestructura](assets/images/sprint-3/trello/trello-sprint3-3.png)
-
-*Figura 3. Evidencia de las actividades relacionadas con autenticación, persistencia, validaciones y servicios REST.*
-
-![Actividades de documentación y perfiles](assets/images/sprint-3/trello/trello-sprint3-4.png)
-
-*Figura 4. Evidencia de las actividades de documentación OpenAPI, gestión de perfiles y respuestas HTTP.*
+![Vista general del Sprint Backlog 3](assets/images/trello/sprint-backlog-3.png)
 
 #### Sprint Backlog 3 Task Distribution
 
 La distribución del trabajo se organizó mediante 16 Technical Stories, identificadas desde TS01 hasta TS16. Estas actividades representan funcionalidades y tareas técnicas necesarias para la implementación de los servicios principales de RentBuild.
 
-La tabla mantiene las columnas solicitadas en el enunciado oficial del proyecto. Los estados proceden de las capturas del tablero Trello. Las estimaciones en horas son propuestas retrospectivas y los responsables son asignaciones sugeridas a partir de los historiales Git; ambos datos requieren confirmación del equipo, pues no están acreditados como registros originales de planificación.
+La tabla mantiene las columnas solicitadas en el enunciado oficial del proyecto. Los estados proceden de las capturas del tablero Trello. Las estimaciones en horas son propuestas retrospectivas y los responsables son asignaciones sugeridas a partir de los historiales Git y la matriz de responsabilidades del equipo DataFlux; ambos datos requieren confirmación del equipo, pues no están acreditados como registros originales de planificación.
 
 | Sprint # | Sprint 3 |
-|---|---|
+| :--- | :--- |
 
 | Story Id | Story Title | Task Id | Task Title | Task Description | Estimation (Hours) | Assigned To | Status |
-|---|---|---|---|---|---:|---|---|
-| TS01 | Exposición de servicios REST | TS01 | Exponer API REST de RentBuild | Configurar la infraestructura necesaria para publicar los servicios REST de los módulos de la plataforma. | 12 | James Caleb | Done |
-| TS02 | Gestión de perfiles empresariales | TS02 | Implementar servicios REST de perfiles | Desarrollar operaciones para registrar, consultar y administrar la información de las empresas. | 14 | Bruno | Done |
-| TS03 | Gestión de maquinaria | TS03 | Implementar servicios REST de maquinaria | Desarrollar operaciones para registrar, consultar, actualizar y administrar equipos de construcción. | 20 | Miroslav | Done |
-| TS04 | Disponibilidad de maquinaria | TS04 | Consultar disponibilidad de equipos | Implementar consultas y validaciones de disponibilidad relacionadas con las operaciones de alquiler. | 12 | Miroslav | Done |
-| TS05 | Solicitudes de alquiler | TS05 | Gestionar solicitudes de alquiler | Implementar operaciones para registrar, consultar y gestionar solicitudes de alquiler de equipos. | 20 | CarlossUPC | Done |
-| TS06 | Reservas y estados de alquiler | TS06 | Gestionar reservas y estados | Desarrollar operaciones para administrar las reservas y las transiciones de estado durante el alquiler. | 18 | CarlossUPC | Done |
-| TS07 | Entregas y devoluciones | TS07 | Gestionar entregas y devoluciones | Implementar operaciones para registrar la entrega y devolución de maquinaria, considerando las reglas del ciclo de alquiler. | 16 | CarlossUPC | Done |
-| TS08 | Mantenimiento e incidencias | TS08 | Implementar servicios de mantenimiento | Desarrollar operaciones para registrar incidencias, gestionar mantenimientos y consultar el historial correspondiente. | 24 | CarlossUPC | Done |
-| TS09 | Planes y suscripciones | TS09 | Implementar servicios de suscripciones | Desarrollar operaciones para consultar planes y gestionar el ciclo de vida de las suscripciones. | 16 | Miroslav | Done |
-| TS10 | Autenticación y autorización | TS10 | Implementar autenticación y seguridad | Desarrollar el registro e inicio de sesión, la autenticación JWT y las restricciones de acceso correspondientes. | 20 | Bruno | Done |
-| TS11 | Notificaciones transaccionales | TS11 | Integrar SendGrid | Integrar un servicio externo para el envío de notificaciones transaccionales relacionadas con las operaciones de RentBuild. | 12 | Sin asignación confirmada | To-Do |
-| TS12 | Persistencia de información | TS12 | Implementar persistencia JPA y MySQL | Configurar entidades de persistencia, repositorios y adaptadores para almacenar información del dominio. | 20 | James Caleb | Done |
-| TS13 | Validación de solicitudes | TS13 | Validar requests de la API REST | Incorporar validaciones para los datos recibidos por los endpoints y controlar solicitudes incorrectas. | 12 | James Caleb | Done |
-| TS14 | Gestión de errores HTTP | TS14 | Estandarizar respuestas y errores | Implementar respuestas HTTP apropiadas y mecanismos de gestión de excepciones. | 12 | James Caleb | Done |
-| TS15 | Documentación de servicios | TS15 | Documentar API mediante OpenAPI | Configurar Springdoc OpenAPI y Swagger UI para documentar los recursos REST disponibles. | 10 | James Caleb | Done |
-| TS16 | Servicios de mapas | TS16 | Integrar servicios de mapas | Incorporar servicios geográficos externos para apoyar los procesos de entrega y devolución de maquinaria. | 16 | Sin asignación confirmada | To-Do |
+| :---: | :--- | :---: | :--- | :--- | :---: | :--- | :---: |
+| TS01 | Exposición de servicios REST | T3-01 | Configurar estructura de la API REST | Preparar la estructura y configuración inicial en ASP.NET Core para exponer los recursos RESTful de RentBuild. | 6 | Cisneros Salas, Luis Angel | Done |
+| TS01 | Exposición de servicios REST | T3-02 | Publicar y verificar endpoints | Habilitar los endpoints de los módulos y comprobar que respondan mediante HTTP. | 6 | Cisneros Salas, Luis Angel | Done |
+| TS02 | Gestión de perfiles empresariales | T3-03 | Implementar operaciones de perfiles | Desarrollar los servicios para registrar y actualizar la información de los perfiles empresariales. | 7 | Montalvo Vásquez, Bruno Rodrigo | Done |
+| TS02 | Gestión de perfiles empresariales | T3-04 | Implementar consultas de perfiles | Permitir consultar los perfiles empresariales mediante los criterios requeridos por la aplicación. | 7 | Montalvo Vásquez, Bruno Rodrigo | Done |
+| TS03 | Gestión de maquinaria | T3-05 | Implementar registro y actualización de equipos | Desarrollar las operaciones para registrar maquinaria y modificar su información. | 8 | Manosalva Tovar, Miroslav Oscar | Done |
+| TS03 | Gestión de maquinaria | T3-06 | Implementar consulta y eliminación de equipos | Desarrollar las operaciones para consultar los equipos registrados y eliminarlos cuando corresponda. | 8 | Manosalva Tovar, Miroslav Oscar | Done |
+| TS04 | Disponibilidad de maquinaria | T3-07 | Implementar consulta de disponibilidad | Desarrollar la operación que permite consultar la disponibilidad de una maquinaria. | 6 | Manosalva Tovar, Miroslav Oscar | Done |
+| TS04 | Disponibilidad de maquinaria | T3-08 | Validar periodos y bloqueos | Incorporar las validaciones necesarias para evaluar la disponibilidad durante un periodo solicitado. | 6 | Manosalva Tovar, Miroslav Oscar | Done |
+| TS05 | Solicitudes de alquiler | T3-09 | Implementar registro de solicitudes | Desarrollar la operación para registrar una nueva solicitud de alquiler. | 8 | Vargas Manchinelli, Deiby Juan | Done |
+| TS05 | Solicitudes de alquiler | T3-10 | Implementar consulta y gestión de solicitudes | Permitir consultar solicitudes y ejecutar las operaciones de gestión correspondientes. | 8 | Vargas Manchinelli, Deiby Juan | Done |
+| TS06 | Reservas y estados de alquiler | T3-11 | Implementar gestión de reservas | Desarrollar las operaciones necesarias para reservar maquinaria durante un periodo. | 8 | Vargas Manchinelli, Deiby Juan | Done |
+| TS06 | Reservas y estados de alquiler | T3-12 | Implementar transiciones de estado | Incorporar las reglas para actualizar los estados de las operaciones de alquiler. | 8 | Vargas Manchinelli, Deiby Juan | Done |
+| TS07 | Entregas y devoluciones | T3-13 | Implementar registro de entregas | Desarrollar la operación para registrar la entrega de maquinaria asociada a un alquiler. | 8 | Vargas Manchinelli, Deiby Juan | Done |
+| TS07 | Entregas y devoluciones | T3-14 | Implementar registro de devoluciones | Desarrollar la operación para registrar la devolución y actualizar la información del alquiler. | 8 | Vargas Manchinelli, Deiby Juan | Done |
+| TS08 | Mantenimiento e incidencias | T3-15 | Implementar registro de mantenimientos | Desarrollar las operaciones para registrar y actualizar intervenciones de mantenimiento. | 8 | Viza Quispe, Marlon Packard | Done |
+| TS08 | Mantenimiento e incidencias | T3-16 | Implementar gestión de incidencias e historial | Permitir registrar incidencias y consultar la información histórica relacionada con los equipos. | 8 | Viza Quispe, Marlon Packard | Done |
+| TS09 | Planes y suscripciones | T3-17 | Implementar consulta de planes | Desarrollar el servicio para consultar los planes de suscripción disponibles. | 8 | Manosalva Tovar, Miroslav Oscar | Done |
+| TS09 | Planes y suscripciones | T3-18 | Implementar gestión de suscripciones | Desarrollar las operaciones para crear, modificar y cancelar suscripciones de usuarios. | 8 | Manosalva Tovar, Miroslav Oscar | Done |
+| TS10 | Autenticación y autorización | T3-19 | Implementar registro e inicio de sesión | Desarrollar los servicios de registro de usuario y autenticación de credenciales. | 8 | Montalvo Vásquez, Bruno Rodrigo | Done |
+| TS10 | Autenticación y autorización | T3-20 | Configurar JWT y control de acceso | Incorporar la generación y validación de tokens JWT y las restricciones de acceso a los recursos. | 8 | Montalvo Vásquez, Bruno Rodrigo | Done |
+| TS11 | Notificaciones transaccionales | T3-21 | Configurar conexión con proveedor de correo | Preparar la configuración necesaria para conectar RentBuild con el servicio externo de notificaciones transaccionales. | 6 | Sin asignación confirmada | To-Do |
+| TS11 | Notificaciones transaccionales | T3-22 | Implementar envío de correos transaccionales | Desarrollar el mecanismo de envío y manejo de errores para las notificaciones por correo. | 6 | Sin asignación confirmada | To-Do |
+| TS12 | Persistencia de información | T3-23 | Configurar entidades y mapeos EF Core | Definir las entidades de persistencia en Entity Framework Core y sus correspondencias con la información del dominio. | 10 | Viza Quispe, Marlon Packard | Done |
+| TS12 | Persistencia de información | T3-24 | Implementar repositorios y conexión relacional | Configurar repositorios en C# y la conexión con MySQL Server / PostgreSQL necesaria para almacenar y recuperar información. | 10 | Viza Quispe, Marlon Packard | Done |
+| TS13 | Validación de solicitudes | T3-25 | Incorporar validaciones de entrada | Definir y aplicar reglas de validación para los datos recibidos por los endpoints. | 6 | Cisneros Salas, Luis Angel | Done |
+| TS13 | Validación de solicitudes | T3-26 | Gestionar solicitudes inválidas | Controlar los datos que no cumplen las reglas y comunicar los errores de validación. | 6 | Cisneros Salas, Luis Angel | Done |
+| TS14 | Gestión de errores HTTP | T3-27 | Implementar manejo centralizado de excepciones | Incorporar mecanismos middleware en ASP.NET Core para capturar y procesar excepciones generadas por la API. | 6 | Cisneros Salas, Luis Angel | Done |
+| TS14 | Gestión de errores HTTP | T3-28 | Estandarizar respuestas HTTP | Unificar los formatos y códigos de respuesta para operaciones exitosas y fallidas. | 6 | Cisneros Salas, Luis Angel | Done |
+| TS15 | Documentación de servicios | T3-29 | Configurar documentación OpenAPI | Incorporar la configuración necesaria en ASP.NET Core para generar la documentación OpenAPI de los servicios REST. | 5 | Cisneros Salas, Luis Angel | Done |
+| TS15 | Documentación de servicios | T3-30 | Publicar y revisar Swagger UI | Habilitar la interfaz de documentación Swagger y verificar la descripción de los endpoints disponibles. | 5 | Cisneros Salas, Luis Angel | Done |
+| TS16 | Servicios de mapas | T3-31 | Evaluar e incorporar proveedor de mapas | Preparar la integración con un proveedor geográfico para apoyar la ubicación de operaciones de entrega y devolución. | 8 | Sin asignación confirmada | To-Do |
+| TS16 | Servicios de mapas | T3-32 | Implementar visualización y validación geográfica | Desarrollar el consumo de los servicios de mapas y comprobar la información geográfica utilizada. | 8 | Sin asignación confirmada | To-Do |
 
 #### Seguimiento y resultados del Sprint Backlog
 
@@ -4135,9 +4148,9 @@ En conclusión, el Sprint Backlog 3 refleja la priorización del desarrollo de s
 
 ### 5.2.3.4. Development Evidence for Sprint Review
 
-Durante el Sprint 3, el equipo DataFlux llevó a cabo la implementación y consolidación de los servicios backend de RentBuild, así como su integración con la Web Application desarrollada en Angular. El trabajo tuvo como objetivo disponer de una arquitectura funcional que permitiera ejecutar las operaciones principales de la plataforma mediante servicios REST y persistencia de información en una base de datos relacional.
+Durante el Sprint 3, el equipo DataFlux llevó a cabo la implementación y consolidación de los Web Services backend de RentBuild, así como su integración con la Frontend Web Application desarrollada en Vue Framework (utilizando HTML5, CSS3, JavaScript y PrimeVue bajo el lenguaje de diseño Material Design). El trabajo tuvo como objetivo disponer de una arquitectura funcional que permitiera ejecutar las operaciones principales de la plataforma mediante servicios RESTful y persistencia de información en una base de datos relacional.
 
-El backend fue desarrollado utilizando Java 27, Spring Boot 4.1.2, Spring Security, Spring Data JPA y MySQL. Por su parte, la Web Application fue adaptada para consumir los endpoints reales, reemplazando progresivamente la Fake API utilizada en las iteraciones anteriores.
+El backend fue desarrollado utilizando ASP.NET Core Framework, Entity Framework Core, C#, autenticación basada en tokens JWT y cifrado BCrypt, junto con persistencia relacional en MySQL Server / PostgreSQL. Por su parte, la Web Application fue adaptada para consumir los endpoints reales, reemplazando progresivamente la Fake API utilizada en las iteraciones anteriores.
 
 La implementación se organizó considerando los principios de Domain-Driven Design (DDD), la separación de responsabilidades mediante Command Query Responsibility Segregation (CQRS) y la utilización de contratos de integración entre Bounded Contexts.
 
@@ -4149,15 +4162,15 @@ Los principales repositorios relacionados con el desarrollo técnico del Sprint 
 
 **Backend — RentBuild Platform**
 
-https://github.com/upc-pre-202620-1asi0729-7750-dataflux/rentBuild-platform
+https://github.com/upc-pre-202620-1asi0729-8093-dataflux/rentBuild-platform
 
-Contiene los servicios REST, la lógica de negocio, los modelos de dominio, los repositorios de persistencia, la configuración de seguridad y la documentación OpenAPI.
+Contiene los Web Services RESTful en ASP.NET Core (C#), la lógica de negocio, los modelos de dominio, los repositorios de persistencia con Entity Framework Core, la configuración de seguridad y la documentación OpenAPI Specification vía Swagger.
 
 **Frontend — RentBuild WebApp**
 
-https://github.com/upc-pre-202620-1asi0729-7750-dataflux/rentBuild-webapp
+https://github.com/upc-pre-202620-1asi0729-8093-dataflux/rentBuild-webapp
 
-Contiene la aplicación Angular, sus componentes de interfaz, servicios HTTP, navegación y adaptadores para consumir los recursos proporcionados por el backend.
+Contiene la Frontend Web Application desarrollada en Vue Framework (HTML5, CSS3, JavaScript y PrimeVue bajo Material Design), sus componentes de interfaz, servicios HTTP, navegación y adaptadores para consumir los recursos proporcionados por el backend.
 
 #### Organización del desarrollo mediante GitFlow
 
@@ -4174,7 +4187,7 @@ Este procedimiento permitió mantener separados los cambios en desarrollo y las 
 
 #### Implementación de los Bounded Contexts
 
-La solución backend se estructuró mediante seis Bounded Contexts principales y un módulo transversal denominado shared.
+La solución backend se estructuró mediante seis Bounded Contexts principales y un módulo transversal denominado Shared.
 
 | Bounded Context | Responsabilidad principal | Evidencia de desarrollo |
 |---|---|---|
@@ -4184,7 +4197,7 @@ La solución backend se estructuró mediante seis Bounded Contexts principales y
 | Rentals | Gestionar solicitudes, reservas, alquileres, entregas y devoluciones. | Servicios REST del ciclo de alquiler y sus transiciones. |
 | Maintenance | Registrar incidencias, mantenimientos e historial de equipos. | Endpoints de incidencias y mantenimiento. |
 | Subscriptions | Administrar planes y operaciones del ciclo de suscripciones. | Servicios REST de planes y suscripciones. |
-| shared | Proporcionar mecanismos técnicos y contratos transversales. | Configuración común, documentación OpenAPI y manejo de aspectos compartidos. |
+| Shared | Proporcionar mecanismos técnicos y contratos transversales. | Configuración común, documentación OpenAPI vía Swagger y manejo de aspectos compartidos. |
 
 La organización mediante Bounded Contexts permitió separar las responsabilidades del negocio y reducir dependencias directas entre los módulos. Asimismo, se realizaron mejoras de integración utilizando Published Language y Anti-Corruption Layer (ACL), especialmente en las operaciones que requerían comunicación entre contextos.
 
@@ -4194,34 +4207,43 @@ La siguiente tabla presenta una selección representativa de los commits registr
 
 Los mensajes de commit se mantienen en su idioma original para preservar la trazabilidad con GitHub.
 
+#### Git Commit Evidence
+
+La siguiente tabla presenta una selección representativa de los commits registrados durante el desarrollo e integración del Sprint 3. Se incluyen los identificadores, las ramas asociadas, los mensajes originales, el detalle técnico del cambio realizado y sus respectivas fechas.
+
+Los mensajes de commit se mantienen en su idioma original para preservar la trazabilidad con GitHub.
+
 | Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
 |---|---|---|---|---|---|
-| maquigest-platform | feature/setup-platform-configuration | [25b0bc7](https://github.com/upc-pre-202620-1asi0729-7750-DataFlux/maquigest-platform/commit/25b0bc724e397d79ef70bc0813a17760d9fcd76a) | build: configure maven and project dependencies. | Configure Java 27, Spring Boot 4.1.2, Maven Wrapper 3.9.11, and the dependencies required by the Learning Center architecture. | 2026-11-03 |
-| maquigest-platform | feature/shared-bounded-context | [d68047a](https://github.com/upc-pre-202620-1asi0729-7750-DataFlux/maquigest-platform/commit/d68047a42db8f0110a76ee1e409fe1584213e5df) | feat(shared): configure OpenAPI and virtual threads. | Configure API documentation and virtual-thread execution following the Learning Center architecture. | 2026-11-03 |
-| maquigest-platform | feature/iam-authentication | [527c024](https://github.com/upc-pre-202620-1asi0729-7750-DataFlux/maquigest-platform/commit/527c0249e343ccea5acf7efcbca0761ca5d93b63) | feat(iam): expose company registration REST endpoint. | Provide the sign-up endpoint and response resources compatible with MaquiGest WebApp. | 2026-11-03 |
-| maquigest-platform | feature/equipment-management | [2149006](https://github.com/upc-pre-202620-1asi0729-7750-DataFlux/maquigest-platform/commit/214900625a7a87f373f6a666b83f8b94c1b39254) | feat(inventory): expose equipment management REST endpoints. | Implement equipment registration, listing, details, updates, deletion and availability endpoints with ownership checks and HTTP responses. | 2026-11-03 |
-| maquigest-platform | feature/profiles-bounded-context | [f6c1c04](https://github.com/upc-pre-202620-1asi0729-7750-DataFlux/maquigest-platform/commit/f6c1c044886b4e574139cdb7d91fbc87691aae14) | feat(profiles): expose company profile REST contracts. | Add controllers, resources and assemblers compatible with Angular profile and rentals requests. | 2026-11-04 |
-| maquigest-platform | feature/rentals-bounded-context | [8d65e38](https://github.com/upc-pre-202620-1asi0729-7750-DataFlux/maquigest-platform/commit/8d65e387358e4d2a6588fcdf6b871b6fe3074224) | feat(rentals): expose rental lifecycle REST endpoints. | Expose REST controllers, request and response resources, transformation assemblers, and localized error handling for rental requests, rentals, deliveries, and equipment returns. Maintain Angular API compatibility. | 2026-11-04 |
-| maquigest-platform | feature/maintenance-bounded-context | [9c7dd83](https://github.com/upc-pre-202620-1asi0729-7750-DataFlux/maquigest-platform/commit/9c7dd83040a4667ea69ba59ce160f7fa28bbfcd2) | feat(maintenance): expose REST workflows and localized errors. | Expose versioned incident, maintenance and equipment history APIs with resource assemblers and localized problem responses. | 2026-11-04 |
-| maquigest-platform | feature/subscriptions-bounded-context | [38cc661](https://github.com/upc-pre-202620-1asi0729-7750-DataFlux/maquigest-platform/commit/38cc6616c223729de23c97a983fda167cd507fff) | feat(subscriptions): expose subscription REST endpoints. | Expose REST controllers for subscription plans and user subscriptions, including creation, retrieval, and cancellation operations. Define request and response resources with transformation assemblers compatible with the MaquiGest WebApp API contracts. | 2026-11-04 |
-| maquigest-platform | feature/ddd-iam-company-directory-acl | [268ea2c](https://github.com/upc-pre-202620-1asi0729-7750-DataFlux/maquigest-platform/commit/268ea2ca662d5c0df433b23cc149edc3b344c449) | refactor(iam): publish company directory through ACL facade. | Move IAM company directory queries behind a published facade and keep JPA access inside IAM. Update Profiles to consume immutable company snapshots without importing IAM persistence entities. Add seven regression tests and preserve existing directory filtering and REST contracts. | 2026-11-05 |
-| maquigest-platform | feature/ddd-inventory-rentals-acl | [7a8d08d](https://github.com/upc-pre-202620-1asi0729-7750-DataFlux/maquigest-platform/commit/7a8d08d1fe9063e1f7b7b743987b1f200a1fe64a) | refactor(inventory): publish rental reservation operations through ACL | Move Inventory aggregate operations and pessimistic locking behind a published facade. Preserve reservations, deliveries, returns, error responses and transaction boundaries. Add unit and opt-in MySQL integration tests. | 2026-11-05 |
-| maquigest-platform | feature/ddd-final-regression-audit | [986e956](https://github.com/upc-pre-202620-1asi0729-7750-DataFlux/maquigest-platform/commit/986e956e067de72466f053fe44976831e726cec3) | test(ddd): close final architecture and API regression | Guard six bounded contexts against forbidden imports and validate published REST routes in OpenAPI. Exercise security, MySQL locks, persistence, event commit/rollback and Maven verify. Sanitize unhandled HTTP 500 messages so internal exception details are not returned. Preserve routes, HTTP codes, database schema and all business transitions. The Angular UI E2E remains a separate manual acceptance check. | 2026-11-05 |
-| maquigest-platform | feature/maintenance-safe-reactivation-20261111-231517 | [022b058](https://github.com/upc-pre-202620-1asi0729-7750-DataFlux/maquigest-platform/commit/022b05814daa68d1566de0ac0db777e07ad22e00) | feat(maintenance): support return-based reactivation through rentals ACL | Sin cuerpo de commit. | 2026-11-11 |
-| maquigest-platform | release/v1.0.0 | [940f7fa](https://github.com/upc-pre-202620-1asi0729-7750-DataFlux/maquigest-platform/commit/940f7fa5834a50e9078546042148381bf1bcf404) | build: configure Java 27 for Northflank | Sin cuerpo de commit. | 2026-11-12 |
-| maquigest-platform | main | [601a991](https://github.com/upc-pre-202620-1asi0729-7750-DataFlux/maquigest-platform/commit/601a991f2aa7466b8772d7b762945ae6a007a3d5) | Merge pull request #13 from upc-pre-202620-1asi0729-7750-DataFlux/release/v1.0.0 | build: configure Java 27 for Northflank deployment | 2026-11-12 |
-| maquigest-webapp | feature/decouple-fake-api | [5e257ec](https://github.com/upc-pre-202620-1asi0729-7750-DataFlux/maquigest-webapp/commit/5e257ec) | refactor(frontend): decouple fake API from Angular application | Remove embedded demo API, json-server data and simulated authentication endpoint. Configure HTTP access through the Spring Boot Platform API and update application tests. | 2026-11-03 |
-| maquigest-webapp | feature/us05-password-recovery | [a3abd44](https://github.com/upc-pre-202620-1asi0729-7750-DataFlux/maquigest-webapp/commit/a3abd44) | feat(iam): implement password recovery frontend | Add password recovery form, internationalization, validation, and REST integration following the IAM layered architecture. | 2026-11-03 |
-| maquigest-webapp | feature/us26-equipment-history | [73752cb](https://github.com/upc-pre-202620-1asi0729-7750-DataFlux/maquigest-webapp/commit/73752cb) | feat(maintenance): implement US26 equipment history frontend | Add equipment history view, REST adapter, domain model, application store, route guards, internationalization, and navigation from inventory. Backend integration remains pending. | 2026-11-03 |
-| maquigest-webapp | feature/inventory-operational-acl | [fa92dd4](https://github.com/upc-pre-202620-1asi0729-7750-DataFlux/maquigest-webapp/commit/fa92dd4) | feat(inventory): integrate server-side equipment availability checks. | Delegate equipment availability validation to the Spring Boot API through Angular infrastructure adapters and application store, including regression tests. | 2026-11-04 |
-| maquigest-webapp | feature/maintenance-atomic-workflows | [42bc883](https://github.com/upc-pre-202620-1asi0729-7750-DataFlux/maquigest-webapp/commit/42bc883) | feat(rentals): permitir editar periodos de solicitudes pendientes | Integra PATCH, store, politica y formulario de edicion para solicitudes PENDING, con estados y errores. | 2026-11-04 |
-| maquigest-webapp | feature/ui-mockup-alignment | [5697cb0](https://github.com/upc-pre-202620-1asi0729-7750-DataFlux/maquigest-webapp/commit/5697cb0) | feat(inventory): mejorar catalogo y gestion visual de maquinaria | Ajusta listado, busqueda, formularios y detalles de maquinaria conservando las operaciones y enlaces existentes. | 2026-11-05 |
-| maquigest-webapp | feature/ui-mockup-alignment | [5814d12](https://github.com/upc-pre-202620-1asi0729-7750-DataFlux/maquigest-webapp/commit/5814d12) | feat(maintenance): mejorar mantenimiento e incidencias | Organiza los historiales, filtros, formularios, navegacion y seguimiento de mantenimiento e incidencias. | 2026-11-05 |
-| maquigest-webapp | feature/ui-mockup-alignment | [3fc6b4e](https://github.com/upc-pre-202620-1asi0729-7750-DataFlux/maquigest-webapp/commit/3fc6b4e) | style(responsive): adaptar tablas y tarjetas para movil | Corrige la disposicion responsive compartida en inventario, solicitudes, alquileres, mantenimiento y mis solicitudes. | 2026-11-05 |
-| maquigest-webapp | feature/maintenance-completion-reactivation-ui-20261111-231517 | [2366a4e](https://github.com/upc-pre-202620-1asi0729-7750-DataFlux/maquigest-webapp/commit/2366a4e) | fix(maintenance): enable safe reactivation from incident UI | Sin cuerpo de commit. | 2026-11-11 |
-| maquigest-webapp | develop | [ddd5382](https://github.com/upc-pre-202620-1asi0729-7750-DataFlux/maquigest-webapp/commit/ddd5382) | fix(rentals): improve availability and rental request error messages | Sin cuerpo de commit. | 2026-11-12 |
-| maquigest-webapp | release/v2.0.0 | [42b5991](https://github.com/upc-pre-202620-1asi0729-7750-DataFlux/maquigest-webapp/commit/42b5991) | chore(deploy): configure Northflank API proxy for Vercel. | Sin cuerpo de commit. | 2026-11-12 |
-| maquigest-webapp | main | [f341489](https://github.com/upc-pre-202620-1asi0729-7750-DataFlux/maquigest-webapp/commit/f341489) | Merge pull request #1 from upc-pre-202620-1asi0729-7750-DataFlux/release/v2.0.0 | release: RentBuild WebApp v2.0.0 | 2026-11-12 |
+| rentbuild-platform | main | [ae2181d](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/ae2181d) | build: add entity framework core, openapi, bcrypt, jwt, and mediator packages. | Configure .NET solution dependencies including Entity Framework Core, OpenAPI/Swagger, BCrypt password hashing, JWT authentication, and mediator abstractions. | 2026-11-14 |
+| rentbuild-platform | main | [fa47610](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/fa47610) | chore: add environment-specific configuration files. | Add appsettings configuration files for development, staging, and production database and security parameters. | 2026-11-14 |
+| rentbuild-platform | main | [4982b6d](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/4982b6d) | feat(shared): add Aggregate Root | Implement base AggregateRoot domain abstraction and shared domain building blocks across Bounded Contexts. | 2026-11-14 |
+| rentbuild-platform | main | [84b7f5e](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/84b7f5e) | feat(iam): add Authentication Controller | Expose REST endpoints for user sign-up, sign-in, and password recovery workflows in the IAM Bounded Context. | 2026-11-14 |
+| rentbuild-platform | main | [2d9d38f](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/2d9d38f) | feat(iam): add Token Service | Implement JWT token generation, claims encoding, and validation services for authenticated sessions. | 2026-11-14 |
+| rentbuild-platform | main | [12702e0](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/12702e0) | feat(Profiles): add Profiles Controller | Expose REST endpoints and resource assemblers to manage construction and rental company profiles. | 2026-11-14 |
+| rentbuild-platform | main | [d5055fb](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/d5055fb) | feat(inventory): add equipment controller | Expose REST endpoints for equipment registration, catalog listing, updates, deletion, and availability checks. | 2026-11-14 |
+| rentbuild-platform | main | [2750f75](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/2750f75) | feat(subscriptions): add subscriptions controller | Expose REST endpoints to query subscription plans and manage user subscription lifecycle operations. | 2026-11-14 |
+| rentbuild-platform | main | [187785e](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/187785e) | test(architecture): enforce bounded context dependency rules | Add automated architecture tests verifying isolation and ACL boundaries across all six Bounded Contexts. | 2026-11-14 |
+| rentbuild-platform | main | [4f4b2f7](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/4f4b2f7) | test(integration): cover end-to-end api flows | Add end-to-end integration tests validating REST endpoints, persistence transactions, and domain rules. | 2026-11-14 |
+| rentbuild-platform | main | [5a1ddf1](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/5a1ddf1) | rentals(platform): add RentalsController.cs | Expose REST controller for active rentals, status transitions, and equipment return workflows. | 2026-11-15 |
+| rentbuild-platform | main | [ea59062](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/ea59062) | rentals(platform): add RentalRequestsController.cs | Expose REST controller to create, list, confirm, reject, and reschedule machinery rental requests. | 2026-11-15 |
+| rentbuild-platform | main | [f2254e5](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/f2254e5) | maintenance(platform): add MaintenancesController.cs | Expose REST controller for scheduling, registering, and querying machinery maintenance interventions. | 2026-11-15 |
+| rentbuild-platform | main | [6c3a9eb](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/6c3a9eb) | maintenance(platform): add IncidentsController.cs | Expose REST controller for reporting equipment incidents and retrieving historical maintenance records. | 2026-11-15 |
+| rentbuild-platform | main | [7dcb6ef](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/7dcb6ef) | Merge pull request #7 from upc-pre-202620-1asi0730-8093-dataflux/develop | Integrate all completed Bounded Contexts and REST API services into the main release branch. | 2026-11-15 |
+| rentbuild-webapp | main | [a96d839](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/commit/a96d839) | chore(config): update environment configuration | Configure API base URLs and environment variables in the Vue application to connect with the REST backend. | 2026-11-14 |
+| rentbuild-webapp | main | [9967848](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/commit/9967848) | feat(iam): update Sign In view | Integrate Vue sign-in view with backend JWT authentication endpoints and session persistence. | 2026-11-14 |
+| rentbuild-webapp | main | [c44d61c](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/commit/c44d61c) | feat(iam): add password recovery view | Implement password recovery form, client-side validation, and REST API integration in the IAM module. | 2026-11-14 |
+| rentbuild-webapp | main | [4e3bd4b](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/commit/4e3bd4b) | feat(inventory): verify equipment availability through the API | Connect equipment availability date checks to the backend inventory REST endpoint. | 2026-11-14 |
+| rentbuild-webapp | main | [8b29380](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/commit/8b29380) | feat(rentals): support rescheduling pending rental requests | Implement period rescheduling workflow, form validation, and PATCH API integration for pending requests. | 2026-11-14 |
+| rentbuild-webapp | main | [336931b](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/commit/336931b) | feat(subscriptions): add confirmed subscription cancellation | Add subscription cancellation confirmation flow and state synchronization with the subscriptions API. | 2026-11-14 |
+| rentbuild-webapp | main | [8e5947d](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/commit/8e5947d) | feat(shared): add operational summary to dashboard view | Display real-time operational KPIs for equipment, active rentals, and pending requests on the main dashboard. | 2026-11-14 |
+| rentbuild-webapp | main | [46d35b9](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/commit/46d35b9) | src(webapp): update MaintenanceList.vue | Refine Vue and PrimeVue maintenance table component, filtering controls, and REST data bindings. | 2026-11-14 |
+| rentbuild-webapp | main | [77f90d7](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/commit/77f90d7) | test(e2e): cover migrated workflows in browser scenario | Add end-to-end browser verification covering migrated Vue views and backend API flows. | 2026-11-14 |
+| rentbuild-webapp | main | [2cad729](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/commit/2cad729) | Merge pull request #21 from upc-pre-202620-1asi0730-8093-dataflux/feature/vue-iam-base | Merge IAM authentication, route guards, and password recovery views into main. | 2026-11-14 |
+| rentbuild-webapp | main | [3de230c](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/commit/3de230c) | Merge pull request #22 from upc-pre-202620-1asi0730-8093-dataflux/feature/maintenance | Merge maintenance, incident reporting, and equipment history Vue views into main. | 2026-11-14 |
+| rentbuild-webapp | main | [6571abb](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/commit/6571abb) | Merge pull request #19 from upc-pre-202620-1asi0730-8093-dataflux/feature/vue-inventory-rentals | Merge inventory management and rental lifecycle Vue modules into main. | 2026-11-15 |
+| rentbuild-webapp | main | [d0a2a11](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/commit/d0a2a11) | Merge pull request #20 from upc-pre-202620-1asi0730-8093-dataflux/feature/vue-integration-dashboard | Merge integrated dashboard summary and multi-language (ES/EN) updates into main. | 2026-11-15 |
+| rentbuild-webapp | main | [2b97852](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/commit/2b97852) | Merge pull request #23 from upc-pre-202620-1asi0730-8093-dataflux/develop | Consolidate Sprint 3 Vue Web Application release into the main branch. | 2026-11-15 |
 
 La selección presentada permite identificar los principales cambios técnicos realizados durante el Sprint 3, desde la configuración inicial de los servicios hasta la integración y publicación de las versiones correspondientes.
 
@@ -4259,10 +4281,10 @@ Estas actividades permitieron mejorar la trazabilidad técnica sin modificar el 
 
 Como resultado del proceso de integración, se prepararon las versiones del backend y de la Web Application mediante sus respectivas ramas release.
 
-| Repository | Release | Branch | Commit Id | Fecha |
-|---|---|---|---|---|
-| maquigest-platform | v1.0.0 | main | 601a991 | 12/11/2026 |
-| maquigest-webapp | v2.0.0 | main | f341489 | 12/11/2026 |
+| Repository | Release | Branch | Commit Id | Fecha      |
+|---|---|---|---|------------|
+| rentbuild-platform | v1.0.0 | main | 601a991 | 14/11/2026 |
+| rentbuild-webapp | v2.0.0 | main | 7bddc8b | 14/11/2026 |
 
 Estas referencias permiten identificar las versiones preparadas para su publicación. La configuración del despliegue y las evidencias de funcionamiento de los servicios en la nube se desarrollan en la sección 5.2.3.7. Software Deployment.
 
@@ -4285,7 +4307,7 @@ A continuación, se describen los escenarios que forman parte de la revisión de
 
 1. **Landing Page y Acceso a la Plataforma:** Desde el sitio público de RentBuild, los visitantes pueden consultar la propuesta de valor y hacer clic en el botón *"Ir a la aplicación"* para redirigirse al portal de autenticación.
 
-![Landing Page RentBuild](assets/md-images-chapter5/execution1.png)
+![Landing Page RentBuild](assets/md-images-chapter5/landing-page.png)
 
 2. **Registro e inicio de sesión:** un usuario puede registrar una cuenta empresarial, iniciar sesión y recibir un token JWT para acceder a los recursos protegidos.
    ![Registro](assets/md-images-chapter5/singIn.png)
@@ -4322,11 +4344,11 @@ Los servicios se organizan según los seis Bounded Contexts del backend: IAM, Pr
 
 #### Repositorio y documentación de los Web Services
 
-**Web Services Repository:** [RentBuild Platform](https://github.com/upc-pre-202620-1asi0729-7750-DataFlux/maquigest-platform)
+**Web Services Repository:** [RentBuild Platform](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform)
 
-**Swagger UI — Production:** https://site--maquigest-backend--g7m4csgtks6m.code.run/swagger-ui/index.html
+**Swagger UI — Production:** https://site--rentbuild-backend--g7m4csgtks6m.code.run/swagger-ui/index.html
 
-**OpenAPI Specification — Production:** https://site--maquigest-backend--g7m4csgtks6m.code.run/v3/api-docs
+**OpenAPI Specification — Production:** https://site--rentbuild-backend--g7m4csgtks6m.code.run/v3/api-docs
 
 #### Documentación de los endpoints REST
 
@@ -4418,7 +4440,7 @@ La documentación OpenAPI permite identificar los requisitos de autenticación d
 
 La documentación interactiva del backend está disponible públicamente desde el despliegue en Northflank.
 
-![Swagger UI de RentBuild desplegado](assets/images/sprint-3/services/maquigest-swagger-produccion.png)
+![Swagger UI de RentBuild desplegado](assets/images/sprint-3/services/rentbuild-swagger-produccion.png)
 
 *Figura 5. Swagger UI de RentBuild Platform disponible desde el backend desplegado en Northflank.*
 
@@ -4446,13 +4468,13 @@ Las Figuras 6 y 7 evidencian el funcionamiento del servicio público de categor�
 
 #### Evidencia de desarrollo de la documentación
 
-La configuración y actualización de OpenAPI se respaldan mediante los siguientes commits del repositorio `maquigest-platform`:
+La configuración y actualización de OpenAPI se respaldan mediante los siguientes commits del repositorio `rentbuild-platform`:
 
-| Repository | Commit Id | Commit Message | Descripción |
-|---|---|---|---|
-| maquigest-platform | [d68047a](https://github.com/upc-pre-202620-1asi0729-7750-DataFlux/maquigest-platform/commit/d68047a) | `feat(shared): configure OpenAPI and virtual threads.` | Configuración de OpenAPI en la infraestructura compartida. |
-| maquigest-platform | [986e956](https://github.com/upc-pre-202620-1asi0729-7750-DataFlux/maquigest-platform/commit/986e956) | `test(ddd): close final architecture and API regression` | Verificaciones de arquitectura y regresión de la API. |
-| maquigest-platform | [2ce6ff9](https://github.com/upc-pre-202620-1asi0729-7750-DataFlux/maquigest-platform/commit/2ce6ff9) | `fix(openapi): use relative server URL for Swagger UI` | Actualización de la configuración de OpenAPI en producción. |
+| Repository | Commit Id                                                                                             | Commit Message | Descripción |
+|---|-------------------------------------------------------------------------------------------------------|---|---|
+| rentbuild-platform | [d68047a](https://github.com/upc-pre-202620-1asi0729-8093-dataflux/rentbuild-platform/commit/d68047a) | `feat(shared): configure OpenAPI and virtual threads.` | Configuración de OpenAPI en la infraestructura compartida. |
+| rentbuild-platform | [986e956](https://github.com/upc-pre-202620-1asi0729-8093-dataflux/rentbuild-platform/commit/986e956) | `test(ddd): close final architecture and API regression` | Verificaciones de arquitectura y regresión de la API. |
+| rentbuild-platform | [2ce6ff9](https://github.com/upc-pre-202620-1asi0729-8093-dataflux/rentbuild-platform/commit/2ce6ff9) | `fix(openapi): use relative server URL for Swagger UI` | Actualización de la configuración de OpenAPI en producción. |
 
 #### Resultados de la documentación de servicios
 
@@ -4466,39 +4488,39 @@ Los commits vinculados permiten rastrear las configuraciones de OpenAPI realizad
 
 Durante el Sprint 3, el equipo DataFlux realizó el despliegue de los componentes de RentBuild en servicios de alojamiento en la nube. El backend desarrollado con Spring Boot y la base de datos MySQL se alojaron en Northflank; la Web Application desarrollada con Angular se publicó en Vercel; y la Landing Page se publicó en Netlify.
 
-El despliegue del backend se realizó desde la rama `main` del repositorio `maquigest-platform`. En el panel de Northflank se verificó que la versión correspondiente al commit `2ce6ff9` se encontraba en estado **Running**, con una instancia operativa.
+El despliegue del backend se realizó desde la rama `main` del repositorio `rentbuild-platform`. En el panel de Northflank se verificó que la versión correspondiente al commit `2ce6ff9` se encontraba en estado **Running**, con una instancia operativa.
 
-**Backend — Production:** https://site--maquigest-backend--g7m4csgtks6m.code.run
+**Backend — Production:** https://site--rentbuild-backend--g7m4csgtks6m.code.run
 
-![Despliegue del backend en Northflank](assets/images/sprint-3/deployment/maquigest-backend-northflank.png)
+![Despliegue del backend en Northflank](assets/images/sprint-3/deployment/rentbuild-backend-northflank.png)
 
 *Figura 10. Despliegue del backend RentBuild Platform en Northflank, desde la rama main, con el servicio en estado Running.*
 
-La base de datos de la plataforma se desplegó mediante el addon `maquigest-mysql` de Northflank, que utiliza MySQL 8.0.46. En el panel de administración se observó el estado **Running** con **1/1 instancias**.
+La base de datos de la plataforma se desplegó mediante el addon `rentbuild-mysql` de Northflank, que utiliza MySQL 8.0.46. En el panel de administración se observó el estado **Running** con **1/1 instancias**.
 
-![Addon MySQL de RentBuild en Northflank](assets/images/sprint-3/deployment/maquigest-mysql-northflank.png)
+![Addon MySQL de RentBuild en Northflank](assets/images/sprint-3/deployment/rentbuild-mysql-northflank.png)
 
-*Figura 11. Addon maquigest-mysql desplegado en Northflank con una instancia en estado Running.*
+*Figura 11. Addon rentbuild-mysql desplegado en Northflank con una instancia en estado Running.*
 
-Adicionalmente, se verificó la conexión a la base de datos desplegada mediante MySQL Workbench. La consulta `SHOW TABLES` sobre el esquema `maquigest_platform` devolvió **17 tablas**, confirmando que el esquema se encontraba accesible desde el entorno de administración.
+Adicionalmente, se verificó la conexión a la base de datos desplegada mediante MySQL Workbench. La consulta `SHOW TABLES` sobre el esquema `rentbuild_platform` devolvió **17 tablas**, confirmando que el esquema se encontraba accesible desde el entorno de administración.
 
-![Consulta de tablas de RentBuild en MySQL Workbench](assets/images/sprint-3/deployment/maquigest-mysql-workbench.png)
+![Consulta de tablas de RentBuild en MySQL Workbench](assets/images/sprint-3/deployment/rentbuild-mysql-workbench.png)
 
-*Figura 12. Consulta del esquema maquigest_platform mediante MySQL Workbench, con 17 tablas identificadas.*
+*Figura 12. Consulta del esquema rentbuild_platform mediante MySQL Workbench, con 17 tablas identificadas.*
 
 La Web Application de RentBuild se publicó en Vercel. El panel de despliegue mostró el estado **Ready** en el entorno **Production**, con la rama `main` como origen de la versión publicada y el dominio público asociado a la aplicación.
 
-**Web Application — Production:** https://maquigest-webapp-DataFlux.vercel.app/
+**Web Application — Production:** https://rentbuild-webapp-DataFlux.vercel.app/
 
-![Despliegue de la Web Application en Vercel](assets/images/sprint-3/deployment/maquigest-webapp-vercel.png)
+![Despliegue de la Web Application en Vercel](assets/images/sprint-3/deployment/rentbuild-webapp-vercel.png)
 
 *Figura 13. Despliegue de RentBuild WebApp en Vercel con estado Ready y entorno Production.*
 
-Por último, la Landing Page de RentBuild se publicó en Netlify. El panel del proyecto `maquigest-DataFlux` mostró el dominio público, la procedencia del despliegue desde GitHub y una vista previa del sitio.
+Por último, la Landing Page de RentBuild se publicó en Netlify. El panel del proyecto `rentbuild-DataFlux` mostró el dominio público, la procedencia del despliegue desde GitHub y una vista previa del sitio.
 
-**Landing Page — Production:** https://maquigest-DataFlux.netlify.app/
+**Landing Page — Production:** https://rentbuild-DataFlux.netlify.app/
 
-![Publicación de la Landing Page en Netlify](assets/images/sprint-3/deployment/maquigest-landing-netlify.png)
+![Publicación de la Landing Page en Netlify](assets/images/sprint-3/deployment/rentbuild-landing-netlify.png)
 
 *Figura 14. Landing Page de RentBuild publicada en Netlify y asociada al repositorio de GitHub.*
 
@@ -4507,55 +4529,56 @@ Las evidencias presentadas muestran los componentes de RentBuild desplegados en 
 
 #### 5.2.3.8. Team Collaboration Insights during Sprint
 
-Durante el Sprint 3, el trabajo de implementación se concentró en el desarrollo y despliegue del RESTful Web Service de RentBuild, así como en la adaptación de la Web Application para consumir los servicios proporcionados por el backend. Esta iteración permitió integrar la lógica de negocio y la persistencia de datos con los procesos de la aplicación frontend.
+Durante el Sprint 3, el trabajo de implementación se concentró en el desarrollo y despliegue del RESTful Web Service de RentBuild, así como en la adaptación de la Frontend Web Application desarrollada en Vue Framework (utilizando HTML5, CSS3, JavaScript y PrimeVue bajo el lenguaje de diseño Material Design) para consumir los servicios proporcionados por el backend. Esta iteración permitió integrar la lógica de negocio y la persistencia de datos relacional con los procesos de la aplicación frontend.
 
 Git y GitHub fueron utilizados como herramientas principales para administrar el código fuente, coordinar el desarrollo de las funcionalidades y registrar las contribuciones realizadas durante la iteración. El trabajo se organizó mediante ramas feature destinadas a funcionalidades específicas, las cuales fueron integradas en la rama `develop` para consolidar los avances de ambos repositorios.
 
-En el repositorio `maquigest-platform` se utilizaron ramas independientes para desarrollar e integrar los componentes de configuración, Shared, IAM, Inventory, Subscriptions, Rentals, Profiles y Maintenance. Estas actividades comprendieron la exposición de servicios REST, la gestión de perfiles empresariales, la administración de maquinaria y su disponibilidad, las solicitudes y operaciones de alquiler, el mantenimiento y las incidencias, las suscripciones, la autenticación y autorización, la persistencia mediante JPA y MySQL, la validación de solicitudes, la gestión de errores HTTP y la documentación mediante OpenAPI.
+En el repositorio `rentbuild-platform` se utilizaron ramas independientes para desarrollar e integrar los componentes de configuración, Shared, IAM, Inventory, Subscriptions, Rentals, Profiles y Maintenance. Estas actividades comprendieron la exposición de servicios RESTful en ASP.NET Core (C#), la gestión de perfiles empresariales, la administración de maquinaria y su disponibilidad, las solicitudes y operaciones de alquiler, el mantenimiento y las incidencias, las suscripciones, la autenticación y autorización mediante JWT y BCrypt, la persistencia mediante Entity Framework Core y MySQL Server / PostgreSQL, la validación de solicitudes, la gestión de errores HTTP y la documentación mediante OpenAPI Specification vía Swagger.
 
-Por otro lado, en el repositorio `maquigest-webapp` se realizaron modificaciones para adaptar la aplicación frontend a los servicios del backend. Entre las actividades desarrolladas se encontraron el retiro de la Fake API, la implementación del historial de maquinaria y la adaptación de los procesos de Inventory, Rentals y Maintenance para alinearlos con los contratos y operaciones expuestos por el backend.
+Por otro lado, en el repositorio `rentbuild-webapp` se realizaron modificaciones para adaptar la aplicación frontend en Vue Framework a los servicios del backend. Entre las actividades desarrolladas se encontraron el retiro de la Fake API, la implementación del historial de maquinaria y la adaptación de los procesos de Inventory, Rentals y Maintenance para alinearlos con los contratos y operaciones expuestos por el backend.
 
 Las contribuciones realizadas por los integrantes pueden observarse mediante las herramientas de análisis proporcionadas por GitHub.
 
 ##### GitHub Contributors
 
-GitHub Contributors permite visualizar la participación de los integrantes del equipo en el repositorio `maquigest-platform`.
+GitHub Contributors permite visualizar la participación de los integrantes del equipo DataFlux en el repositorio `rentbuild-platform`.
 
 La distribución de commits registrada para el Sprint 3 fue la siguiente:
 
-| **Team Member**                | **GitHub Username** | **Commits** |
-| ------------------------------ | ------------------- | ----------: |
-| James Caleb Delgado Perez      | `JAmsy06`           | 30          |
-| Bruno Rodrigo Montalvo Vasquez | `TartaroZ`          | 29          |
-| Miroslav Oscar Manosalva Tovar | `Miroa123`          | 30          |
-| Carlos Augusto Paredes Chávez  | `CarlossUPC`        | 24          |
-| **Total**                      |                     | **113**     |
+| **Team Member**                  | **GitHub Username** | **Commits** |
+| -------------------------------- | ------------------- | ----------: |
+| Bruno Rodrigo Montalvo Vásquez   | `TartaroZ`          | 30          |
+| Miroslav Oscar Manosalva Tovar   | `Miroa123`          | 29          |
+| Luis Angel Cisneros Salas        | `LuisCS03`          | 24          |
+| Marlon Packard Viza Quispe       | `poluxbinPe`        | 18          |
+| Deiby Juan Vargas Manchinelli    | `V8ZS`              | 12          |
+| **Total**                        |                     | **113**     |
 
-Las estadísticas permiten observar la participación de los cuatro integrantes en el desarrollo del backend de RentBuild. Las contribuciones estuvieron relacionadas con la implementación de los módulos principales, la integración de los servicios REST y los componentes técnicos necesarios para el funcionamiento de la plataforma.
+Las estadísticas permiten observar la participación de los integrantes en el desarrollo del backend de RentBuild. Las contribuciones estuvieron relacionadas con la implementación de los módulos principales, la integración de los servicios RESTful y los componentes técnicos necesarios para el funcionamiento de la plataforma.
 
 <p align="center">
-  <img src="./assets/md-images-chapter5/teamcolabo6.png"
-       alt="RentBuild Sprint 2 Collaboration Evidence - GitHub Contributors"
+  <img src="./assets/md-images-chapter5/teamcolabo3AW.png"
+       alt="RentBuild Sprint 3 Collaboration Evidence - GitHub Contributors"
        width="90%">
 </p>
 
 ##### Commit Activity
 
 <p align="center">
-  <img src="./assets/md-images-chapter5/teamcolabo7.png"
-       alt="RentBuild Sprint 2 Collaboration Evidence - Commit Activity"
+  <img src="./assets/md-images-chapter5/teamcolabo4AW.png"
+       alt="RentBuild Sprint 3 Collaboration Evidence - Commit Activity"
        width="90%">
 </p>
 
-La sección de estadísticas de GitHub permite observar también la actividad general de commits realizada sobre el repositorio `maquigest-platform` durante el Sprint 3.
+La sección de estadísticas de GitHub permite observar también la actividad general de commits realizada sobre el repositorio `rentbuild-platform` durante el Sprint 3.
 
-La actividad registrada corresponde principalmente al desarrollo de la infraestructura backend, la implementación de los módulos de negocio, la configuración de la persistencia, la seguridad y la exposición de los servicios REST.
+La actividad registrada corresponde principalmente al desarrollo de la infraestructura backend en ASP.NET Core, la implementación de los módulos de negocio, la configuración de la persistencia, la seguridad y la exposición de los servicios RESTful.
 
-En conjunto, las contribuciones realizadas durante esta iteración permitieron desarrollar e integrar los principales servicios backend de RentBuild, incluyendo la gestión de perfiles empresariales, maquinaria, disponibilidad, alquileres, mantenimiento, incidencias y suscripciones. Asimismo, se implementaron componentes transversales para la autenticación y autorización, la persistencia mediante JPA y MySQL, la validación de solicitudes, la gestión de errores HTTP y la documentación de la API mediante OpenAPI.
+En conjunto, las contribuciones realizadas durante esta iteración permitieron desarrollar e integrar los principales servicios backend de RentBuild, incluyendo la gestión de perfiles empresariales, maquinaria, disponibilidad, alquileres, mantenimiento, incidencias y suscripciones. Asimismo, se implementaron componentes transversales para la autenticación y autorización, la persistencia mediante Entity Framework Core y MySQL Server / PostgreSQL, la validación de solicitudes, la gestión de errores HTTP y la documentación de la API mediante OpenAPI Specification vía Swagger.
 
-Por otro lado, los cambios realizados en `maquigest-webapp` permitieron adaptar la aplicación frontend para consumir los servicios implementados, retirando la Fake API y alineando los procesos de Inventory, Rentals y Maintenance con los contratos del backend.
+Por otro lado, los cambios realizados en `rentbuild-webapp` permitieron adaptar la aplicación frontend en Vue Framework para consumir los servicios implementados, retirando la Fake API y alineando los procesos de Inventory, Rentals y Maintenance con los contratos del backend.
 
-La actividad registrada en GitHub proporciona trazabilidad de las contribuciones realizadas durante el Sprint 3 y evidencia el trabajo colaborativo del equipo en la implementación, integración y despliegue del backend de RentBuild.
+La actividad registrada en GitHub proporciona trazabilidad de las contribuciones realizadas durante el Sprint 3 y evidencia el trabajo colaborativo del equipo DataFlux en la implementación, integración y despliegue del backend de RentBuild.
 
 ## 5.3. Validation Interviews.
 ### 5.3.1. Diseño de Entrevistas.
@@ -4649,16 +4672,16 @@ Carlos Rodríguez se desempeña como técnico mecánico y se dedica al alquiler 
 
 ### Entrevista 3 — Carmen Losada Paredes
 
-| Campo | Detalle |
-|-------|---------|
-| Nombres y apellidos | Carmen Losada Paredes |
-| Edad | 51 años |
-| Distrito | San Juan de Lurigancho |
-| Segmento objetivo | Primer segmento objetivo: Pequeñas y medianas empresas de alquiler de maquinaria |
-| Fecha de entrevista | 18 setiembre 2026 |
-| Duración | 01:56 |
-| Timing en el video | 04:05 - 06:01 |
-| URL del video | [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202111529_upc_edu_pe/IQAno3ha_fARS7yrsw-5yJFTAXmXk9Z9j33zZLcAexur_zA?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=gRGyqh)|
+| Campo | Detalle                                                                                                                                                                                                                                                                                                                              |
+|-------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Nombres y apellidos | Carmen Losada Paredes                                                                                                                                                                                                                                                                                                                |
+| Edad | 51 años                                                                                                                                                                                                                                                                                                                              |
+| Distrito | San Juan de Lurigancho                                                                                                                                                                                                                                                                                                               |
+| Segmento objetivo | Primer segmento objetivo: Pequeñas y medianas empresas de alquiler de maquinaria                                                                                                                                                                                                                                                     |
+| Fecha de entrevista | 13 noviembre 2026                                                                                                                                                                                                                                                                                                                    |
+| Duración | 01:56                                                                                                                                                                                                                                                                                                                                |
+| Timing en el video | 04:05 - 06:01                                                                                                                                                                                                                                                                                                                        |
+| URL del video | [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202111529_upc_edu_pe/IQAno3ha_fARS7yrsw-5yJFTAXmXk9Z9j33zZLcAexur_zA?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=gRGyqh) |
 
 <p align="center">
   <img src="assets/md-images-chapter2/Cap2entrevista3.png" width="180">
@@ -4735,12 +4758,13 @@ Ana Rivera Quispe se dedica a la construcción de pequeños edificios. Señaló 
 
 **CARRERA:** Ingeniería de Software  
 **CURSO:** Desarrollo de Aplicaciones Open Source  
-**SECCIÓN:** 7750  
+**SECCIÓN:** 8093  
 **AUDITOR:** DataFlux  
 **CLIENTE(S):** Usuarios participantes de la validación
 
 **SITE o APP A EVALUAR:**  
-RentBuild: [https://maquigest-webapp-DataFlux.vercel.app/](https://maquigest-webapp-DataFlux.vercel.app/)
+
+RentBuild: [https://dataflux-webapp-eight.vercel.app/](https://dataflux-webapp-eight.vercel.app/)
 
 ---
 
@@ -4875,7 +4899,8 @@ La gestión del equipo se apoyó en Git, GitHub y una distribución clara de res
 
 # About the team:
 
-[Ver About the team]https://upcedupe-my.sharepoint.com/:v:/g/personal/u202111529_upc_edu_pe/IQCmLh19XuNOQoqLZwEJIgs_AcQVmPSG1iTi9LkC0aksoJk?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=yNLh5y
+[Ver About the team](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202111529_upc_edu_pe/IQCmLh19XuNOQoqLZwEJIgs_AcQVmPSG1iTi9LkC0aksoJk?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=yNLh5y)
+
 # Bibliografía
 
 Brandolini, A. (2013). *Introducing EventStorming*. Leanpub.
@@ -4912,7 +4937,7 @@ En este anexo se registran progresivamente los videos correspondientes a las exp
 |---------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------|-----------------------|
 | **AV1** | **Cantidad:** 1 video<br>**Enlace:** [Ver video AV1](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202111529_upc_edu_pe/IQCBXFdo0jrXTqL0vkQUNlrlAWSe4PbJ4LTRVTYfF420B-E?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=mhMcM3)<br>**Nomenclatura:** `upc-pre-202620-1asi0730-8093-dataflux-expo-av1`<br>**Formato:** `.mp4`<br>**Duración:** 13:55 | Video de exposición grupal correspondiente al AV1 de RentBuild. Presenta el avance integral del proyecto hasta el Sprint 1, incluyendo Startup Profile, Solution Profile, segmentos objetivo, Requirements Elicitation & Analysis, Needfinding, User Stories, Product Backlog, Product Design, arquitectura de software, diseño e implementación de la Landing Page y las evidencias correspondientes al Sprint 1. | El video se publica en la plataforma indicada por el docente y constituye evidencia de la presentación del AV1. El material permite sustentar los artefactos desarrollados, la participación de los integrantes del equipo y los principales avances alcanzados durante el Sprint 1. |
 | **TB1** | **Cantidad:** 1 video<br>**Enlace:** [Ver video TB1](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202111529_upc_edu_pe/IQCBXFdo0jrXTqL0vkQUNlrlAWSe4PbJ4LTRVTYfF420B-E?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=mhMcM3)<br>**Nomenclatura:** `upc-pre-202620-1asi0730-8093-dataflux-expo-tb1`<br>**Formato:** `.mp4`<br>**Duración:** 13:55 | Video de exposición grupal correspondiente al TB1 de RentBuild. Presenta el avance integral del proyecto hasta el Sprint 2, incluyendo la web app. | El video se publica en la plataforma indicada por el docente y constituye evidencia de la presentación del TB1. El material permite sustentar los artefactos desarrollados, la participación de los integrantes del equipo y los principales avances alcanzados durante el Sprint 2. |
-| **AV2** | **Cantidad:** 1 video<br>**Enlace:** [Ver video AV2](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202111529_upc_edu_pe/IQCmLh19XuNOQoqLZwEJIgs_AcQVmPSG1iTi9LkC0aksoJk?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=yNLh5y)<br>**Nomenclatura:** `upc-pre-202620-1asi0729-7750-DataFlux-expo-av2`<br>**Formato:** `.mp4`<br>**Duración:** 27:38 | Video de exposicion al AV2 de RentBuild. Presenta los avances y la síntesis ejecutiva del producto, integrando las revisiones funcionales de las etapas intermedias de desarrollo. | El video se publica en la plataforma indicada por el docente y constituye evidencia de la presentación del AV2 para sustentar el progreso y características clave de la plataforma. |
+| **AV2** | **Cantidad:** 1 video<br>**Enlace:** [Ver video AV2](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202111529_upc_edu_pe/IQCmLh19XuNOQoqLZwEJIgs_AcQVmPSG1iTi9LkC0aksoJk?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=yNLh5y)<br>**Nomenclatura:** `upc-pre-202620-1asi0729-8093-DataFlux-expo-av2`<br>**Formato:** `.mp4`<br>**Duración:** 27:38 | Video de exposicion al AV2 de RentBuild. Presenta los avances y la síntesis ejecutiva del producto, integrando las revisiones funcionales de las etapas intermedias de desarrollo. | El video se publica en la plataforma indicada por el docente y constituye evidencia de la presentación del AV2 para sustentar el progreso y características clave de la plataforma. |
 
 ## Anexo B. Enlaces del proyecto
 
@@ -4925,7 +4950,7 @@ En este anexo se consolidan los principales recursos digitales utilizados para e
 | **Web App Repository**        | Repositorio que contiene el código fuente de la Web App.                                                                                | [Ver Web APP Repository](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp)                                                  |
 | **Landing Page Deployment**   | Versión desplegada de la Landing Page correspondiente                                                                                   | [Ver Website](https://dataflux-landing-page.vercel.app/)                                                                                             |
 | **Web App Deployment**        | Versión desplegada de la Web App correspondiente                                                                                        | [Ver Website](https://dataflux-webapp.vercel.app/iam/sign-in)                                                                                        
-| **Sprint Backlog 1**          | Tablero de Trello utilizado para organizar y realizar seguimiento de las User Stories, Work-items y Tasks correspondientes al Sprint 1. | [Ver Sprint Backlog 1](https://trello.com/invite/b/6aae122df20cec3612b47569/ATTI06c8d708807538ede9c79fd09c1cf6974064CD0D/sprint-backlog-1-maquigest) |
+| **Sprint Backlog 1**          | Tablero de Trello utilizado para organizar y realizar seguimiento de las User Stories, Work-items y Tasks correspondientes al Sprint 1. | [Ver Sprint Backlog 1](https://trello.com/invite/b/6b0e402834c5830aa8e3059d/ATTI5a8a23e121047f6529a77d4602aeff6e9D9B73A1/sprint-backlog-1-dataflux) |
 | **Sprint Backlog 2**          | Tablero de Trello utilizado para organizar y realizar seguimiento de las User Stories, Work-items y Tasks correspondientes al Sprint 1. | [Ver Sprint Backlog 2](https://trello.com/invite/b/6ac862d08565a1f49df535d7/ATTI8c0d4b7ea1228b131197ba4affe8fd8320E5EBEA/sprint-backlog-2-rentbuild) |
 | **Web Applications Mock-ups** | Web Application Mock ups                                                                                                                | [Ver Sprint Backlog 2](https://www.figma.com/design/OIBiedVSqvMmmqYcjx14Ec/Sin-t%C3%ADtulo?node-id=0-1) |
 | **Web Applications WireFlow** | Web Application WireFlow                                                                                                                | [Ver Sprint Backlog 2](https://www.figma.com/board/x7IvCSgobEyo1SbH3PRnqg/Rent-Build-WireFlow) |
@@ -4943,5 +4968,5 @@ En este anexo se consolidan los principales recursos audiovisuales utilizados co
 | **Prototype Navigation**   | **Cantidad:** 1 video<br>**Nomenclatura:** `upc-pre-202620-1asi0730-8093-dataflux-prototype-navigation-sprint-1`<br>**Formato:** `.mp4` | Presenta la navegación del prototipo interactivo de la Web Application de RentBuild desarrollado en Figma. El video evidencia los principales recorridos definidos para empresas de alquiler de maquinaria y empresas constructoras, mostrando la relación entre los mock-ups, User Flow Diagrams y las interacciones del prototipo. | [Ver Prototype Navigation](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202111529_upc_edu_pe/IQAAnsDBhRKVQpR1PWOgAkTtAU7P-QO86FqFMmuM5NzuKJU?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=dB05rw)   |
 | **Execution Evidence 1**   | **Cantidad:** 1 video<br>**Nomenclatura:** `upc-pre-202620-1asi0730-8093-dataflux-execution-evidence-sprint-1`<br>**Formato:** `.mp4`   | Presenta la navegación por la primera versión implementada y desplegada del Landing Page de RentBuild. El video demuestra las principales secciones y elementos interactivos desarrollados durante el Sprint 1. | [Ver Execution Evidence](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202111529_upc_edu_pe/IQDOPdOMeAhKRZ-vz-1kQtt7AX2VvaT-R5lQZFxI_11rJtA?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=kexC0i)     |
 | **Execution Evidence 2**   | **Cantidad:** 1 video<br>**Nomenclatura:** `upc-pre-202620-1asi0730-8093-dataflux-execution-evidence-sprint-2`<br>**Formato:** `.mp4`   | Presenta la navegación por la primera versión implementada y desplegada de la web app de RentBuild. El video demuestra las principales secciones y elementos interactivos desarrollados durante el Sprint 2. | [Ver Execution Evidence](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202111529_upc_edu_pe/IQDOPdOMeAhKRZ-vz-1kQtt7AX2VvaT-R5lQZFxI_11rJtA?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=kexC0i)     |
-| **Execution Evidence**     | **Cantidad:** 1 video<br>**Nomenclatura:** `upc-pre-202620-1asi0729-7750-dataflux-execution-evidence-sprint-3`<br>**Formato:** `.mp4`   | Presenta la navegación por la segunda versión implementada y desplegada de la plataforma, esta vez incluyendo el backend. El video demuestra las principales secciones y elementos interactivos desarrollados durante el Sprint 3. | [Ver Execution Evidence](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202111529_upc_edu_pe/IQCQPSedz_yQTYMZGNFGaxZzAceAU1lmkCiv5WLOBju6EDY?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=oHWgfw)     |
-| **About the team**         | **Cantidad:** 1 video<br>**Nomenclatura:** `upc-pre-202620-1asi0729-7750-dataflux-about-the-product-sprint-3`<br>**Formato:** `.mp4`    | Orientación promocional, resumiendo el modelo de negocio, las características y beneficios del producto, incluyendo algunas escenas de interacción con el producto y al menos una opinión por каждый segmento objetivo. | [Ver About the team](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202111529_upc_edu_pe/IQDohingEBxBS6oqtcHxlPTFAckGryU7V0M-zSQXtJfEpIQ?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=Ak4a0R)         |
+| **Execution Evidence**     | **Cantidad:** 1 video<br>**Nomenclatura:** `upc-pre-202620-1asi0729-8093-dataflux-execution-evidence-sprint-3`<br>**Formato:** `.mp4`   | Presenta la navegación por la segunda versión implementada y desplegada de la plataforma, esta vez incluyendo el backend. El video demuestra las principales secciones y elementos interactivos desarrollados durante el Sprint 3. | [Ver Execution Evidence](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202111529_upc_edu_pe/IQCQPSedz_yQTYMZGNFGaxZzAceAU1lmkCiv5WLOBju6EDY?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=oHWgfw)     |
+| **About the team**         | **Cantidad:** 1 video<br>**Nomenclatura:** `upc-pre-202620-1asi0729-8093-dataflux-about-the-product-sprint-3`<br>**Formato:** `.mp4`    | Orientación promocional, resumiendo el modelo de negocio, las características y beneficios del producto, incluyendo algunas escenas de interacción con el producto y al menos una opinión por каждый segmento objetivo. | [Ver About the team](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202111529_upc_edu_pe/IQDohingEBxBS6oqtcHxlPTFAckGryU7V0M-zSQXtJfEpIQ?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=Ak4a0R)         |
