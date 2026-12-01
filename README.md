@@ -4675,6 +4675,21 @@ En el Sprint 4 el equipo trabajó en los cuatro repositorios de la organización
 | upc-pre-202620-1asi0730-8093-dataflux/rentbuild-report | feature/sprint-4 | d5b9df5 | docs(report): update bakend component diagrams. | update backend component diagrams | 30/11/2026 |
 | upc-pre-202620-1asi0730-8093-dataflux/rentbuild-report | feature/sprint-4 | c13dd0b | docs(report): update class diagrams. | update class diagrams | 30/11/2026 |
 | upc-pre-202620-1asi0730-8093-dataflux/rentbuild-report | feature/sprint-4 | e935c06 | docs(report): update database. | update database | 30/11/2026 |
+| upc-pre-202620-1asi0730-8093-dataflux/rentbuild-website | fix/webapp-production-url | f98f4d0 | fix(website): point landing actions to the production webapp | point landing actions to the production webapp | 30/11/2026 |
+| upc-pre-202620-1asi0730-8093-dataflux/rentbuild-website | chore/sync-develop-with-main | b53fd34 | chore(website): sync develop with main and production webapp url | sync develop with main and production webapp url | 30/11/2026 |
+| upc-pre-202620-1asi0730-8093-dataflux/rentbuild-report | feature/sprint-4-review | 9a8281f | docs(report): add sprint 4 introduction and planning | add sprint 4 introduction and planning | 01/12/2026 |
+| upc-pre-202620-1asi0730-8093-dataflux/rentbuild-report | feature/sprint-4-review | 3c6722c | docs(report): add sprint 4 aspect leaders and collaborators | add sprint 4 aspect leaders and collaborators | 01/12/2026 |
+| upc-pre-202620-1asi0730-8093-dataflux/rentbuild-report | feature/sprint-4-review | bc2fcf6 | docs(report): add sprint backlog 4 | add sprint backlog 4 | 01/12/2026 |
+| upc-pre-202620-1asi0730-8093-dataflux/rentbuild-report | feature/sprint-4-review | 4e1132e | docs(report): add sprint 4 development evidence | add sprint 4 development evidence | 01/12/2026 |
+| upc-pre-202620-1asi0730-8093-dataflux/rentbuild-report | feature/sprint-4-review | 2aa40c9 | docs(report): add sprint 4 execution evidence screenshots | add sprint 4 execution evidence screenshots | 01/12/2026 |
+| upc-pre-202620-1asi0730-8093-dataflux/rentbuild-report | feature/sprint-4-review | 79f6592 | docs(report): add sprint 4 execution evidence | add sprint 4 execution evidence | 01/12/2026 |
+| upc-pre-202620-1asi0730-8093-dataflux/rentbuild-report | feature/sprint-4-review | 0f40003 | docs(report): add sprint 4 services documentation evidence | add sprint 4 services documentation evidence | 01/12/2026 |
+| upc-pre-202620-1asi0730-8093-dataflux/rentbuild-report | feature/sprint-4-review | 1dc786f | docs(report): add sprint 4 software deployment evidence | add sprint 4 software deployment evidence | 01/12/2026 |
+| upc-pre-202620-1asi0730-8093-dataflux/rentbuild-report | feature/sprint-4-review | cdb4eaa | docs(report): add sprint 4 team collaboration insights | add sprint 4 team collaboration insights | 01/12/2026 |
+| upc-pre-202620-1asi0730-8093-dataflux/rentbuild-report | feature/sprint-4-review | ab8ea45 | docs(report): update sprint 4 team members | update sprint 4 team members | 01/12/2026 |
+| upc-pre-202620-1asi0730-8093-dataflux/rentbuild-report | feature/sprint-4-review | 44daffa | docs(report): update sprint 4 deployment urls | update sprint 4 deployment urls | 01/12/2026 |
+| upc-pre-202620-1asi0730-8093-dataflux/rentbuild-report | feature/sprint-4-completion | 37d1ab2 | docs(report): complete sprint 4 with trello board, review video and production integrations. | complete sprint 4 with trello board, review video and production integrations | 01/12/2026 |
+| upc-pre-202620-1asi0730-8093-dataflux/rentbuild-report | feature/sprint-4-completion | 1b0755e | docs(report): add sprint 4 integration and deployment screenshots. | add sprint 4 integration and deployment screenshots | 01/12/2026 |
 
 **Pull Requests del Sprint 4**
 
@@ -4686,6 +4701,11 @@ En el Sprint 4 el equipo trabajó en los cuatro repositorios de la organización
 | rentbuild-webapp | [#25 integrate the rental lifecycle with the platform](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/pull/25) | Vargas Manchinelli, Deiby Juan | Merged (a `main` con el PR #27) |
 | rentbuild-webapp | [#26 translate backend errors and fix plans and phone validation](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/pull/26) | Vargas Manchinelli, Deiby Juan | Merged (a `main` con el PR #28) |
 | rentbuild-report | [#62](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-report/pull/62) y [#63 Feature/sprint 4](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-report/pull/63) | Montalvo Vásquez, Bruno Rodrigo | Merged |
+| rentbuild-webapp | [#27](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/pull/27) y [#28 merge develop into main](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/pull/28) | Cisneros Salas, Luis Angel | Merged |
+| rentbuild-website | [#6 sync develop with main and production webapp url](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-website/pull/6) | Cisneros Salas, Luis Angel | Merged |
+| rentbuild-website | [#7 merge develop into main](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-website/pull/7) | Cisneros Salas, Luis Angel | Open |
+| rentbuild-report | [#65 add sprint 4](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-report/pull/65) | Vargas Manchinelli, Deiby Juan | Merged |
+| rentbuild-report | [#69 complete sprint 4](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-report/pull/69) | Cisneros Salas, Luis Angel | Open |
 
 #### 5.2.4.5. Execution Evidence for Sprint Review
 
@@ -4842,6 +4862,10 @@ La siguiente tabla documenta los endpoints que intervienen en las funcionalidade
 | `/api/v1/authentication/verify-email` | POST | Verifica el correo con un token de un solo uso. | 200, 400 |
 | `/api/v1/rentals/{rentalId}/locations` | GET | Busca una dirección de referencia para la entrega o devolución, solo para participantes del alquiler. | 200, 403, 404 |
 
+**Repositorio de Web Services:** https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform
+
+**Commits relacionados con la documentación del Sprint:** `7ea6fd6` (paquete de Swagger UI), `03b72e1` (publicación de Swagger UI y del documento OpenAPI), `70cb7a9` (documentación de la API y del despliegue en Render) y `db347de` (sincronización del lock file con Swagger UI), integrados en `develop` mediante los Pull Requests #9 y #11.
+
 Ejemplo del contrato de `POST /api/v1/deliveries` en Swagger UI:
 
 ![Swagger UI - Registrar entrega](./assets/md-images-chapter5/execution-evidence/sprint4-35-swagger-deliveries.png)
@@ -4905,13 +4929,14 @@ Durante el Sprint 4 el equipo trabajó con ramas por funcionalidad y Pull Reques
 | Repositorio | Integrante | Commits del Sprint 4 | Rama o Pull Request |
 | :--- | :--- | :---: | :--- |
 | rentbuild-website | Viza Quispe, Marlon Packard | 1 | `develop` |
+| rentbuild-website | Cisneros Salas, Luis Angel | 2 | `develop` (PR #6) |
 | rentbuild-webapp | Viza Quispe, Marlon Packard | 2 | `develop`, integrado en `main` con el PR #24 |
 | rentbuild-webapp | Vargas Manchinelli, Deiby Juan | 8 | PR #25 y PR #26 |
 | rentbuild-platform | Viza Quispe, Marlon Packard | 2 | `develop`, integrado en `main` con el PR #8 |
 | rentbuild-platform | Vargas Manchinelli, Deiby Juan | 4 | PR #9 |
 | rentbuild-report | Montalvo Vásquez, Bruno Rodrigo | 6 | `feature/sprint-4` (PR #62 y #63) |
-| rentbuild-report | Cisneros Salas, Luis Angel | 24 | `feature/sprint-4-v2` |
-| rentbuild-report | Vargas Manchinelli, Deiby Juan | 10 | `feature/sprint-4-review` |
+| rentbuild-report | Cisneros Salas, Luis Angel | 2 | `feature/sprint-4-completion` (PR #69) |
+| rentbuild-report | Vargas Manchinelli, Deiby Juan | 11 | `feature/sprint-4-review` (PR #65) |
 
 Bruno Montalvo integró los cambios del Sprint en la rama `main` de la Web Application y del RESTful Web Service mediante los PR #24 y #8.
 
