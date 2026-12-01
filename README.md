@@ -4162,13 +4162,13 @@ Los principales repositorios relacionados con el desarrollo técnico del Sprint 
 
 **Backend — RentBuild Platform**
 
-https://github.com/upc-pre-202620-1asi0729-7750-dataflux/rentBuild-platform
+https://github.com/upc-pre-202620-1asi0729-8093-dataflux/rentBuild-platform
 
 Contiene los Web Services RESTful en ASP.NET Core (C#), la lógica de negocio, los modelos de dominio, los repositorios de persistencia con Entity Framework Core, la configuración de seguridad y la documentación OpenAPI Specification vía Swagger.
 
 **Frontend — RentBuild WebApp**
 
-https://github.com/upc-pre-202620-1asi0729-7750-dataflux/rentBuild-webapp
+https://github.com/upc-pre-202620-1asi0729-8093-dataflux/rentBuild-webapp
 
 Contiene la Frontend Web Application desarrollada en Vue Framework (HTML5, CSS3, JavaScript y PrimeVue bajo Material Design), sus componentes de interfaz, servicios HTTP, navegación y adaptadores para consumir los recursos proporcionados por el backend.
 
@@ -4281,10 +4281,10 @@ Estas actividades permitieron mejorar la trazabilidad técnica sin modificar el 
 
 Como resultado del proceso de integración, se prepararon las versiones del backend y de la Web Application mediante sus respectivas ramas release.
 
-| Repository | Release | Branch | Commit Id | Fecha |
-|---|---|---|---|---|
-| maquigest-platform | v1.0.0 | main | 601a991 | 12/11/2026 |
-| maquigest-webapp | v2.0.0 | main | f341489 | 12/11/2026 |
+| Repository | Release | Branch | Commit Id | Fecha      |
+|---|---|---|---|------------|
+| maquigest-platform | v1.0.0 | main | 601a991 | 14/11/2026 |
+| maquigest-webapp | v2.0.0 | main | 7bddc8b | 14/11/2026 |
 
 Estas referencias permiten identificar las versiones preparadas para su publicación. La configuración del despliegue y las evidencias de funcionamiento de los servicios en la nube se desarrollan en la sección 5.2.3.7. Software Deployment.
 
@@ -4307,7 +4307,7 @@ A continuación, se describen los escenarios que forman parte de la revisión de
 
 1. **Landing Page y Acceso a la Plataforma:** Desde el sitio público de RentBuild, los visitantes pueden consultar la propuesta de valor y hacer clic en el botón *"Ir a la aplicación"* para redirigirse al portal de autenticación.
 
-![Landing Page RentBuild](assets/md-images-chapter5/execution1.png)
+![Landing Page RentBuild](assets/md-images-chapter5/landing-page.png)
 
 2. **Registro e inicio de sesión:** un usuario puede registrar una cuenta empresarial, iniciar sesión y recibir un token JWT para acceder a los recursos protegidos.
    ![Registro](assets/md-images-chapter5/singIn.png)
@@ -4344,7 +4344,7 @@ Los servicios se organizan según los seis Bounded Contexts del backend: IAM, Pr
 
 #### Repositorio y documentación de los Web Services
 
-**Web Services Repository:** [RentBuild Platform](https://github.com/upc-pre-202620-1asi0729-7750-DataFlux/maquigest-platform)
+**Web Services Repository:** [RentBuild Platform](https://github.com/upc-pre-202620-1asi0729-8093-DataFlux/maquigest-platform)
 
 **Swagger UI — Production:** https://site--maquigest-backend--g7m4csgtks6m.code.run/swagger-ui/index.html
 
@@ -4472,9 +4472,9 @@ La configuración y actualización de OpenAPI se respaldan mediante los siguient
 
 | Repository | Commit Id | Commit Message | Descripción |
 |---|---|---|---|
-| maquigest-platform | [d68047a](https://github.com/upc-pre-202620-1asi0729-7750-DataFlux/maquigest-platform/commit/d68047a) | `feat(shared): configure OpenAPI and virtual threads.` | Configuración de OpenAPI en la infraestructura compartida. |
-| maquigest-platform | [986e956](https://github.com/upc-pre-202620-1asi0729-7750-DataFlux/maquigest-platform/commit/986e956) | `test(ddd): close final architecture and API regression` | Verificaciones de arquitectura y regresión de la API. |
-| maquigest-platform | [2ce6ff9](https://github.com/upc-pre-202620-1asi0729-7750-DataFlux/maquigest-platform/commit/2ce6ff9) | `fix(openapi): use relative server URL for Swagger UI` | Actualización de la configuración de OpenAPI en producción. |
+| maquigest-platform | [d68047a](https://github.com/upc-pre-202620-1asi0729-8093-DataFlux/maquigest-platform/commit/d68047a) | `feat(shared): configure OpenAPI and virtual threads.` | Configuración de OpenAPI en la infraestructura compartida. |
+| maquigest-platform | [986e956](https://github.com/upc-pre-202620-1asi0729-8093-DataFlux/maquigest-platform/commit/986e956) | `test(ddd): close final architecture and API regression` | Verificaciones de arquitectura y regresión de la API. |
+| maquigest-platform | [2ce6ff9](https://github.com/upc-pre-202620-1asi0729-8093-DataFlux/maquigest-platform/commit/2ce6ff9) | `fix(openapi): use relative server URL for Swagger UI` | Actualización de la configuración de OpenAPI en producción. |
 
 #### Resultados de la documentación de servicios
 
@@ -4529,55 +4529,56 @@ Las evidencias presentadas muestran los componentes de RentBuild desplegados en 
 
 #### 5.2.3.8. Team Collaboration Insights during Sprint
 
-Durante el Sprint 3, el trabajo de implementación se concentró en el desarrollo y despliegue del RESTful Web Service de RentBuild, así como en la adaptación de la Web Application para consumir los servicios proporcionados por el backend. Esta iteración permitió integrar la lógica de negocio y la persistencia de datos con los procesos de la aplicación frontend.
+Durante el Sprint 3, el trabajo de implementación se concentró en el desarrollo y despliegue del RESTful Web Service de RentBuild, así como en la adaptación de la Frontend Web Application desarrollada en Vue Framework (utilizando HTML5, CSS3, JavaScript y PrimeVue bajo el lenguaje de diseño Material Design) para consumir los servicios proporcionados por el backend. Esta iteración permitió integrar la lógica de negocio y la persistencia de datos relacional con los procesos de la aplicación frontend.
 
 Git y GitHub fueron utilizados como herramientas principales para administrar el código fuente, coordinar el desarrollo de las funcionalidades y registrar las contribuciones realizadas durante la iteración. El trabajo se organizó mediante ramas feature destinadas a funcionalidades específicas, las cuales fueron integradas en la rama `develop` para consolidar los avances de ambos repositorios.
 
-En el repositorio `maquigest-platform` se utilizaron ramas independientes para desarrollar e integrar los componentes de configuración, Shared, IAM, Inventory, Subscriptions, Rentals, Profiles y Maintenance. Estas actividades comprendieron la exposición de servicios REST, la gestión de perfiles empresariales, la administración de maquinaria y su disponibilidad, las solicitudes y operaciones de alquiler, el mantenimiento y las incidencias, las suscripciones, la autenticación y autorización, la persistencia mediante JPA y MySQL, la validación de solicitudes, la gestión de errores HTTP y la documentación mediante OpenAPI.
+En el repositorio `rentbuild-platform` se utilizaron ramas independientes para desarrollar e integrar los componentes de configuración, Shared, IAM, Inventory, Subscriptions, Rentals, Profiles y Maintenance. Estas actividades comprendieron la exposición de servicios RESTful en ASP.NET Core (C#), la gestión de perfiles empresariales, la administración de maquinaria y su disponibilidad, las solicitudes y operaciones de alquiler, el mantenimiento y las incidencias, las suscripciones, la autenticación y autorización mediante JWT y BCrypt, la persistencia mediante Entity Framework Core y MySQL Server / PostgreSQL, la validación de solicitudes, la gestión de errores HTTP y la documentación mediante OpenAPI Specification vía Swagger.
 
-Por otro lado, en el repositorio `maquigest-webapp` se realizaron modificaciones para adaptar la aplicación frontend a los servicios del backend. Entre las actividades desarrolladas se encontraron el retiro de la Fake API, la implementación del historial de maquinaria y la adaptación de los procesos de Inventory, Rentals y Maintenance para alinearlos con los contratos y operaciones expuestos por el backend.
+Por otro lado, en el repositorio `rentbuild-webapp` se realizaron modificaciones para adaptar la aplicación frontend en Vue Framework a los servicios del backend. Entre las actividades desarrolladas se encontraron el retiro de la Fake API, la implementación del historial de maquinaria y la adaptación de los procesos de Inventory, Rentals y Maintenance para alinearlos con los contratos y operaciones expuestos por el backend.
 
 Las contribuciones realizadas por los integrantes pueden observarse mediante las herramientas de análisis proporcionadas por GitHub.
 
 ##### GitHub Contributors
 
-GitHub Contributors permite visualizar la participación de los integrantes del equipo en el repositorio `maquigest-platform`.
+GitHub Contributors permite visualizar la participación de los integrantes del equipo DataFlux en el repositorio `rentbuild-platform`.
 
 La distribución de commits registrada para el Sprint 3 fue la siguiente:
 
-| **Team Member**                | **GitHub Username** | **Commits** |
-| ------------------------------ | ------------------- | ----------: |
-| James Caleb Delgado Perez      | `JAmsy06`           | 30          |
-| Bruno Rodrigo Montalvo Vasquez | `TartaroZ`          | 29          |
-| Miroslav Oscar Manosalva Tovar | `Miroa123`          | 30          |
-| Carlos Augusto Paredes Chávez  | `CarlossUPC`        | 24          |
-| **Total**                      |                     | **113**     |
+| **Team Member**                  | **GitHub Username** | **Commits** |
+| -------------------------------- | ------------------- | ----------: |
+| Bruno Rodrigo Montalvo Vásquez   | `TartaroZ`          | 30          |
+| Miroslav Oscar Manosalva Tovar   | `Miroa123`          | 29          |
+| Luis Angel Cisneros Salas        | `LuisCS03`          | 24          |
+| Marlon Packard Viza Quispe       | `poluxbinPe`        | 18          |
+| Deiby Juan Vargas Manchinelli    | `V8ZS`              | 12          |
+| **Total**                        |                     | **113**     |
 
-Las estadísticas permiten observar la participación de los cuatro integrantes en el desarrollo del backend de RentBuild. Las contribuciones estuvieron relacionadas con la implementación de los módulos principales, la integración de los servicios REST y los componentes técnicos necesarios para el funcionamiento de la plataforma.
+Las estadísticas permiten observar la participación de los integrantes en el desarrollo del backend de RentBuild. Las contribuciones estuvieron relacionadas con la implementación de los módulos principales, la integración de los servicios RESTful y los componentes técnicos necesarios para el funcionamiento de la plataforma.
 
 <p align="center">
-  <img src="./assets/md-images-chapter5/teamcolabo6.png"
-       alt="RentBuild Sprint 2 Collaboration Evidence - GitHub Contributors"
+  <img src="./assets/md-images-chapter5/teamcolabo3AW.png"
+       alt="RentBuild Sprint 3 Collaboration Evidence - GitHub Contributors"
        width="90%">
 </p>
 
 ##### Commit Activity
 
 <p align="center">
-  <img src="./assets/md-images-chapter5/teamcolabo7.png"
-       alt="RentBuild Sprint 2 Collaboration Evidence - Commit Activity"
+  <img src="./assets/md-images-chapter5/teamcolabo4AW.png"
+       alt="RentBuild Sprint 3 Collaboration Evidence - Commit Activity"
        width="90%">
 </p>
 
-La sección de estadísticas de GitHub permite observar también la actividad general de commits realizada sobre el repositorio `maquigest-platform` durante el Sprint 3.
+La sección de estadísticas de GitHub permite observar también la actividad general de commits realizada sobre el repositorio `rentbuild-platform` durante el Sprint 3.
 
-La actividad registrada corresponde principalmente al desarrollo de la infraestructura backend, la implementación de los módulos de negocio, la configuración de la persistencia, la seguridad y la exposición de los servicios REST.
+La actividad registrada corresponde principalmente al desarrollo de la infraestructura backend en ASP.NET Core, la implementación de los módulos de negocio, la configuración de la persistencia, la seguridad y la exposición de los servicios RESTful.
 
-En conjunto, las contribuciones realizadas durante esta iteración permitieron desarrollar e integrar los principales servicios backend de RentBuild, incluyendo la gestión de perfiles empresariales, maquinaria, disponibilidad, alquileres, mantenimiento, incidencias y suscripciones. Asimismo, se implementaron componentes transversales para la autenticación y autorización, la persistencia mediante JPA y MySQL, la validación de solicitudes, la gestión de errores HTTP y la documentación de la API mediante OpenAPI.
+En conjunto, las contribuciones realizadas durante esta iteración permitieron desarrollar e integrar los principales servicios backend de RentBuild, incluyendo la gestión de perfiles empresariales, maquinaria, disponibilidad, alquileres, mantenimiento, incidencias y suscripciones. Asimismo, se implementaron componentes transversales para la autenticación y autorización, la persistencia mediante Entity Framework Core y MySQL Server / PostgreSQL, la validación de solicitudes, la gestión de errores HTTP y la documentación de la API mediante OpenAPI Specification vía Swagger.
 
-Por otro lado, los cambios realizados en `maquigest-webapp` permitieron adaptar la aplicación frontend para consumir los servicios implementados, retirando la Fake API y alineando los procesos de Inventory, Rentals y Maintenance con los contratos del backend.
+Por otro lado, los cambios realizados en `rentbuild-webapp` permitieron adaptar la aplicación frontend en Vue Framework para consumir los servicios implementados, retirando la Fake API y alineando los procesos de Inventory, Rentals y Maintenance con los contratos del backend.
 
-La actividad registrada en GitHub proporciona trazabilidad de las contribuciones realizadas durante el Sprint 3 y evidencia el trabajo colaborativo del equipo en la implementación, integración y despliegue del backend de RentBuild.
+La actividad registrada en GitHub proporciona trazabilidad de las contribuciones realizadas durante el Sprint 3 y evidencia el trabajo colaborativo del equipo DataFlux en la implementación, integración y despliegue del backend de RentBuild.
 
 ## 5.3. Validation Interviews.
 ### 5.3.1. Diseño de Entrevistas.
@@ -4671,16 +4672,16 @@ Carlos Rodríguez se desempeña como técnico mecánico y se dedica al alquiler 
 
 ### Entrevista 3 — Carmen Losada Paredes
 
-| Campo | Detalle |
-|-------|---------|
-| Nombres y apellidos | Carmen Losada Paredes |
-| Edad | 51 años |
-| Distrito | San Juan de Lurigancho |
-| Segmento objetivo | Primer segmento objetivo: Pequeñas y medianas empresas de alquiler de maquinaria |
-| Fecha de entrevista | 18 setiembre 2026 |
-| Duración | 01:56 |
-| Timing en el video | 04:05 - 06:01 |
-| URL del video | [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202111529_upc_edu_pe/IQAno3ha_fARS7yrsw-5yJFTAXmXk9Z9j33zZLcAexur_zA?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=gRGyqh)|
+| Campo | Detalle                                                                                                                                                                                                                                                                                                                              |
+|-------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Nombres y apellidos | Carmen Losada Paredes                                                                                                                                                                                                                                                                                                                |
+| Edad | 51 años                                                                                                                                                                                                                                                                                                                              |
+| Distrito | San Juan de Lurigancho                                                                                                                                                                                                                                                                                                               |
+| Segmento objetivo | Primer segmento objetivo: Pequeñas y medianas empresas de alquiler de maquinaria                                                                                                                                                                                                                                                     |
+| Fecha de entrevista | 13 noviembre 2026                                                                                                                                                                                                                                                                                                                    |
+| Duración | 01:56                                                                                                                                                                                                                                                                                                                                |
+| Timing en el video | 04:05 - 06:01                                                                                                                                                                                                                                                                                                                        |
+| URL del video | [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202111529_upc_edu_pe/IQAno3ha_fARS7yrsw-5yJFTAXmXk9Z9j33zZLcAexur_zA?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=gRGyqh) |
 
 <p align="center">
   <img src="assets/md-images-chapter2/Cap2entrevista3.png" width="180">
@@ -4757,7 +4758,7 @@ Ana Rivera Quispe se dedica a la construcción de pequeños edificios. Señaló 
 
 **CARRERA:** Ingeniería de Software  
 **CURSO:** Desarrollo de Aplicaciones Open Source  
-**SECCIÓN:** 7750  
+**SECCIÓN:** 8093  
 **AUDITOR:** DataFlux  
 **CLIENTE(S):** Usuarios participantes de la validación
 
@@ -4934,7 +4935,7 @@ En este anexo se registran progresivamente los videos correspondientes a las exp
 |---------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------|-----------------------|
 | **AV1** | **Cantidad:** 1 video<br>**Enlace:** [Ver video AV1](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202111529_upc_edu_pe/IQCBXFdo0jrXTqL0vkQUNlrlAWSe4PbJ4LTRVTYfF420B-E?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=mhMcM3)<br>**Nomenclatura:** `upc-pre-202620-1asi0730-8093-dataflux-expo-av1`<br>**Formato:** `.mp4`<br>**Duración:** 13:55 | Video de exposición grupal correspondiente al AV1 de RentBuild. Presenta el avance integral del proyecto hasta el Sprint 1, incluyendo Startup Profile, Solution Profile, segmentos objetivo, Requirements Elicitation & Analysis, Needfinding, User Stories, Product Backlog, Product Design, arquitectura de software, diseño e implementación de la Landing Page y las evidencias correspondientes al Sprint 1. | El video se publica en la plataforma indicada por el docente y constituye evidencia de la presentación del AV1. El material permite sustentar los artefactos desarrollados, la participación de los integrantes del equipo y los principales avances alcanzados durante el Sprint 1. |
 | **TB1** | **Cantidad:** 1 video<br>**Enlace:** [Ver video TB1](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202111529_upc_edu_pe/IQCBXFdo0jrXTqL0vkQUNlrlAWSe4PbJ4LTRVTYfF420B-E?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=mhMcM3)<br>**Nomenclatura:** `upc-pre-202620-1asi0730-8093-dataflux-expo-tb1`<br>**Formato:** `.mp4`<br>**Duración:** 13:55 | Video de exposición grupal correspondiente al TB1 de RentBuild. Presenta el avance integral del proyecto hasta el Sprint 2, incluyendo la web app. | El video se publica en la plataforma indicada por el docente y constituye evidencia de la presentación del TB1. El material permite sustentar los artefactos desarrollados, la participación de los integrantes del equipo y los principales avances alcanzados durante el Sprint 2. |
-| **AV2** | **Cantidad:** 1 video<br>**Enlace:** [Ver video AV2](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202111529_upc_edu_pe/IQCmLh19XuNOQoqLZwEJIgs_AcQVmPSG1iTi9LkC0aksoJk?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=yNLh5y)<br>**Nomenclatura:** `upc-pre-202620-1asi0729-7750-DataFlux-expo-av2`<br>**Formato:** `.mp4`<br>**Duración:** 27:38 | Video de exposicion al AV2 de RentBuild. Presenta los avances y la síntesis ejecutiva del producto, integrando las revisiones funcionales de las etapas intermedias de desarrollo. | El video se publica en la plataforma indicada por el docente y constituye evidencia de la presentación del AV2 para sustentar el progreso y características clave de la plataforma. |
+| **AV2** | **Cantidad:** 1 video<br>**Enlace:** [Ver video AV2](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202111529_upc_edu_pe/IQCmLh19XuNOQoqLZwEJIgs_AcQVmPSG1iTi9LkC0aksoJk?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=yNLh5y)<br>**Nomenclatura:** `upc-pre-202620-1asi0729-8093-DataFlux-expo-av2`<br>**Formato:** `.mp4`<br>**Duración:** 27:38 | Video de exposicion al AV2 de RentBuild. Presenta los avances y la síntesis ejecutiva del producto, integrando las revisiones funcionales de las etapas intermedias de desarrollo. | El video se publica en la plataforma indicada por el docente y constituye evidencia de la presentación del AV2 para sustentar el progreso y características clave de la plataforma. |
 
 ## Anexo B. Enlaces del proyecto
 
@@ -4965,5 +4966,5 @@ En este anexo se consolidan los principales recursos audiovisuales utilizados co
 | **Prototype Navigation**   | **Cantidad:** 1 video<br>**Nomenclatura:** `upc-pre-202620-1asi0730-8093-dataflux-prototype-navigation-sprint-1`<br>**Formato:** `.mp4` | Presenta la navegación del prototipo interactivo de la Web Application de RentBuild desarrollado en Figma. El video evidencia los principales recorridos definidos para empresas de alquiler de maquinaria y empresas constructoras, mostrando la relación entre los mock-ups, User Flow Diagrams y las interacciones del prototipo. | [Ver Prototype Navigation](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202111529_upc_edu_pe/IQAAnsDBhRKVQpR1PWOgAkTtAU7P-QO86FqFMmuM5NzuKJU?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=dB05rw)   |
 | **Execution Evidence 1**   | **Cantidad:** 1 video<br>**Nomenclatura:** `upc-pre-202620-1asi0730-8093-dataflux-execution-evidence-sprint-1`<br>**Formato:** `.mp4`   | Presenta la navegación por la primera versión implementada y desplegada del Landing Page de RentBuild. El video demuestra las principales secciones y elementos interactivos desarrollados durante el Sprint 1. | [Ver Execution Evidence](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202111529_upc_edu_pe/IQDOPdOMeAhKRZ-vz-1kQtt7AX2VvaT-R5lQZFxI_11rJtA?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=kexC0i)     |
 | **Execution Evidence 2**   | **Cantidad:** 1 video<br>**Nomenclatura:** `upc-pre-202620-1asi0730-8093-dataflux-execution-evidence-sprint-2`<br>**Formato:** `.mp4`   | Presenta la navegación por la primera versión implementada y desplegada de la web app de RentBuild. El video demuestra las principales secciones y elementos interactivos desarrollados durante el Sprint 2. | [Ver Execution Evidence](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202111529_upc_edu_pe/IQDOPdOMeAhKRZ-vz-1kQtt7AX2VvaT-R5lQZFxI_11rJtA?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=kexC0i)     |
-| **Execution Evidence**     | **Cantidad:** 1 video<br>**Nomenclatura:** `upc-pre-202620-1asi0729-7750-dataflux-execution-evidence-sprint-3`<br>**Formato:** `.mp4`   | Presenta la navegación por la segunda versión implementada y desplegada de la plataforma, esta vez incluyendo el backend. El video demuestra las principales secciones y elementos interactivos desarrollados durante el Sprint 3. | [Ver Execution Evidence](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202111529_upc_edu_pe/IQCQPSedz_yQTYMZGNFGaxZzAceAU1lmkCiv5WLOBju6EDY?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=oHWgfw)     |
-| **About the team**         | **Cantidad:** 1 video<br>**Nomenclatura:** `upc-pre-202620-1asi0729-7750-dataflux-about-the-product-sprint-3`<br>**Formato:** `.mp4`    | Orientación promocional, resumiendo el modelo de negocio, las características y beneficios del producto, incluyendo algunas escenas de interacción con el producto y al menos una opinión por каждый segmento objetivo. | [Ver About the team](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202111529_upc_edu_pe/IQDohingEBxBS6oqtcHxlPTFAckGryU7V0M-zSQXtJfEpIQ?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=Ak4a0R)         |
+| **Execution Evidence**     | **Cantidad:** 1 video<br>**Nomenclatura:** `upc-pre-202620-1asi0729-8093-dataflux-execution-evidence-sprint-3`<br>**Formato:** `.mp4`   | Presenta la navegación por la segunda versión implementada y desplegada de la plataforma, esta vez incluyendo el backend. El video demuestra las principales secciones y elementos interactivos desarrollados durante el Sprint 3. | [Ver Execution Evidence](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202111529_upc_edu_pe/IQCQPSedz_yQTYMZGNFGaxZzAceAU1lmkCiv5WLOBju6EDY?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=oHWgfw)     |
+| **About the team**         | **Cantidad:** 1 video<br>**Nomenclatura:** `upc-pre-202620-1asi0729-8093-dataflux-about-the-product-sprint-3`<br>**Formato:** `.mp4`    | Orientación promocional, resumiendo el modelo de negocio, las características y beneficios del producto, incluyendo algunas escenas de interacción con el producto y al menos una opinión por каждый segmento objetivo. | [Ver About the team](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202111529_upc_edu_pe/IQDohingEBxBS6oqtcHxlPTFAckGryU7V0M-zSQXtJfEpIQ?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=Ak4a0R)         |
