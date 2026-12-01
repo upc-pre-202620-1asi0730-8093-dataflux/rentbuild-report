@@ -4580,6 +4580,309 @@ Por otro lado, los cambios realizados en `rentbuild-webapp` permitieron adaptar 
 
 La actividad registrada en GitHub proporciona trazabilidad de las contribuciones realizadas durante el Sprint 3 y evidencia el trabajo colaborativo del equipo DataFlux en la implementación, integración y despliegue del backend de RentBuild.
 
+### 5.2.4. Sprint 4
+
+El Sprint 4 atiende la retroalimentación de la AV2 y completa el ciclo de negocio de RentBuild. La Web Application deja de depender de los pasos que antes simulaba en el navegador y delega el ciclo de vida del alquiler en el RESTful Web Service, que además publica su documentación OpenAPI y queda preparado para su despliegue. En paralelo se incorporan las notificaciones por contexto y las integraciones externas de correo, pagos y mapas.
+
+#### 5.2.4.1. Sprint Planning 4
+
+El Sprint 4 se planificó a partir de los comentarios de la AV2 recibidos el 25/11/2026. El equipo coordinó el trabajo de forma asíncrona mediante el grupo del equipo y GitHub, y repartió las observaciones del profesor entre los repositorios de la Landing Page, la Web Application, el RESTful Web Service y el informe.
+
+| Campo | Descripción |
+| :--- | :--- |
+| **Sprint #** | Sprint 4 |
+| **Sprint Planning Background** | |
+| Date | Del 2026-11-25 al 2026-11-30 |
+| Time | Coordinación asíncrona |
+| Location | Grupo del equipo DataFlux y repositorios de GitHub de la organización. |
+| Prepared By | Vargas Manchinelli, Deiby Juan |
+| Attendees (to planning meeting) | Cisneros Salas, Luis Angel / Viza Quispe, Marlon Packard / Montalvo Vásquez, Bruno Rodrigo / Vargas Manchinelli, Deiby Juan |
+| Sprint 3 Review Summary | En el Sprint 3 se construyó el RESTful Web Service con persistencia y se conectó con la Web Application. La revisión de la AV2 observó que la API no estaba desplegada ni contaba con Swagger público, que la Web Application desplegada seguía trabajando contra una API simulada, que el repositorio de la plataforma no tenía releases y que la Landing Page no tenía videos embebidos ni redes sociales. |
+| Sprint 3 Retrospective Summary | El equipo mantiene el trabajo por ramas, Pull Requests y commits atómicos con Conventional Commits. Como mejora, acuerda probar la Web Application contra el backend real antes de integrar, publicar la documentación de la API y repartir el trabajo para que cada integrante aporte en distintas partes del producto. |
+| **Sprint Goal & User Stories** | |
+| Sprint 4 Goal | **Nuestro enfoque está en** que las empresas de alquiler y las empresas constructoras completen en RentBuild todo el ciclo de un alquiler (solicitud, aprobación, entrega y devolución) y reciban un aviso en cada paso.<br><br>**Creemos que esto** reducirá las llamadas y confusiones sobre el estado de cada maquinaria y dará a las empresas de alquiler un control confiable de sus equipos.<br><br>**Esto se confirmará cuando** una empresa constructora solicite una maquinaria, la empresa de alquiler la apruebe, la entregue y la reciba de vuelta, y ambas vean el aviso correspondiente en su bandeja de notificaciones. |
+| Sprint 4 Velocity | 21 Story Points estimados comprometidos (US19, US22, TS11, TS15 y TS16). Las historias de notificaciones US36 a US42 y TS17 se trabajaron en el Sprint, pero no tienen estimación registrada en el Product Backlog. |
+| Sum of Story Points | 21 Story Points: US19 (3), US22 (5), TS11 (5), TS15 (3) y TS16 (5). |
+
+#### 5.2.4.2. Aspect Leaders and Collaborators
+
+Durante el Sprint 4 el equipo organizó sus responsabilidades según los aspectos que pedía la revisión de la AV2. La matriz de liderazgo y colaboración (LACX) identifica con **L** al responsable principal de cada aspecto y con **C** a los colaboradores. La asignación se respalda en los commits y Pull Requests registrados en 5.2.4.4 y 5.2.4.8.
+
+| Team Member (Last Name, First Name) | GitHub Username | Notificaciones e integraciones externas | Ciclo de alquiler con el backend | Documentación y despliegue de la API | Landing Page | Arquitectura y diseño en el informe | Documentación del Sprint |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Viza Quispe, Marlon Packard | V8Z5 | **L** | C | C | **L** | | |
+| Vargas Manchinelli, Deiby Juan | poluxbinPe | C | **L** | **L** | | | C |
+| Montalvo Vásquez, Bruno Rodrigo | TartaroZ | | C | | | **L** | C |
+| Cisneros Salas, Luis Angel | LuisCS03 | | | C | | | **L** |
+
+Marlon incorporó las notificaciones de los seis contextos, la verificación de correo, el pago de prueba con Stripe y la búsqueda de ubicación, además de conectar las acciones de la Landing Page con la Web Application. Deiby integró el ciclo de alquiler de la Web Application con el backend, publicó la documentación OpenAPI con Swagger UI y preparó el despliegue de la API en Render. Bruno actualizó los diagramas de componentes, de clases y de base de datos, el Design-Level EventStorming y el Product Backlog, e integró los cambios en `main`. Luis documentó el Sprint 4 y sus evidencias de despliegue.
+
+#### 5.2.4.3. Sprint Backlog 4
+
+El Sprint Backlog 4 descompone las historias del Sprint en tareas verificables. Cada tarea se relaciona con su repositorio y su Pull Request; el estado corresponde al registro de GitHub al cierre del Sprint (30/11/2026). Las horas son una estimación referencial del alcance de cada tarea.
+
+**Sprint Goal:** completar en RentBuild el ciclo de un alquiler, desde la solicitud hasta la devolución, con avisos para ambos segmentos en cada paso.
+
+| Sprint # | Story Id | Story Title | Task Id | Task Title | Task Description | Estimation (Hours) | Assigned To (Name) | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- | :---: | :--- | :--- |
+| Sprint 4 | US39, US42 | Notificaciones del ciclo de alquiler y bandeja unificada | T4-01 | Notificaciones por contexto en el backend | Persistir avisos de IAM, Profiles, Inventory, Rentals, Maintenance y Subscriptions con bandejas privadas por usuario y lectura idempotente. | 8 | Viza Quispe, Marlon Packard | Done |
+| Sprint 4 | US36–US42 | Notificaciones en la Web Application | T4-02 | Bandeja de notificaciones | Mostrar la campana con el contador de avisos, la lista unificada y la acción de marcar como leída. | 6 | Viza Quispe, Marlon Packard | Done |
+| Sprint 4 | TS11 | Notificaciones transaccionales | T4-03 | Correo y verificación de cuenta | Envío opcional por SMTP o SendGrid y verificación de correo con token de un solo uso. | 5 | Viza Quispe, Marlon Packard | Done |
+| Sprint 4 | TS17 | Pagos de suscripciones | T4-04 | Pago de prueba con Stripe | Checkout de prueba con referencia idempotente y activación del plan tras confirmar el pago. | 5 | Viza Quispe, Marlon Packard | Done |
+| Sprint 4 | TS16 | Servicios de mapas | T4-05 | Búsqueda de ubicación | Consulta de dirección de referencia para entregas y devoluciones, limitada a los participantes del alquiler. | 4 | Viza Quispe, Marlon Packard | Done |
+| Sprint 4 | US19 | Confirmar o rechazar una solicitud | T4-06 | Aprobación con el backend | La Web Application solo actualiza la solicitud; el backend reserva la maquinaria y crea el alquiler. | 4 | Vargas Manchinelli, Deiby Juan | In Review (webapp PR #25) |
+| Sprint 4 | US22 | Gestionar entregas y devoluciones | T4-07 | Entrega y devolución con el backend | Registrar la operación y volver a leer el alquiler, sin modificar desde el navegador el estado de la maquinaria. | 4 | Vargas Manchinelli, Deiby Juan | In Review (webapp PR #25) |
+| Sprint 4 | US02, US03 | Inicio de sesión y gestión de perfil | T4-08 | Mensajes y validaciones del front | Traducir los errores del backend al idioma de la aplicación y validar el formato del teléfono. | 3 | Vargas Manchinelli, Deiby Juan | In Review (webapp PR #26) |
+| Sprint 4 | US15, US16 | Consultar y seleccionar planes | T4-09 | Carga de planes al abrir la página | Esperar la consulta de la suscripción antes de cargar los planes cuando se abre la ruta directamente. | 2 | Vargas Manchinelli, Deiby Juan | In Review (webapp PR #26) |
+| Sprint 4 | TS15 | Documentar la API mediante OpenAPI | T4-10 | Swagger UI público | Publicar `/swagger`, `/openapi/v1.json` y `/scalar/v1` también en producción. | 3 | Vargas Manchinelli, Deiby Juan | In Review (platform PR #9) |
+| Sprint 4 | TS01 | Exponer la API REST | T4-11 | Despliegue de la API en Render | Blueprint `render.yaml` sobre el Dockerfile existente, con clave JWT generada y origen de la Web Application permitido. | 3 | Vargas Manchinelli, Deiby Juan | In Review (platform PR #9) |
+| Sprint 4 | US33 | Acceder a la Web Application | T4-12 | Acciones de la Landing Page | Conectar los botones de la Landing Page con la Web Application desplegada. | 2 | Viza Quispe, Marlon Packard | Done |
+| Sprint 4 | — | Informe | T4-13 | Arquitectura y diseño | Actualizar diagramas de componentes, de clases y de base de datos, el Design-Level EventStorming y el Product Backlog. | 6 | Montalvo Vásquez, Bruno Rodrigo | Done |
+| Sprint 4 | — | Informe | T4-14 | Documentación del Sprint 4 | Documentar planificación, backlog, evidencias y colaboración del Sprint 4. | 6 | Cisneros Salas, Luis Angel / Vargas Manchinelli, Deiby Juan | In Progress |
+
+**Total estimado:** 61 horas en 14 tareas.
+
+#### 5.2.4.4. Development Evidence for Sprint Review
+
+En el Sprint 4 el equipo trabajó en los cuatro repositorios de la organización. La tabla presenta los commits del Sprint, posteriores a la AV2. Los commits de la Web Application y del RESTful Web Service que figuran en las ramas `fix/*` y `feat/*` se encuentran en Pull Requests abiertos hacia `develop` para su revisión.
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Commited on (Date) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform | develop | eb407b6 | feat(platform): add notifications, integrations and Docker setup | add notifications, integrations and Docker setup | 28/11/2026 |
+| upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform | develop | c6a730a | chore(platform): remove automated test project | remove automated test project | 28/11/2026 |
+| upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform | feat/platform-swagger | 7ea6fd6 | build(platform): add swagger ui package | add swagger ui package | 30/11/2026 |
+| upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform | feat/platform-swagger | 03b72e1 | feat(platform): publish swagger ui and openapi document | publish swagger ui and openapi document | 30/11/2026 |
+| upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform | feat/platform-swagger | 70c9d8d | chore(platform): add render blueprint for the api | add render blueprint for the api | 30/11/2026 |
+| upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform | feat/platform-swagger | 70cb7a9 | docs(platform): document api documentation and render deployment | document api documentation and render deployment | 30/11/2026 |
+| upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp | develop | 2cfb09b | feat(webapp): add notifications, checkout and account flows | add notifications, checkout and account flows | 28/11/2026 |
+| upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp | develop | be4935c | chore(webapp): remove automated test tooling | remove automated test tooling | 28/11/2026 |
+| upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp | fix/rentals-platform-lifecycle | 36a9faf | feat(rentals): add rental lookup by id to rentals api | add rental lookup by id to rentals api | 30/11/2026 |
+| upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp | fix/rentals-platform-lifecycle | deda2bf | fix(rentals): let the platform reserve equipment on approval | let the platform reserve equipment on approval | 30/11/2026 |
+| upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp | fix/rentals-platform-lifecycle | e496769 | fix(rentals): reload the rental from the platform after delivery | reload the rental from the platform after delivery | 30/11/2026 |
+| upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp | fix/rentals-platform-lifecycle | c20b4c9 | fix(rentals): leave equipment status to the platform after return | leave equipment status to the platform after return | 30/11/2026 |
+| upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp | fix/webapp-feedback | 490aa67 | fix(iam): translate sign-in failure messages | translate sign-in failure messages | 30/11/2026 |
+| upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp | fix/webapp-feedback | 05e1882 | fix(inventory): translate duplicate equipment code error | translate duplicate equipment code error | 30/11/2026 |
+| upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp | fix/webapp-feedback | 4c7a394 | fix(subscriptions): load plans when the page opens directly | load plans when the page opens directly | 30/11/2026 |
+| upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp | fix/webapp-feedback | 7754982 | fix(profiles): validate the phone number format | validate the phone number format | 30/11/2026 |
+| upc-pre-202620-1asi0730-8093-dataflux/rentbuild-website | develop | bce58a2 | fix(website): connect landing actions to the RentBuild webapp | connect landing actions to the RentBuild webapp | 28/11/2026 |
+| upc-pre-202620-1asi0730-8093-dataflux/rentbuild-report | feature/sprint-4 | 076d11a | docs(report): update product backlog. | update product backlog | 30/11/2026 |
+| upc-pre-202620-1asi0730-8093-dataflux/rentbuild-report | feature/sprint-4 | 5cf83dd | docs(report): update design-level event stormming. | update design-level event storming | 30/11/2026 |
+| upc-pre-202620-1asi0730-8093-dataflux/rentbuild-report | feature/sprint-4 | 32a248b | docs(report): add components diagrams. | add components diagrams | 30/11/2026 |
+| upc-pre-202620-1asi0730-8093-dataflux/rentbuild-report | feature/sprint-4 | d5b9df5 | docs(report): update bakend component diagrams. | update backend component diagrams | 30/11/2026 |
+| upc-pre-202620-1asi0730-8093-dataflux/rentbuild-report | feature/sprint-4 | c13dd0b | docs(report): update class diagrams. | update class diagrams | 30/11/2026 |
+| upc-pre-202620-1asi0730-8093-dataflux/rentbuild-report | feature/sprint-4 | e935c06 | docs(report): update database. | update database | 30/11/2026 |
+
+**Pull Requests del Sprint 4**
+
+| Repositorio | Pull Request | Autor | Estado al 30/11/2026 |
+| :--- | :--- | :--- | :--- |
+| rentbuild-platform | [#8 merge develop to main](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/pull/8) | Montalvo Vásquez, Bruno Rodrigo | Merged |
+| rentbuild-platform | [#9 publish swagger and add render deployment](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/pull/9) | Vargas Manchinelli, Deiby Juan | Open |
+| rentbuild-webapp | [#24 merge Develop to main](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/pull/24) | Montalvo Vásquez, Bruno Rodrigo | Merged |
+| rentbuild-webapp | [#25 integrate the rental lifecycle with the platform](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/pull/25) | Vargas Manchinelli, Deiby Juan | Open |
+| rentbuild-webapp | [#26 translate backend errors and fix plans and phone validation](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/pull/26) | Vargas Manchinelli, Deiby Juan | Open |
+| rentbuild-report | [#62](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-report/pull/62) y [#63 Feature/sprint 4](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-report/pull/63) | Montalvo Vásquez, Bruno Rodrigo | Merged |
+
+#### 5.2.4.5. Execution Evidence for Sprint Review
+
+La evidencia de ejecución del Sprint 4 recorre todas las pantallas de la Web Application para los dos segmentos, incluidos los mensajes de error que ve el usuario. Las capturas se tomaron el 30/11/2026 con la Web Application conectada al RESTful Web Service real (`rentbuild-platform`, rama `main`, con los cambios de los Pull Requests del Sprint), ejecutados en un entorno local porque la API aún no está desplegada (ver 5.2.4.7). Se usaron dos cuentas de prueba: una empresa de alquiler (`alquiler.demo@rentbuild.example`) y una empresa constructora (`constructora.demo@rentbuild.example`).
+
+**Acceso a la plataforma (ambos segmentos)**
+
+Inicio de sesión:
+
+![Web Application - Inicio de sesión](./assets/md-images-chapter5/execution-evidence/sprint4-01-inicio-sesion.png)
+
+Error con un usuario no registrado o una contraseña incorrecta:
+
+![Web Application - Usuario no registrado](./assets/md-images-chapter5/execution-evidence/sprint4-02-error-usuario-no-registrado.png)
+
+Registro de empresa:
+
+![Web Application - Registro](./assets/md-images-chapter5/execution-evidence/sprint4-03-registro.png)
+
+Error cuando las contraseñas no coinciden:
+
+![Web Application - Contraseñas no coinciden](./assets/md-images-chapter5/execution-evidence/sprint4-04-error-contrasenas-no-coinciden.png)
+
+Recuperación de contraseña:
+
+![Web Application - Recuperar contraseña](./assets/md-images-chapter5/execution-evidence/sprint4-05-recuperar-contrasena.png)
+
+**Empresa de alquiler**
+
+Panel principal y bandeja de notificaciones con los avisos de cada contexto:
+
+![Web Application - Panel de empresa de alquiler](./assets/md-images-chapter5/execution-evidence/sprint4-06-alquiler-panel-principal.png)
+
+![Web Application - Notificaciones](./assets/md-images-chapter5/execution-evidence/sprint4-07-alquiler-notificaciones.png)
+
+Perfil de la empresa guardado y validación del formato del teléfono:
+
+![Web Application - Perfil guardado](./assets/md-images-chapter5/execution-evidence/sprint4-08-alquiler-perfil-guardado.png)
+
+![Web Application - Teléfono inválido](./assets/md-images-chapter5/execution-evidence/sprint4-09-alquiler-perfil-telefono-invalido.png)
+
+Cambio de plan de suscripción:
+
+![Web Application - Cambiar plan](./assets/md-images-chapter5/execution-evidence/sprint4-10-alquiler-cambiar-plan.png)
+
+![Web Application - Plan cambiado](./assets/md-images-chapter5/execution-evidence/sprint4-11-alquiler-plan-cambiado.png)
+
+Registro de maquinaria y error al repetir un código ya registrado:
+
+![Web Application - Registrar maquinaria](./assets/md-images-chapter5/execution-evidence/sprint4-12-alquiler-registrar-maquinaria.png)
+
+![Web Application - Código duplicado](./assets/md-images-chapter5/execution-evidence/sprint4-13-alquiler-error-codigo-duplicado.png)
+
+Inventario y detalle de una maquinaria:
+
+![Web Application - Inventario](./assets/md-images-chapter5/execution-evidence/sprint4-14-alquiler-inventario.png)
+
+![Web Application - Detalle de maquinaria](./assets/md-images-chapter5/execution-evidence/sprint4-15-alquiler-detalle-maquinaria.png)
+
+Mantenimiento, programación, incidencias e historial de una maquinaria:
+
+![Web Application - Mantenimiento](./assets/md-images-chapter5/execution-evidence/sprint4-16-alquiler-mantenimiento.png)
+
+![Web Application - Programar mantenimiento](./assets/md-images-chapter5/execution-evidence/sprint4-17-alquiler-programar-mantenimiento.png)
+
+![Web Application - Incidencias](./assets/md-images-chapter5/execution-evidence/sprint4-18-alquiler-incidencias.png)
+
+![Web Application - Historial de maquinaria](./assets/md-images-chapter5/execution-evidence/sprint4-19-alquiler-historial-maquinaria.png)
+
+**Empresa constructora**
+
+Panel principal y búsqueda de maquinaria:
+
+![Web Application - Panel de empresa constructora](./assets/md-images-chapter5/execution-evidence/sprint4-20-constructora-panel-principal.png)
+
+![Web Application - Buscar maquinaria](./assets/md-images-chapter5/execution-evidence/sprint4-21-constructora-buscar-maquinaria.png)
+
+Validación cuando la fecha de fin es anterior a la de inicio:
+
+![Web Application - Error de fechas](./assets/md-images-chapter5/execution-evidence/sprint4-22-constructora-error-fechas.png)
+
+Solicitud de alquiler registrada, lista de solicitudes y reprogramación de una solicitud pendiente:
+
+![Web Application - Solicitud enviada](./assets/md-images-chapter5/execution-evidence/sprint4-23-constructora-solicitud-enviada.png)
+
+![Web Application - Mis solicitudes](./assets/md-images-chapter5/execution-evidence/sprint4-24-constructora-mis-solicitudes.png)
+
+![Web Application - Fechas actualizadas](./assets/md-images-chapter5/execution-evidence/sprint4-25-constructora-fechas-actualizadas.png)
+
+**Ciclo completo del alquiler (empresa de alquiler)**
+
+Solicitudes pendientes y rechazo de una solicitud:
+
+![Web Application - Solicitudes pendientes](./assets/md-images-chapter5/execution-evidence/sprint4-26-alquiler-solicitudes-pendientes.png)
+
+![Web Application - Solicitud rechazada](./assets/md-images-chapter5/execution-evidence/sprint4-27-alquiler-rechazar-solicitud.png)
+
+Aprobación: el backend reserva la maquinaria y crea el alquiler confirmado. Solo se habilita la entrega del alquiler que ya comenzó:
+
+![Web Application - Solicitud aprobada](./assets/md-images-chapter5/execution-evidence/sprint4-28-alquiler-solicitud-aprobada.png)
+
+![Web Application - Alquileres confirmados](./assets/md-images-chapter5/execution-evidence/sprint4-29-alquiler-alquileres-confirmados.png)
+
+Registro de la entrega; el alquiler pasa a activo:
+
+![Web Application - Registrar entrega](./assets/md-images-chapter5/execution-evidence/sprint4-30-alquiler-registrar-entrega.png)
+
+![Web Application - Entrega registrada](./assets/md-images-chapter5/execution-evidence/sprint4-31-alquiler-entrega-registrada.png)
+
+Registro de la devolución; el alquiler se completa:
+
+![Web Application - Registrar devolución](./assets/md-images-chapter5/execution-evidence/sprint4-32-alquiler-registrar-devolucion.png)
+
+![Web Application - Devolución registrada](./assets/md-images-chapter5/execution-evidence/sprint4-33-alquiler-devolucion-registrada.png)
+
+#### 5.2.4.6. Services Documentation Evidence for Sprint Review
+
+En el Sprint 4 el RESTful Web Service publica su contrato OpenAPI 3.1 también fuera del entorno de desarrollo. La documentación está disponible en tres rutas de la API: Swagger UI en `/swagger`, el documento OpenAPI en `/openapi/v1.json` y Scalar en `/scalar/v1`. Se puede ocultar con la variable `Documentation__Enabled=false`. El contrato completo reúne 41 rutas de los contextos IAM, Profiles, Inventory, Rentals, Maintenance, Subscriptions y Shared.
+
+![Swagger UI de RentBuild Platform](./assets/md-images-chapter5/execution-evidence/sprint4-34-swagger-ui.png)
+
+La siguiente tabla documenta los endpoints que intervienen en las funcionalidades del Sprint 4.
+
+| Endpoint | Método | Descripción | Respuestas principales |
+| :--- | :--- | :--- | :--- |
+| `/api/v1/rental-requests/{id}` | PUT | Decide una solicitud (`APPROVED` o `REJECTED`). Al aprobar, el backend verifica la disponibilidad, reserva la maquinaria y crea el alquiler confirmado. | 200, 400, 403, 404, 409 |
+| `/api/v1/deliveries` | POST | Registra la entrega de un alquiler confirmado dentro de su periodo; el alquiler pasa a activo y la maquinaria a alquilada. | 201, 400, 403, 409 |
+| `/api/v1/equipment-returns` | POST | Registra la devolución; el alquiler se completa y la maquinaria vuelve a estar disponible o pasa a mantenimiento si se indica. | 201, 400, 403, 409 |
+| `/api/v1/rentals/{id}` | GET | Consulta un alquiler con su estado actual después de cada operación. | 200, 404 |
+| `/api/v1/equipment/{id}/availability` | GET | Consulta si una maquinaria está disponible entre `startDate` y `endDate`. | 200, 400, 404 |
+| `/api/v1/{inbox}` | GET | Lista los avisos del usuario en la bandeja de un contexto (`iam-notifications`, `rental-notifications`, `maintenance-notifications`, entre otras). | 200, 401 |
+| `/api/v1/{inbox}/{id}/read` | PATCH | Marca un aviso como leído de forma idempotente. | 200, 404 |
+| `/api/v1/capabilities` | GET | Informa qué integraciones externas están activas (pagos, verificación de correo y mapas) sin exponer claves. | 200 |
+| `/api/v1/subscription-checkouts` | POST | Inicia un pago de prueba con Stripe para activar un plan. | 201, 400, 409 |
+| `/api/v1/subscription-checkouts/{reference}/confirm` | POST | Confirma el pago con el proveedor y activa la suscripción una sola vez. | 200, 404, 409 |
+| `/api/v1/authentication/verify-email` | POST | Verifica el correo con un token de un solo uso. | 200, 400 |
+| `/api/v1/rentals/{rentalId}/locations` | GET | Busca una dirección de referencia para la entrega o devolución, solo para participantes del alquiler. | 200, 403, 404 |
+
+Ejemplo del contrato de `POST /api/v1/deliveries` en Swagger UI:
+
+![Swagger UI - Registrar entrega](./assets/md-images-chapter5/execution-evidence/sprint4-35-swagger-deliveries.png)
+
+Las capturas corresponden a la API ejecutada en local. La API desplegada en Render publicará la misma documentación en `https://rentbuild-platform.onrender.com/swagger` cuando se integre el Pull Request #9 de `rentbuild-platform`.
+
+#### 5.2.4.7. Software Deployment Evidence for Sprint Review
+
+La siguiente tabla resume el estado de despliegue de los productos digitales de RentBuild al cierre del Sprint 4 (30/11/2026).
+
+| Producto | URL | Plataforma | Estado |
+| :--- | :--- | :--- | :--- |
+| Landing Page | https://dataflux-landing-page.vercel.app/ | Vercel | Desplegada. Sus botones abren la Web Application. |
+| Web Application | https://dataflux-webapp-eight.vercel.app/ | Vercel | Desplegada y conectada al RESTful Web Service de Render. Incluye el ciclo de alquiler integrado del Sprint (PR #25 y #26). |
+| RESTful Web Service | https://rentbuild-platform.onrender.com/api/v1 | Render (Docker) | Desplegado. `/health` responde `{"status":"ok","application":"RentBuild.Platform"}`. |
+
+**Landing Page desplegada**
+
+![Landing Page desplegada](./assets/md-images-chapter5/execution-evidence/sprint4-36-landing-desplegada.png)
+
+**Web Application desplegada**
+
+![Web Application desplegada](./assets/md-images-chapter5/execution-evidence/sprint4-37-webapp-desplegada.png)
+
+**Despliegue del RESTful Web Service**
+
+El RESTful Web Service se desplegó en Render como servicio Docker, construido con el `Dockerfile` multietapa del repositorio `rentbuild-platform`. La Web Application de Vercel se configuró con `VITE_API_BASE_URL=https://rentbuild-platform.onrender.com/api/v1` y `VITE_USE_FAKE_API=false` para consumir esa API.
+
+Verificación del 30/11/2026:
+
+1. `GET https://rentbuild-platform.onrender.com/health` responde HTTP 200.
+2. Desde la Web Application desplegada se registraron cuentas de prueba para ambos segmentos, y el mensaje de credenciales inválidas se muestra traducido.
+3. En producción está activa la verificación de correo, por lo que una cuenta nueva debe confirmar su correo antes de iniciar sesión.
+
+El archivo `render.yaml` del Pull Request #9 deja esta configuración como un Blueprint reproducible. Quedan pendientes al cierre del Sprint integrar ese Pull Request para publicar Swagger UI en la API desplegada y publicar la primera release de `rentbuild-platform` (`v1.0.0`).
+
+#### 5.2.4.8. Team Collaboration Insights during Sprint
+
+Durante el Sprint 4 el equipo trabajó con ramas por funcionalidad y Pull Requests hacia `develop`, con commits atómicos según Conventional Commits y sin coautores. La siguiente tabla resume los commits del Sprint por repositorio y por integrante, incluidas las ramas en revisión.
+
+| Repositorio | Integrante | Commits del Sprint 4 | Rama o Pull Request |
+| :--- | :--- | :---: | :--- |
+| rentbuild-website | Viza Quispe, Marlon Packard | 1 | `develop` |
+| rentbuild-webapp | Viza Quispe, Marlon Packard | 2 | `develop`, integrado en `main` con el PR #24 |
+| rentbuild-webapp | Vargas Manchinelli, Deiby Juan | 8 | PR #25 y PR #26 |
+| rentbuild-platform | Viza Quispe, Marlon Packard | 2 | `develop`, integrado en `main` con el PR #8 |
+| rentbuild-platform | Vargas Manchinelli, Deiby Juan | 4 | PR #9 |
+| rentbuild-report | Montalvo Vásquez, Bruno Rodrigo | 6 | `feature/sprint-4` (PR #62 y #63) |
+| rentbuild-report | Cisneros Salas, Luis Angel | 24 | `feature/sprint-4-v2` |
+| rentbuild-report | Vargas Manchinelli, Deiby Juan | 10 | `feature/sprint-4-review` |
+
+Bruno Montalvo integró los cambios del Sprint en la rama `main` de la Web Application y del RESTful Web Service mediante los PR #24 y #8.
+
+Las siguientes capturas muestran la vista *Insights → Contributors* de cada repositorio al 30/11/2026. Esta vista solo cuenta los commits integrados en `main`; los commits de los Pull Requests abiertos se sumarán al integrarse.
+
+![Contributors - Landing Page](./assets/md-images-chapter5/sprint4-contributors-website.png)
+
+![Contributors - Web Application](./assets/md-images-chapter5/sprint4-contributors-webapp.png)
+
+![Contributors - RESTful Web Service](./assets/md-images-chapter5/sprint4-contributors-platform.png)
+
+![Contributors - Report](./assets/md-images-chapter5/sprint4-contributors-report.png)
+
 ## 5.3. Validation Interviews.
 ### 5.3.1. Diseño de Entrevistas.
 
