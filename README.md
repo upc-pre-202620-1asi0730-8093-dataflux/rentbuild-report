@@ -4581,6 +4581,20 @@ El Sprint 4 se planificó a partir de los comentarios de la AV2 recibidos el 25/
 | Sprint 4 Velocity | 21 Story Points estimados comprometidos (US19, US22, TS11, TS15 y TS16). Las historias de notificaciones US36 a US42 y TS17 se trabajaron en el Sprint, pero no tienen estimación registrada en el Product Backlog. |
 | Sum of Story Points | 21 Story Points: US19 (3), US22 (5), TS11 (5), TS15 (3) y TS16 (5). |
 
+#### 5.2.4.2. Aspect Leaders and Collaborators
+
+Durante el Sprint 4 el equipo organizó sus responsabilidades según los aspectos que pedía la revisión de la AV2. La matriz de liderazgo y colaboración (LACX) identifica con **L** al responsable principal de cada aspecto y con **C** a los colaboradores. La asignación se respalda en los commits y Pull Requests registrados en 5.2.4.4 y 5.2.4.8.
+
+| Team Member (Last Name, First Name) | GitHub Username | Notificaciones e integraciones externas | Ciclo de alquiler con el backend | Documentación y despliegue de la API | Landing Page | Arquitectura y diseño en el informe | Documentación del Sprint |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Viza Quispe, Marlon Packard | V8Z5 | **L** | C | C | **L** | | |
+| Vargas Manchinelli, Deiby Juan | poluxbinPe | C | **L** | **L** | | | C |
+| Montalvo Vásquez, Bruno Rodrigo | TartaroZ | | C | | | **L** | C |
+| Cisneros Salas, Luis Angel | LuisCS03 | | | C | | | **L** |
+| Manosalva Tovar, Miroslav Oscar | Miroa123 | | | | | C | |
+
+Marlon incorporó las notificaciones de los seis contextos, la verificación de correo, el pago de prueba con Stripe y la búsqueda de ubicación, además de conectar las acciones de la Landing Page con la Web Application. Deiby integró el ciclo de alquiler de la Web Application con el backend, publicó la documentación OpenAPI con Swagger UI y preparó el despliegue de la API en Render. Bruno actualizó los diagramas de componentes, de clases y de base de datos, el Design-Level EventStorming y el Product Backlog, e integró los cambios en `main`. Luis documentó el Sprint 4 y sus evidencias de despliegue.
+
 ## 5.3. Validation Interviews.
 ### 5.3.1. Diseño de Entrevistas.
 
