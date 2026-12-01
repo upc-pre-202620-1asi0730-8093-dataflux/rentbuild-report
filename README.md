@@ -69,7 +69,7 @@ Producto<br>
 
 <br>
 
-<p><strong>Noviembre, 2026</strong></p>
+<p><strong>Diciembre, 2026</strong></p>
 
 </div>
 
