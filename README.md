@@ -69,7 +69,7 @@ Producto<br>
 
 <br>
 
-<p><strong>Noviembre, 2026</strong></p>
+<p><strong>Diciembre, 2026</strong></p>
 
 </div>
 
@@ -3490,7 +3490,7 @@ Una vez importado el proyecto, Vercel genera el Production Deployment, el cual q
 | Prepared By                    | Luis Angel Cisneros Salas                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | Attendees                      | Cisneros Salas, Luis Angel<br>Viza Quispe, Marlon Packard<br>Manosalva Tovar, Miroslav Oscar<br>Montalvo Vásquez, Bruno Rodrigo<br>Vargas Manchinelli, Deiby Juan                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | **Sprint Goal & User Stories** |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| Sprint 1 Goal                  | Nuestro enfoque se centra en lanzar la primera versión funcional de la plataforma RentBuild —que incluye la Landing Page pública y los módulos principales de la Web Application para la gestión de usuarios, el inventario de maquinaria, las solicitudes de alquiler, el seguimiento de incidencias y el catálogo de búsqueda— desplegada en un entorno de producción accesible públicamente. Creemos que esto aporta una presencia digital validada, autonomía operativa para los primeros usuarios administradores y una experiencia fluida de descubrimiento y solicitud de alquiler para los clientes. Esto se confirmará cuando los usuarios potenciales puedan acceder públicamente a la Landing Page, y los operadores autorizados consigan gestionar usuarios, dar de alta maquinaria, tramitar solicitudes de alquiler, registrar incidencias de mantenimiento y navegar por el catálogo de búsqueda en el entorno de producción real. |
+| Sprint 1 Goal                  | Nuestro enfoque está en dar a conocer RentBuild a las empresas constructoras y a las empresas de alquiler de maquinaria, mostrándoles cómo les ayuda a encontrar, reservar y controlar maquinaria pesada, qué planes ofrece y cómo pueden solicitar una demostración o contactar al equipo. Creemos que esto generará interés en ambos segmentos y nos permitirá captar a los primeros clientes interesados en usar la plataforma. Esto se confirmará cuando las empresas visitantes, en español o en inglés y desde cualquier dispositivo, puedan conocer la propuesta de valor y los planes de RentBuild y dejar una solicitud de demostración o de contacto. |
 | Sprint 1 Velocity              | 59                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | Sum of Story Points            | 59 story points                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 
@@ -3701,7 +3701,7 @@ En esta sección se explica cómo se desarrollaron las actividades de implementa
 | Sprint 1 Review Summary | En el Sprint 1 se desarrolló y desplegó en Vercel la primera versión del Landing Page de RentBuild, y se avanzó con las pantallas iniciales de la Web Application: registro, login, inventario, registro de maquinaria, catálogo y búsqueda, e historial. Quedaron pendientes o en curso el perfil de usuario (UT-07 y UT-08), el detalle de maquinaria con estado y disponibilidad (UT-13 y UT-14), la bandeja de solicitudes (UT-17), los alquileres activos (UT-18), Mis solicitudes (UT-19) y el registro de mantenimiento e incidencias (UT-20 a UT-22). |
 | Sprint 1 Retrospective Summary | La división de tareas entre diseño, Landing Page y Web Application permitió avanzar en paralelo sin bloqueos. Como mejoras, el equipo identificó definir antes la herramienta de despliegue y cerrar la integración de la lógica de negocio en las pantallas ya maquetadas, además de incorporar la retroalimentación recibida en el AV1 sobre los artefactos del informe. |
 | **Sprint Goal & User Stories** | |
-| Sprint 2 Goal | Nuestro enfoque está en completar el flujo principal de alquiler de RentBuild en la Web Application: consulta de disponibilidad por periodo, solicitud de alquiler, gestión de solicitudes por la empresa de alquiler, y selección y gestión de planes de suscripción. Creemos que esto permitirá a las empresas constructoras y a las empresas de alquiler recorrer el ciclo completo de reserva sin recurrir al teléfono ni a WhatsApp. Esto se confirmará cuando una empresa constructora pueda solicitar un alquiler para un periodo disponible, la empresa de alquiler pueda aprobarlo o rechazarlo, y la primera versión de la Web Application quede desplegada y accesible públicamente desde los call-to-action de la nueva versión del Landing Page. |
+| Sprint 2 Goal | Nuestro enfoque está en que las empresas constructoras puedan reservar maquinaria en RentBuild y que las empresas de alquiler puedan atender esas reservas y elegir el plan de suscripción que mejor se ajusta a su negocio. Creemos que esto permitirá a ambos segmentos cerrar un alquiler sin recurrir al teléfono ni a WhatsApp. Esto se confirmará cuando una empresa constructora consulte qué maquinaria está disponible en las fechas que necesita y solicite su alquiler, la empresa de alquiler apruebe o rechace la solicitud, y ambas empresas puedan acceder a RentBuild desde su página de presentación. |
 | Sprint 2 Velocity | 41 |
 | Sum of Story Points | 41 |
 
@@ -3973,6 +3973,8 @@ Las siguientes evidencias muestran las estadísticas individuales registradas po
 
 Las estadísticas permiten observar la participación de los cinco integrantes durante el desarrollo del Sprint 2. Las contribuciones estuvieron relacionadas con diferentes aspectos de la Web Application, incluyendo la configuración y estructura inicial del proyecto, routing y navegación, presentación de los procesos de autenticación y registro, manejo de sesiones y cierre de sesión, dashboards según el tipo de empresa, integración con el Landing Page, pruebas y actividades de despliegue.
 
+La distribución de responsabilidades siguió la matriz LACX definida para el Sprint 2 (ver 5.2.2.2). Cisneros Salas, Luis Angel lideró Solicitudes y disponibilidad de alquiler; Manosalva Tovar, Miroslav Oscar lideró Gestión de solicitudes y perfil, y Despliegue y correcciones del Landing Page; y Viza Quispe, Marlon Packard lideró Planes y suscripciones. Montalvo Vásquez, Bruno Rodrigo y Vargas Manchinelli, Deiby Juan participaron como colaboradores en todos los aspectos, y cada integrante colaboró también en los aspectos que no lideró.
+
 ##### Commit Activity
 
 La sección de estadísticas de GitHub permite observar también la actividad general de commits realizada sobre el repositorio durante el Sprint 2.
@@ -3997,13 +3999,13 @@ Asimismo, la actividad registrada es consistente con la Leadership-and-Collabora
 
 ### 5.2.3. Sprint 3
 
-El Sprint 3 representa la transición de RentBuild desde una Web Application respaldada por una API simulada hacia una solución distribuida que incorpora un RESTful Web Service desarrollado con Java, Spring Boot, Spring Data JPA y MySQL.
+El Sprint 3 representa la transición de RentBuild desde una Web Application respaldada por una API simulada hacia una solución distribuida que incorpora un RESTful Web Service desarrollado con C#, ASP.NET Core, Entity Framework Core y MySQL.
 
 #### 5.2.3.1. Sprint Planning 3
 
-El Sprint 3 de RentBuild estuvo orientado a la consolidación funcional de la plataforma mediante el desarrollo de Web Services propios bajo el estilo arquitectónico RESTful API, su integración con la Frontend Web Application implementada en Vue Framework (utilizando HTML5, CSS3, JavaScript y PrimeVue bajo el lenguaje de diseño Material Design) y la incorporación de persistencia de datos relacional mediante MySQL Server / PostgreSQL. Durante la planificación, el equipo DataFlux priorizó la sustitución de la Fake API utilizada en el Sprint 2 por servicios reales desarrollados con ASP.NET Core Framework y Entity Framework Core, utilizando C# como lenguaje de programación, organizados siguiendo principios de Domain-Driven Design (DDD), arquitectura por capas y Command Query Responsibility Segregation (CQRS).
+El Sprint 3 de RentBuild estuvo orientado a la consolidación funcional de la plataforma mediante el desarrollo de Web Services propios bajo el estilo arquitectónico RESTful API, su integración con la Frontend Web Application implementada en Vue Framework (utilizando HTML5, CSS3, JavaScript y PrimeVue bajo el lenguaje de diseño Material Design) y la incorporación de persistencia de datos relacional mediante MySQL (y SQLite en el entorno de desarrollo). Durante la planificación, el equipo DataFlux priorizó la sustitución de la Fake API utilizada en el Sprint 2 por servicios reales desarrollados con ASP.NET Core Framework y Entity Framework Core, utilizando C# como lenguaje de programación, organizados siguiendo principios de Domain-Driven Design (DDD), arquitectura por capas y Command Query Responsibility Segregation (CQRS).
 
-Asimismo, se consideraron la implementación de los principales procesos de negocio, la documentación de los endpoints mediante OpenAPI Specification vía Swagger, la ejecución de pruebas y la preparación de los entornos de despliegue correspondientes a la entrega AV2. La planificación y coordinación general del Sprint estuvieron lideradas por Montalvo Vásquez, Bruno Rodrigo y Manosalva Tovar, Miroslav Oscar (junto al equipo conformado por Cisneros Salas, Luis Angel; Viza Quispe, Marlon Packard y Vargas Manchinelli, Deiby Juan), quienes organizaron el seguimiento de los avances técnicos, la integración de los componentes y las actividades necesarias para consolidar los entregables del proyecto.
+Asimismo, se consideraron la implementación de los principales procesos de negocio, la documentación de los endpoints mediante OpenAPI Specification con Scalar, la ejecución de pruebas y la preparación de los entornos de despliegue correspondientes a la entrega AV2. La planificación y coordinación general del Sprint estuvieron lideradas por Montalvo Vásquez, Bruno Rodrigo y Manosalva Tovar, Miroslav Oscar (junto al equipo conformado por Cisneros Salas, Luis Angel; Viza Quispe, Marlon Packard y Vargas Manchinelli, Deiby Juan), quienes organizaron el seguimiento de los avances técnicos, la integración de los componentes y las actividades necesarias para consolidar los entregables del proyecto.
 
 A continuación, se presenta la tabla resumen del Sprint Planning 3:
 
@@ -4017,7 +4019,7 @@ A continuación, se presenta la tabla resumen del Sprint Planning 3:
 | Prepared By | Montalvo Vásquez, Bruno Rodrigo |
 | Attendees (to planning meeting) | Montalvo Vásquez, Bruno Rodrigo / Manosalva Tovar, Miroslav Oscar / Cisneros Salas, Luis Angel / Viza Quispe, Marlon Packard / Vargas Manchinelli, Deiby Juan |
 | Sprint 2 Review Summary | Durante el Sprint 2 se desarrolló y desplegó la primera versión funcional de la Web Application de RentBuild utilizando Vue Framework (con HTML5, CSS3, JavaScript y PrimeVue bajo el lenguaje de diseño Material Design). Esta versión incorporó interfaces para autenticación, administración de perfiles empresariales, gestión de inventario, solicitudes de alquiler, entregas, devoluciones, mantenimiento y suscripciones. Para representar los principales recorridos funcionales se utilizó una Fake API implementada con JSON Server y desplegada en Render. Asimismo, se estableció la navegación entre la Landing Page y la Web Application, publicadas en Vercel. Como resultado, el equipo consolidó una primera experiencia funcional que permitió establecer las bases para la integración con servicios RESTful propios durante el Sprint 3. |
-| Sprint 2 Retrospective Summary | El equipo identificó como principales fortalezas el desarrollo progresivo de las funcionalidades de la Web Application, la organización colaborativa mediante Git y GitHub y la disponibilidad de versiones desplegadas de los productos digitales. Como oportunidades de mejora, se reconoció la necesidad de sustituir la API simulada por un backend real, incorporar persistencia relacional mediante MySQL Server / PostgreSQL, reforzar la seguridad y autorización de los servicios, mejorar la correspondencia entre los artefactos arquitectónicos y la implementación, y fortalecer las pruebas de integración. Asimismo, se identificó la importancia de mantener actualizadas las evidencias técnicas y la documentación de los servicios para facilitar su revisión durante la siguiente entrega. |
+| Sprint 2 Retrospective Summary | El equipo identificó como principales fortalezas el desarrollo progresivo de las funcionalidades de la Web Application, la organización colaborativa mediante Git y GitHub y la disponibilidad de versiones desplegadas de los productos digitales. Como oportunidades de mejora, se reconoció la necesidad de sustituir la API simulada por un backend real, incorporar persistencia relacional mediante MySQL (y SQLite en el entorno de desarrollo), reforzar la seguridad y autorización de los servicios, mejorar la correspondencia entre los artefactos arquitectónicos y la implementación, y fortalecer las pruebas de integración. Asimismo, se identificó la importancia de mantener actualizadas las evidencias técnicas y la documentación de los servicios para facilitar su revisión durante la siguiente entrega. |
 | **Sprint Goal & User Stories** | |
 | Sprint 3 Goal | **Nuestro enfoque está en** permitir que las empresas constructoras y las empresas de alquiler de maquinaria gestionen sus principales operaciones comerciales desde RentBuild, facilitando la consulta de maquinaria, la administración de solicitudes de alquiler y el seguimiento de los servicios contratados.<br><br>**Creemos que esto proporcionará** una experiencia más eficiente para ambos segmentos de clientes, al mejorar la coordinación entre las empresas constructoras y las empresas de alquiler, centralizar la información de sus operaciones y facilitar la administración de sus actividades comerciales.<br><br>**Esto se confirmará cuando** una empresa constructora pueda consultar maquinaria disponible y solicitar su alquiler, mientras que una empresa de alquiler pueda administrar las solicitudes recibidas, gestionar las reservas, registrar entregas y devoluciones y supervisar el mantenimiento de sus equipos, manteniendo la información de sus operaciones disponible y actualizada dentro de RentBuild. |
 | Sprint 3 Velocity | 86 Story Points completados en `develop` al corte documentado del Sprint 3, con 8 Story Points en progreso. Esta cifra representa el avance observado; la capacidad estimada inicialmente para el Sprint no consta por separado en el registro disponible. |
@@ -4051,13 +4053,13 @@ Marlon participó en el desarrollo del backend y asumió responsabilidades princ
 
 Deiby colaboró en el desarrollo e implementación de módulos clave del backend en ASP.NET Core, apoyando en la construcción de endpoints RESTful, validaciones de dominio, lógica de negocio y pruebas funcionales de los servicios para asegurar su correcta integración con la base de datos.
 
-Adicionalmente, Bruno lideró la documentación de los apartados del Sprint 3, incluyendo Sprint Backlog 3, Development Evidence for Sprint Review, Services Documentation Evidence for Sprint Review y Software Deployment Evidence for Sprint Review. También coordinó las actividades de integración y despliegue del backend en Northflank, la Web Application en Vercel y la Landing Page en Vercel / Netlify, así como la preparación del video About the Product y la presentación About the Team.
+Adicionalmente, Bruno lideró la documentación de los apartados del Sprint 3, incluyendo Sprint Backlog 3, Development Evidence for Sprint Review, Services Documentation Evidence for Sprint Review y Software Deployment Evidence for Sprint Review. También coordinó las actividades de integración de los componentes y el despliegue de la Web Application y de la Landing Page en Vercel, junto con la Fake API en Render, así como la preparación del video About the Product y la presentación About the Team.
 
-Esta organización permitió distribuir las responsabilidades entre los integrantes, mantener una coordinación técnica centralizada y promover la colaboración durante las actividades de desarrollo, validación, documentación y despliegue. Como resultado, el equipo avanzó en la consolidación de RentBuild como una plataforma web integrada con servicios RESTful propios y una base de datos relacional (MySQL Server / PostgreSQL).
+Esta organización permitió distribuir las responsabilidades entre los integrantes, mantener una coordinación técnica centralizada y promover la colaboración durante las actividades de desarrollo, validación, documentación y despliegue. Como resultado, el equipo avanzó en la consolidación de RentBuild como una plataforma web integrada con servicios RESTful propios y una base de datos relacional (MySQL (y SQLite en el entorno de desarrollo)).
 
 ### 5.2.3.3. Sprint Backlog 3
 
-Durante el Sprint 3, el equipo DataFlux orientó sus actividades al desarrollo e integración del backend de RentBuild, plataforma SaaS destinada a la gestión y alquiler de maquinaria de construcción. El propósito principal fue sustituir los servicios simulados utilizados en iteraciones anteriores por Web Services reales bajo el estilo arquitectónico RESTful API, desarrollados con ASP.NET Core Framework, Entity Framework Core (C#) y persistencia relacional en MySQL Server / PostgreSQL, e integrados con la Frontend Web Application implementada en Vue Framework (utilizando HTML5, CSS3, JavaScript y PrimeVue bajo el lenguaje de diseño Material Design).
+Durante el Sprint 3, el equipo DataFlux orientó sus actividades al desarrollo e integración del backend de RentBuild, plataforma SaaS destinada a la gestión y alquiler de maquinaria de construcción. El propósito principal fue sustituir los servicios simulados utilizados en iteraciones anteriores por Web Services reales bajo el estilo arquitectónico RESTful API, desarrollados con ASP.NET Core Framework, Entity Framework Core (C#) y persistencia relacional en MySQL (y SQLite en el entorno de desarrollo), e integrados con la Frontend Web Application implementada en Vue Framework (utilizando HTML5, CSS3, JavaScript y PrimeVue bajo el lenguaje de diseño Material Design).
 
 La planificación comprendió la implementación de servicios para autenticación, perfiles empresariales, gestión de maquinaria, disponibilidad, solicitudes de alquiler, entregas, devoluciones, mantenimiento, incidencias y suscripciones. Asimismo, se contemplaron actividades relacionadas con la persistencia de datos, validación de solicitudes, gestión de respuestas HTTP y documentación mediante OpenAPI Specification vía Swagger.
 
@@ -4107,13 +4109,13 @@ La tabla mantiene las columnas solicitadas en el enunciado oficial del proyecto.
 | TS11 | Notificaciones transaccionales | T3-21 | Configurar conexión con proveedor de correo | Preparar la configuración necesaria para conectar RentBuild con el servicio externo de notificaciones transaccionales. | 6 | Sin asignación confirmada | To-Do |
 | TS11 | Notificaciones transaccionales | T3-22 | Implementar envío de correos transaccionales | Desarrollar el mecanismo de envío y manejo de errores para las notificaciones por correo. | 6 | Sin asignación confirmada | To-Do |
 | TS12 | Persistencia de información | T3-23 | Configurar entidades y mapeos EF Core | Definir las entidades de persistencia en Entity Framework Core y sus correspondencias con la información del dominio. | 10 | Viza Quispe, Marlon Packard | Done |
-| TS12 | Persistencia de información | T3-24 | Implementar repositorios y conexión relacional | Configurar repositorios en C# y la conexión con MySQL Server / PostgreSQL necesaria para almacenar y recuperar información. | 10 | Viza Quispe, Marlon Packard | Done |
+| TS12 | Persistencia de información | T3-24 | Implementar repositorios y conexión relacional | Configurar repositorios en C# con Entity Framework Core y la conexión con MySQL (y SQLite en desarrollo) necesaria para almacenar y recuperar información. | 10 | Viza Quispe, Marlon Packard | Done |
 | TS13 | Validación de solicitudes | T3-25 | Incorporar validaciones de entrada | Definir y aplicar reglas de validación para los datos recibidos por los endpoints. | 6 | Cisneros Salas, Luis Angel | Done |
 | TS13 | Validación de solicitudes | T3-26 | Gestionar solicitudes inválidas | Controlar los datos que no cumplen las reglas y comunicar los errores de validación. | 6 | Cisneros Salas, Luis Angel | Done |
 | TS14 | Gestión de errores HTTP | T3-27 | Implementar manejo centralizado de excepciones | Incorporar mecanismos middleware en ASP.NET Core para capturar y procesar excepciones generadas por la API. | 6 | Cisneros Salas, Luis Angel | Done |
 | TS14 | Gestión de errores HTTP | T3-28 | Estandarizar respuestas HTTP | Unificar los formatos y códigos de respuesta para operaciones exitosas y fallidas. | 6 | Cisneros Salas, Luis Angel | Done |
 | TS15 | Documentación de servicios | T3-29 | Configurar documentación OpenAPI | Incorporar la configuración necesaria en ASP.NET Core para generar la documentación OpenAPI de los servicios REST. | 5 | Cisneros Salas, Luis Angel | Done |
-| TS15 | Documentación de servicios | T3-30 | Publicar y revisar Swagger UI | Habilitar la interfaz de documentación Swagger y verificar la descripción de los endpoints disponibles. | 5 | Cisneros Salas, Luis Angel | Done |
+| TS15 | Documentación de servicios | T3-30 | Publicar y revisar la documentación OpenAPI | Habilitar el documento OpenAPI y la referencia interactiva de Scalar, y verificar la descripción de los endpoints disponibles. | 5 | Cisneros Salas, Luis Angel | Done |
 | TS16 | Servicios de mapas | T3-31 | Evaluar e incorporar proveedor de mapas | Preparar la integración con un proveedor geográfico para apoyar la ubicación de operaciones de entrega y devolución. | 8 | Sin asignación confirmada | To-Do |
 | TS16 | Servicios de mapas | T3-32 | Implementar visualización y validación geográfica | Desarrollar el consumo de los servicios de mapas y comprobar la información geográfica utilizada. | 8 | Sin asignación confirmada | To-Do |
 
@@ -4148,7 +4150,7 @@ En conclusión, el Sprint Backlog 3 refleja la priorización del desarrollo de s
 
 Durante el Sprint 3, el equipo DataFlux llevó a cabo la implementación y consolidación de los Web Services backend de RentBuild, así como su integración con la Frontend Web Application desarrollada en Vue Framework (utilizando HTML5, CSS3, JavaScript y PrimeVue bajo el lenguaje de diseño Material Design). El trabajo tuvo como objetivo disponer de una arquitectura funcional que permitiera ejecutar las operaciones principales de la plataforma mediante servicios RESTful y persistencia de información en una base de datos relacional.
 
-El backend fue desarrollado utilizando ASP.NET Core Framework, Entity Framework Core, C#, autenticación basada en tokens JWT y cifrado BCrypt, junto con persistencia relacional en MySQL Server / PostgreSQL. Por su parte, la Web Application fue adaptada para consumir los endpoints reales, reemplazando progresivamente la Fake API utilizada en las iteraciones anteriores.
+El backend fue desarrollado utilizando ASP.NET Core Framework, Entity Framework Core, C#, autenticación basada en tokens JWT y cifrado BCrypt, junto con persistencia relacional en MySQL (y SQLite en el entorno de desarrollo). Por su parte, la Web Application fue adaptada para consumir los endpoints reales, reemplazando progresivamente la Fake API utilizada en las iteraciones anteriores.
 
 La implementación se organizó considerando los principios de Domain-Driven Design (DDD), la separación de responsabilidades mediante Command Query Responsibility Segregation (CQRS) y la utilización de contratos de integración entre Bounded Contexts.
 
@@ -4162,7 +4164,7 @@ Los principales repositorios relacionados con el desarrollo técnico del Sprint 
 
 https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentBuild-platform
 
-Contiene los Web Services RESTful en ASP.NET Core (C#), la lógica de negocio, los modelos de dominio, los repositorios de persistencia con Entity Framework Core, la configuración de seguridad y la documentación OpenAPI Specification vía Swagger.
+Contiene los Web Services RESTful en ASP.NET Core (C#), la lógica de negocio, los modelos de dominio, los repositorios de persistencia con Entity Framework Core, la configuración de seguridad y la documentación OpenAPI Specification con Scalar.
 
 **Frontend — RentBuild WebApp**
 
@@ -4195,7 +4197,7 @@ La solución backend se estructuró mediante seis Bounded Contexts principales y
 | Rentals | Gestionar solicitudes, reservas, alquileres, entregas y devoluciones. | Servicios REST del ciclo de alquiler y sus transiciones. |
 | Maintenance | Registrar incidencias, mantenimientos e historial de equipos. | Endpoints de incidencias y mantenimiento. |
 | Subscriptions | Administrar planes y operaciones del ciclo de suscripciones. | Servicios REST de planes y suscripciones. |
-| Shared | Proporcionar mecanismos técnicos y contratos transversales. | Configuración común, documentación OpenAPI vía Swagger y manejo de aspectos compartidos. |
+| Shared | Proporcionar mecanismos técnicos y contratos transversales. | Configuración común, documentación OpenAPI con Scalar y manejo de aspectos compartidos. |
 
 La organización mediante Bounded Contexts permitió separar las responsabilidades del negocio y reducir dependencias directas entre los módulos. Asimismo, se realizaron mejoras de integración utilizando Published Language y Anti-Corruption Layer (ACL), especialmente en las operaciones que requerían comunicación entre contextos.
 
@@ -4214,32 +4216,32 @@ Los mensajes de commit se mantienen en su idioma original para preservar la traz
 | Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
 |---|---|---|---|---|---|
 | rentbuild-platform | main | [ae2181d](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/ae2181d) | build: add entity framework core, openapi, bcrypt, jwt, and mediator packages. | Configure .NET solution dependencies including Entity Framework Core, OpenAPI/Swagger, BCrypt password hashing, JWT authentication, and mediator abstractions. | 2026-11-14 |
-| rentbuild-platform | main | [fa47610](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/fa47610) | chore: add environment-specific configuration files. | Add appsettings configuration files for development, staging, and production database and security parameters. | 2026-11-14 |
-| rentbuild-platform | main | [4982b6d](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/4982b6d) | feat(shared): add Aggregate Root | Implement base AggregateRoot domain abstraction and shared domain building blocks across Bounded Contexts. | 2026-11-14 |
+| rentbuild-platform | main | [faa9610](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/faa9610) | chore: add environment-specific configuration files. | Add appsettings configuration files for development, staging, and production database and security parameters. | 2026-11-14 |
+| rentbuild-platform | main | [498266d](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/498266d) | feat(shared): add Aggregate Root | Implement base AggregateRoot domain abstraction and shared domain building blocks across Bounded Contexts. | 2026-11-14 |
 | rentbuild-platform | main | [84b7f5e](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/84b7f5e) | feat(iam): add Authentication Controller | Expose REST endpoints for user sign-up, sign-in, and password recovery workflows in the IAM Bounded Context. | 2026-11-14 |
 | rentbuild-platform | main | [2d9d38f](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/2d9d38f) | feat(iam): add Token Service | Implement JWT token generation, claims encoding, and validation services for authenticated sessions. | 2026-11-14 |
 | rentbuild-platform | main | [12702e0](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/12702e0) | feat(Profiles): add Profiles Controller | Expose REST endpoints and resource assemblers to manage construction and rental company profiles. | 2026-11-14 |
 | rentbuild-platform | main | [d5055fb](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/d5055fb) | feat(inventory): add equipment controller | Expose REST endpoints for equipment registration, catalog listing, updates, deletion, and availability checks. | 2026-11-14 |
 | rentbuild-platform | main | [2750f75](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/2750f75) | feat(subscriptions): add subscriptions controller | Expose REST endpoints to query subscription plans and manage user subscription lifecycle operations. | 2026-11-14 |
 | rentbuild-platform | main | [187785e](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/187785e) | test(architecture): enforce bounded context dependency rules | Add automated architecture tests verifying isolation and ACL boundaries across all six Bounded Contexts. | 2026-11-14 |
-| rentbuild-platform | main | [4f4b2f7](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/4f4b2f7) | test(integration): cover end-to-end api flows | Add end-to-end integration tests validating REST endpoints, persistence transactions, and domain rules. | 2026-11-14 |
+| rentbuild-platform | main | [4f462f7](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/4f462f7) | test(integration): cover end-to-end api flows | Add end-to-end integration tests validating REST endpoints, persistence transactions, and domain rules. | 2026-11-14 |
 | rentbuild-platform | main | [5a1ddf1](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/5a1ddf1) | rentals(platform): add RentalsController.cs | Expose REST controller for active rentals, status transitions, and equipment return workflows. | 2026-11-15 |
 | rentbuild-platform | main | [ea59062](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/ea59062) | rentals(platform): add RentalRequestsController.cs | Expose REST controller to create, list, confirm, reject, and reschedule machinery rental requests. | 2026-11-15 |
 | rentbuild-platform | main | [f2254e5](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/f2254e5) | maintenance(platform): add MaintenancesController.cs | Expose REST controller for scheduling, registering, and querying machinery maintenance interventions. | 2026-11-15 |
 | rentbuild-platform | main | [6c3a9eb](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/6c3a9eb) | maintenance(platform): add IncidentsController.cs | Expose REST controller for reporting equipment incidents and retrieving historical maintenance records. | 2026-11-15 |
-| rentbuild-platform | main | [7dcb6ef](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/7dcb6ef) | Merge pull request #7 from upc-pre-202620-1asi0730-8093-dataflux/develop | Integrate all completed Bounded Contexts and REST API services into the main release branch. | 2026-11-15 |
+| rentbuild-platform | main | [7dc86ef](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/7dc86ef) | Merge pull request #7 from upc-pre-202620-1asi0730-8093-dataflux/develop | Integrate all completed Bounded Contexts and REST API services into the main release branch. | 2026-11-15 |
 | rentbuild-webapp | main | [a96d839](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/commit/a96d839) | chore(config): update environment configuration | Configure API base URLs and environment variables in the Vue application to connect with the REST backend. | 2026-11-14 |
 | rentbuild-webapp | main | [9967848](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/commit/9967848) | feat(iam): update Sign In view | Integrate Vue sign-in view with backend JWT authentication endpoints and session persistence. | 2026-11-14 |
 | rentbuild-webapp | main | [c44d61c](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/commit/c44d61c) | feat(iam): add password recovery view | Implement password recovery form, client-side validation, and REST API integration in the IAM module. | 2026-11-14 |
-| rentbuild-webapp | main | [4e3bd4b](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/commit/4e3bd4b) | feat(inventory): verify equipment availability through the API | Connect equipment availability date checks to the backend inventory REST endpoint. | 2026-11-14 |
-| rentbuild-webapp | main | [8b29380](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/commit/8b29380) | feat(rentals): support rescheduling pending rental requests | Implement period rescheduling workflow, form validation, and PATCH API integration for pending requests. | 2026-11-14 |
+| rentbuild-webapp | main | [4e36d4b](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/commit/4e36d4b) | feat(inventory): verify equipment availability through the API | Connect equipment availability date checks to the backend inventory REST endpoint. | 2026-11-14 |
+| rentbuild-webapp | main | [8629380](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/commit/8629380) | feat(rentals): support rescheduling pending rental requests | Implement period rescheduling workflow, form validation, and PATCH API integration for pending requests. | 2026-11-14 |
 | rentbuild-webapp | main | [336931b](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/commit/336931b) | feat(subscriptions): add confirmed subscription cancellation | Add subscription cancellation confirmation flow and state synchronization with the subscriptions API. | 2026-11-14 |
 | rentbuild-webapp | main | [8e5947d](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/commit/8e5947d) | feat(shared): add operational summary to dashboard view | Display real-time operational KPIs for equipment, active rentals, and pending requests on the main dashboard. | 2026-11-14 |
 | rentbuild-webapp | main | [46d35b9](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/commit/46d35b9) | src(webapp): update MaintenanceList.vue | Refine Vue and PrimeVue maintenance table component, filtering controls, and REST data bindings. | 2026-11-14 |
 | rentbuild-webapp | main | [77f90d7](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/commit/77f90d7) | test(e2e): cover migrated workflows in browser scenario | Add end-to-end browser verification covering migrated Vue views and backend API flows. | 2026-11-14 |
 | rentbuild-webapp | main | [2cad729](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/commit/2cad729) | Merge pull request #21 from upc-pre-202620-1asi0730-8093-dataflux/feature/vue-iam-base | Merge IAM authentication, route guards, and password recovery views into main. | 2026-11-14 |
 | rentbuild-webapp | main | [3de230c](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/commit/3de230c) | Merge pull request #22 from upc-pre-202620-1asi0730-8093-dataflux/feature/maintenance | Merge maintenance, incident reporting, and equipment history Vue views into main. | 2026-11-14 |
-| rentbuild-webapp | main | [6571abb](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/commit/6571abb) | Merge pull request #19 from upc-pre-202620-1asi0730-8093-dataflux/feature/vue-inventory-rentals | Merge inventory management and rental lifecycle Vue modules into main. | 2026-11-15 |
+| rentbuild-webapp | main | [6571a6b](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/commit/6571a6b) | Merge pull request #19 from upc-pre-202620-1asi0730-8093-dataflux/feature/vue-inventory-rentals | Merge inventory management and rental lifecycle Vue modules into main. | 2026-11-15 |
 | rentbuild-webapp | main | [d0a2a11](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/commit/d0a2a11) | Merge pull request #20 from upc-pre-202620-1asi0730-8093-dataflux/feature/vue-integration-dashboard | Merge integrated dashboard summary and multi-language (ES/EN) updates into main. | 2026-11-15 |
 | rentbuild-webapp | main | [2b97852](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/commit/2b97852) | Merge pull request #23 from upc-pre-202620-1asi0730-8093-dataflux/develop | Consolidate Sprint 3 Vue Web Application release into the main branch. | 2026-11-15 |
 
@@ -4249,7 +4251,7 @@ Los commits de integración y Merge Pull Requests no deben interpretarse como ap
 
 #### Integración entre backend y Web Application
 
-Una de las actividades principales del Sprint 3 fue la sustitución de la Fake API por conexiones HTTP hacia los servicios implementados en Spring Boot.
+Una de las actividades principales del Sprint 3 fue la sustitución de la Fake API por conexiones HTTP hacia los servicios implementados en ASP.NET Core.
 
 Para ello, se modificaron componentes de infraestructura del frontend, manteniendo la lógica de presentación y delegando las operaciones del negocio a los servicios backend.
 
@@ -4288,7 +4290,7 @@ Estas referencias permiten identificar las versiones preparadas para su publicac
 
 #### Resultados del desarrollo
 
-A partir de los cambios registrados en los repositorios, se evidencia la implementación de los servicios backend principales de RentBuild, su integración con la aplicación Angular y la adopción de mecanismos de control de versiones para organizar el trabajo del equipo.
+A partir de los cambios registrados en los repositorios, se evidencia la implementación de los servicios backend principales de RentBuild, su integración con la Web Application en Vue y la adopción de mecanismos de control de versiones para organizar el trabajo del equipo.
 
 El desarrollo comprendió los seis Bounded Contexts de la plataforma, la exposición de recursos REST, la persistencia con MySQL, la integración de autenticación JWT y la documentación OpenAPI.
 
@@ -4299,7 +4301,7 @@ En conclusión, las evidencias de desarrollo del Sprint 3 permiten relacionar la
 
 #### 5.2.3.5. Execution Evidence for Sprint Review
 
-Durante el Sprint 3 se implementaron los principales procesos de RentBuild sobre el nuevo RESTful Web Service. La evidencia de ejecución debe demostrar la comunicación entre la Web Application, el backend Spring Boot y la base de datos MySQL.
+Durante el Sprint 3 se implementaron los principales procesos de RentBuild sobre el nuevo RESTful Web Service. La evidencia de ejecución muestra la comunicación entre la Web Application en Vue, el backend en ASP.NET Core y la base de datos MySQL.
 
 A continuación, se describen los escenarios que forman parte de la revisión del Sprint 3.
 
@@ -4323,7 +4325,7 @@ A continuación, se describen los escenarios que forman parte de la revisión de
 6. **Aprobación, entrega y devolución:** una empresa de alquiler puede aprobar o rechazar una solicitud, registrar la entrega de la maquinaria y completar el alquiler mediante su devolución.
    ![Aprobacion de Solicitud](assets/md-images-chapter5/rentalRequest-rental.png)
 
-7**Historial de maquinaria:** el sistema presenta una línea de tiempo que reúne alquileres, incidencias, mantenimientos y actividades registradas para una maquinaria.
+7. **Historial de maquinaria:** el sistema presenta una línea de tiempo que reúne alquileres, incidencias, mantenimientos y actividades registradas para una maquinaria.
 ![Historial de Maquinaria](assets/md-images-chapter5/rentals-rental.png)
 
 8. **Planes y suscripciones:** una empresa de alquiler puede consultar los planes, registrar una suscripción y cancelar su plan actual.
@@ -4336,21 +4338,25 @@ A continuación, se describen los escenarios que forman parte de la revisión de
 
 ### 5.2.3.6. Services Documentation Evidence for Sprint Review
 
-Durante el Sprint 3, el equipo DataFlux documentó los Web Services REST de RentBuild Platform, desarrollados con Java 27 y Spring Boot 4.1.2, utilizando Springdoc OpenAPI y Swagger UI. Esta documentación permite consultar métodos HTTP, rutas, parámetros, contratos de solicitud y respuesta, y mecanismos de autenticación.
+Durante el Sprint 3, el equipo DataFlux construyó el RESTful Web Service de RentBuild (`rentbuild-platform`) con .NET 10 y ASP.NET Core, y lo documentó con OpenAPI. El documento OpenAPI se genera a partir de los controladores mediante `Microsoft.AspNetCore.OpenApi`, y la referencia interactiva se publica con Scalar. Con esta documentación se consultan los métodos HTTP, las rutas, los parámetros, los contratos de solicitud y respuesta y los requisitos de autenticación de cada operación.
 
 Los servicios se organizan según los seis Bounded Contexts del backend: IAM, Profiles, Inventory, Rentals, Maintenance y Subscriptions, manteniendo la separación de responsabilidades definida por Domain-Driven Design (DDD).
+
+En este Sprint el RESTful Web Service todavía no estaba desplegado, por lo que la documentación se publicaba únicamente al ejecutar la API en el entorno de desarrollo (`ASPNETCORE_ENVIRONMENT=Development`). Por ello se indican las URL locales. El despliegue de la API y la publicación de su documentación se abordan en el Sprint 4 (ver 5.2.4.6 y 5.2.4.7).
 
 #### Repositorio y documentación de los Web Services
 
 **Web Services Repository:** [RentBuild Platform](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform)
 
-**Swagger UI — Production:** https://site--rentbuild-backend--g7m4csgtks6m.code.run/swagger-ui/index.html
+**Referencia interactiva (Scalar) — Local:** `http://127.0.0.1:5080/scalar/v1`
 
-**OpenAPI Specification — Production:** https://site--rentbuild-backend--g7m4csgtks6m.code.run/v3/api-docs
+**OpenAPI Specification — Local:** `http://127.0.0.1:5080/openapi/v1.json`
+
+**Health check — Local:** `http://127.0.0.1:5080/health`
 
 #### Documentación de los endpoints REST
 
-Los siguientes cuadros presentan los endpoints implementados, clasificados por Bounded Context. Los modelos de solicitud y respuesta completos se encuentran en Swagger UI.
+Los siguientes cuadros presentan los endpoints implementados al cierre del Sprint 3, clasificados por Bounded Context. Los modelos de solicitud y respuesta completos se consultan en la referencia de Scalar.
 
 **IAM — Identity and Access Management**
 
@@ -4359,6 +4365,8 @@ Los siguientes cuadros presentan los endpoints implementados, clasificados por B
 | POST | `/api/v1/authentication/sign-up` | Datos de registro de cuenta | Registrar una cuenta de empresa constructora o de alquiler. |
 | POST | `/api/v1/authentication/sign-in` | Correo electrónico y contraseña | Autenticar una cuenta y emitir un JWT. |
 | GET | `/api/v1/authentication/me` | Token del usuario autenticado | Consultar la identidad del usuario autenticado. |
+| POST | `/api/v1/authentication/password-recovery` | Correo electrónico | Solicitar la recuperación de contraseña. |
+| POST | `/api/v1/authentication/reset-password` | Token de recuperación y nueva contraseña | Restablecer la contraseña. |
 
 **Profiles — Company Profiles**
 
@@ -4430,108 +4438,60 @@ Los siguientes cuadros presentan los endpoints implementados, clasificados por B
 
 #### Autenticación y seguridad de los servicios
 
-Los endpoints protegidos utilizan Spring Security y autenticación basada en JSON Web Tokens (JWT). Las solicitudes autorizadas incluyen el encabezado `Authorization: Bearer <token>`.
+Los endpoints protegidos utilizan autenticación basada en JSON Web Tokens (JWT) mediante `Microsoft.AspNetCore.Authentication.JwtBearer`. Las solicitudes autorizadas incluyen el encabezado `Authorization: Bearer <token>`, y el backend valida el emisor, la audiencia, la firma y la vigencia del token, además de que la cuenta siga activa. Los endpoints de registro, inicio de sesión, recuperación de contraseña y `/health` son de acceso anónimo.
 
 La documentación OpenAPI permite identificar los requisitos de autenticación de cada operación.
 
-#### Evidencias de Swagger UI y servicios REST
-
-La documentación interactiva del backend está disponible públicamente desde el despliegue en Northflank.
-
-![Swagger UI de RentBuild desplegado](assets/images/sprint-3/services/rentbuild-swagger-produccion.png)
-
-*Figura 5. Swagger UI de RentBuild Platform disponible desde el backend desplegado en Northflank.*
-
-Para comprobar la ejecución de un servicio público se utilizó la operación `GET /api/v1/equipment-categories` mediante la funcionalidad Try it out.
-
-![Ejecución de GET desde Swagger UI](assets/images/sprint-3/services/swagger-equipment-categories-request.png)
-
-*Figura 6. Ejecución de GET /api/v1/equipment-categories mediante Try it out en Swagger UI.*
-
-![Respuesta HTTP 200 de categorías](assets/images/sprint-3/services/swagger-equipment-categories-response.png)
-
-*Figura 7. Respuesta HTTP 200 OK y JSON con las categorías Excavators, Loaders, Compactors y Generators.*
-
-También se ejecutó la operación `POST /api/v1/authentication/sign-in` mediante Swagger UI, utilizando una cuenta de prueba registrada para comprobar la autenticación en producción.
-
-![Ejecución de POST sign-in desde Swagger UI](assets/images/sprint-3/services/swagger-signin-request.png)
-
-*Figura 8. Formulario de solicitud POST /api/v1/authentication/sign-in en Swagger UI.*
-
-![Respuesta HTTP 200 de autenticación](assets/images/sprint-3/services/swagger-signin-response.png)
-
-*Figura 9. Respuesta HTTP 200 OK de POST /api/v1/authentication/sign-in en Northflank. Se conserva la captura completa, ocultando únicamente la contraseña y el token JWT.*
-
-Las Figuras 6 y 7 evidencian el funcionamiento del servicio público de categorías. Las Figuras 8 y 9 muestran la solicitud de autenticación y la respuesta exitosa del servicio de inicio de sesión.
-
 #### Evidencia de desarrollo de la documentación
 
-La configuración y actualización de OpenAPI se respaldan mediante los siguientes commits del repositorio `rentbuild-platform`:
+La configuración de OpenAPI y de Scalar se incorporó en el proyecto base compartido del repositorio `rentbuild-platform`:
 
-| Repository | Commit Id                                                                                             | Commit Message | Descripción |
-|---|-------------------------------------------------------------------------------------------------------|---|---|
-| rentbuild-platform | [d68047a](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/d68047a) | `feat(shared): configure OpenAPI and virtual threads.` | Configuración de OpenAPI en la infraestructura compartida. |
-| rentbuild-platform | [986e956](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/986e956) | `test(ddd): close final architecture and API regression` | Verificaciones de arquitectura y regresión de la API. |
-| rentbuild-platform | [2ce6ff9](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/2ce6ff9) | `fix(openapi): use relative server URL for Swagger UI` | Actualización de la configuración de OpenAPI en producción. |
+| Repository | Commit Id | Commit Message | Descripción |
+|---|---|---|---|
+| rentbuild-platform | [e2ed6ee](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/e2ed6ee) | `chore(base): preparar proyecto inicial compartido` | Registra `AddOpenApi()`, expone `/openapi/v1.json` y la referencia de Scalar en el entorno de desarrollo y agrega el endpoint `/health`. |
 
 #### Resultados de la documentación de servicios
 
-Durante el Sprint 3 se documentaron los servicios REST de RentBuild mediante Springdoc OpenAPI y Swagger UI, organizados por los seis Bounded Contexts del backend.
-
-Las evidencias presentadas muestran la interfaz de documentación y dos operaciones ejecutadas contra el entorno desplegado en Northflank: `GET /api/v1/equipment-categories` y `POST /api/v1/authentication/sign-in`, ambas con respuesta HTTP `200 OK`.
-
-Los commits vinculados permiten rastrear las configuraciones de OpenAPI realizadas en el repositorio.
+Durante el Sprint 3 se documentaron los servicios REST de RentBuild mediante OpenAPI y Scalar, organizados por los seis Bounded Contexts del backend. La documentación quedó disponible en el entorno local de desarrollo, ya que la API no se desplegó en este Sprint. La publicación de la documentación en la API desplegada y las capturas de su uso con datos de muestra se presentan en el Sprint 4 (sección 5.2.4.6).
 
 ### 5.2.3.7. Software Deployment Evidence for Sprint Review
 
-Durante el Sprint 3, el equipo DataFlux realizó el despliegue de los componentes de RentBuild en servicios de alojamiento en la nube. El backend desarrollado con Spring Boot y la base de datos MySQL se alojaron en Northflank; la Web Application desarrollada con Angular se publicó en Vercel; y la Landing Page se publicó en Netlify.
+Durante el Sprint 3, el equipo DataFlux publicó la Landing Page y la Web Application de RentBuild en Vercel. Como el RESTful Web Service en .NET aún no estaba desplegado, la Web Application publicada consumía una Fake API: un servidor en Express con json-server incluido en la carpeta `server/` del repositorio `rentbuild-webapp`, preparado para producción en el commit [f0b1a03](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/commit/f0b1a03) (`fix: prepare RentBuild Fake API for deployment`) y desplegado en Render. Esta Fake API expone los mismos recursos REST que consume la Web Application.
 
-El despliegue del backend se realizó desde la rama `main` del repositorio `rentbuild-platform`. En el panel de Northflank se verificó que la versión correspondiente al commit `2ce6ff9` se encontraba en estado **Running**, con una instancia operativa.
+| Producto | URL | Plataforma | Estado al cierre del Sprint 3 |
+| :--- | :--- | :--- | :--- |
+| Landing Page | https://dataflux-landing-page.vercel.app/ | Vercel | Desplegada. |
+| Web Application | https://dataflux-webapp.vercel.app/ | Vercel | Desplegada y conectada a la Fake API de Render. |
+| Fake API | https://dataflux-api.onrender.com/api/v1 | Render | Desplegada. |
+| RESTful Web Service | — | — | No desplegado. Se ejecutaba en local con Docker o con el SDK de .NET. |
 
-**Backend — Production:** https://site--rentbuild-backend--g7m4csgtks6m.code.run
+**Fake API en Render.** El endpoint `GET https://dataflux-api.onrender.com/api/v1/equipment-categories` responde HTTP 200 con las categorías de maquinaria que utiliza la Web Application.
 
-![Despliegue del backend en Northflank](assets/images/sprint-3/deployment/rentbuild-backend-northflank.png)
+![Respuesta de la Fake API desplegada en Render](assets/images/sprint-3/deployment/sprint3-fake-api-render.png)
 
-*Figura 10. Despliegue del backend RentBuild Platform en Northflank, desde la rama main, con el servicio en estado Running.*
+*Figura 5. Respuesta de `GET /api/v1/equipment-categories` de la Fake API desplegada en Render.*
 
-La base de datos de la plataforma se desplegó mediante el addon `rentbuild-mysql` de Northflank, que utiliza MySQL 8.0.46. En el panel de administración se observó el estado **Running** con **1/1 instancias**.
+**Web Application en Vercel.** La aplicación Vue se publicó con redirección de las rutas SPA a `index.html` y con `VITE_API_BASE_URL` apuntando a la Fake API de Render.
 
-![Addon MySQL de RentBuild en Northflank](assets/images/sprint-3/deployment/rentbuild-mysql-northflank.png)
+![Web Application desplegada en Vercel](assets/images/sprint-3/deployment/sprint3-webapp-vercel.jpg)
 
-*Figura 11. Addon rentbuild-mysql desplegado en Northflank con una instancia en estado Running.*
+*Figura 6. Vista de inicio de sesión de la Web Application desplegada en https://dataflux-webapp.vercel.app.*
 
-Adicionalmente, se verificó la conexión a la base de datos desplegada mediante MySQL Workbench. La consulta `SHOW TABLES` sobre el esquema `rentbuild_platform` devolvió **17 tablas**, confirmando que el esquema se encontraba accesible desde el entorno de administración.
+**Landing Page en Vercel.** El proyecto `dataflux-landing-page` se despliega desde la rama `main` del repositorio `rentbuild-website`.
 
-![Consulta de tablas de RentBuild en MySQL Workbench](assets/images/sprint-3/deployment/rentbuild-mysql-workbench.png)
+![Proyecto de la Landing Page en Vercel](assets/images/sprint-3/deployment/sprint3-landing-vercel.jpg)
 
-*Figura 12. Consulta del esquema rentbuild_platform mediante MySQL Workbench, con 17 tablas identificadas.*
+*Figura 7. Proyecto `dataflux-landing-page` en Vercel, con el despliegue de producción en estado Ready.*
 
-La Web Application de RentBuild se publicó en Vercel. El panel de despliegue mostró el estado **Ready** en el entorno **Production**, con la rama `main` como origen de la versión publicada y el dominio público asociado a la aplicación.
-
-**Web Application — Production:** https://rentbuild-webapp-DataFlux.vercel.app/
-
-![Despliegue de la Web Application en Vercel](assets/images/sprint-3/deployment/rentbuild-webapp-vercel.png)
-
-*Figura 13. Despliegue de RentBuild WebApp en Vercel con estado Ready y entorno Production.*
-
-Por último, la Landing Page de RentBuild se publicó en Netlify. El panel del proyecto `rentbuild-DataFlux` mostró el dominio público, la procedencia del despliegue desde GitHub y una vista previa del sitio.
-
-**Landing Page — Production:** https://rentbuild-DataFlux.netlify.app/
-
-![Publicación de la Landing Page en Netlify](assets/images/sprint-3/deployment/rentbuild-landing-netlify.png)
-
-*Figura 14. Landing Page de RentBuild publicada en Netlify y asociada al repositorio de GitHub.*
-
-Las evidencias presentadas muestran los componentes de RentBuild desplegados en sus respectivas plataformas y accesibles mediante los entornos de producción configurados para el proyecto.
-
+**RESTful Web Service.** En el Sprint 3 el repositorio `rentbuild-platform` incorporó la configuración para ejecutar la API en contenedores: un `Dockerfile` multietapa ([e2ed6ee](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/e2ed6ee)) y el archivo `compose.mysql.yml` para levantar la base de datos MySQL ([8b30c0b](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/8b30c0b)). Esta configuración se utilizó en el entorno local; el despliegue de la API en un proveedor cloud se realizó en el Sprint 4 (ver 5.2.4.7).
 
 #### 5.2.3.8. Team Collaboration Insights during Sprint
 
-Durante el Sprint 3, el trabajo de implementación se concentró en el desarrollo y despliegue del RESTful Web Service de RentBuild, así como en la adaptación de la Frontend Web Application desarrollada en Vue Framework (utilizando HTML5, CSS3, JavaScript y PrimeVue bajo el lenguaje de diseño Material Design) para consumir los servicios proporcionados por el backend. Esta iteración permitió integrar la lógica de negocio y la persistencia de datos relacional con los procesos de la aplicación frontend.
+Durante el Sprint 3, el trabajo de implementación se concentró en el desarrollo del RESTful Web Service de RentBuild, cuyo despliegue se realizó en el Sprint 4, así como en la adaptación de la Frontend Web Application desarrollada en Vue Framework (utilizando HTML5, CSS3, JavaScript y PrimeVue bajo el lenguaje de diseño Material Design) para consumir los servicios proporcionados por el backend. Esta iteración permitió integrar la lógica de negocio y la persistencia de datos relacional con los procesos de la aplicación frontend.
 
 Git y GitHub fueron utilizados como herramientas principales para administrar el código fuente, coordinar el desarrollo de las funcionalidades y registrar las contribuciones realizadas durante la iteración. El trabajo se organizó mediante ramas feature destinadas a funcionalidades específicas, las cuales fueron integradas en la rama `develop` para consolidar los avances de ambos repositorios.
 
-En el repositorio `rentbuild-platform` se utilizaron ramas independientes para desarrollar e integrar los componentes de configuración, Shared, IAM, Inventory, Subscriptions, Rentals, Profiles y Maintenance. Estas actividades comprendieron la exposición de servicios RESTful en ASP.NET Core (C#), la gestión de perfiles empresariales, la administración de maquinaria y su disponibilidad, las solicitudes y operaciones de alquiler, el mantenimiento y las incidencias, las suscripciones, la autenticación y autorización mediante JWT y BCrypt, la persistencia mediante Entity Framework Core y MySQL Server / PostgreSQL, la validación de solicitudes, la gestión de errores HTTP y la documentación mediante OpenAPI Specification vía Swagger.
+En el repositorio `rentbuild-platform` se utilizaron ramas independientes para desarrollar e integrar los componentes de configuración, Shared, IAM, Inventory, Subscriptions, Rentals, Profiles y Maintenance. Estas actividades comprendieron la exposición de servicios RESTful en ASP.NET Core (C#), la gestión de perfiles empresariales, la administración de maquinaria y su disponibilidad, las solicitudes y operaciones de alquiler, el mantenimiento y las incidencias, las suscripciones, la autenticación y autorización mediante JWT y BCrypt, la persistencia mediante Entity Framework Core y MySQL (y SQLite en el entorno de desarrollo), la validación de solicitudes, la gestión de errores HTTP y la documentación mediante OpenAPI Specification vía Swagger.
 
 Por otro lado, en el repositorio `rentbuild-webapp` se realizaron modificaciones para adaptar la aplicación frontend en Vue Framework a los servicios del backend. Entre las actividades desarrolladas se encontraron el retiro de la Fake API, la implementación del historial de maquinaria y la adaptación de los procesos de Inventory, Rentals y Maintenance para alinearlos con los contratos y operaciones expuestos por el backend.
 
@@ -4572,7 +4532,7 @@ La sección de estadísticas de GitHub permite observar también la actividad ge
 
 La actividad registrada corresponde principalmente al desarrollo de la infraestructura backend en ASP.NET Core, la implementación de los módulos de negocio, la configuración de la persistencia, la seguridad y la exposición de los servicios RESTful.
 
-En conjunto, las contribuciones realizadas durante esta iteración permitieron desarrollar e integrar los principales servicios backend de RentBuild, incluyendo la gestión de perfiles empresariales, maquinaria, disponibilidad, alquileres, mantenimiento, incidencias y suscripciones. Asimismo, se implementaron componentes transversales para la autenticación y autorización, la persistencia mediante Entity Framework Core y MySQL Server / PostgreSQL, la validación de solicitudes, la gestión de errores HTTP y la documentación de la API mediante OpenAPI Specification vía Swagger.
+En conjunto, las contribuciones realizadas durante esta iteración permitieron desarrollar e integrar los principales servicios backend de RentBuild, incluyendo la gestión de perfiles empresariales, maquinaria, disponibilidad, alquileres, mantenimiento, incidencias y suscripciones. Asimismo, se implementaron componentes transversales para la autenticación y autorización, la persistencia mediante Entity Framework Core y MySQL (y SQLite en el entorno de desarrollo), la validación de solicitudes, la gestión de errores HTTP y la documentación de la API mediante OpenAPI Specification vía Swagger.
 
 Por otro lado, los cambios realizados en `rentbuild-webapp` permitieron adaptar la aplicación frontend en Vue Framework para consumir los servicios implementados, retirando la Fake API y alineando los procesos de Inventory, Rentals y Maintenance con los contratos del backend.
 
