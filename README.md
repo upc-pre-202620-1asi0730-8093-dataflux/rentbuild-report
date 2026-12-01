@@ -3885,6 +3885,11 @@ Plan y suscripción, con la comparación de los tres planes disponibles:
 
 Dado que el alcance del Sprint 2 se centró en la primera versión del Frontend de la Web Application, no se implementaron Web Services propios en este sprint. La Web Application consume una fake API con datos de prueba, por lo que aún no se cuenta con endpoints documentados con OpenAPI. La documentación del RESTful API se incorporará a partir del Sprint 3.
 
+| EndPoint                                    | Funciones |
+|:--------------------------------------------| :--- |
+| `https://dataflux-landing-page.vercel.app/` | Desplegar la Landing Page informativa del producto. |
+| `https://dataflux-webapp.vercel.app/`       | Desplegar el Frontend de la aplicación web para interacción del usuario. |
+
 #### 5.2.2.7. Software Deployment Evidence for Sprint Review
 
 Durante el Sprint 2 se realizó el despliegue de la Web Application de RentBuild utilizando Vercel, plataforma empleada también para el Landing Page. Asimismo, se implementó una Fake API mediante JSON Server, desplegada en Render, con el propósito de proporcionar datos simulados para el funcionamiento y las pruebas de la aplicación.
