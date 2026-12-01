@@ -4283,8 +4283,8 @@ Como resultado del proceso de integración, se prepararon las versiones del back
 
 | Repository | Release | Branch | Commit Id | Fecha      |
 |---|---|---|---|------------|
-| maquigest-platform | v1.0.0 | main | 601a991 | 14/11/2026 |
-| maquigest-webapp | v2.0.0 | main | 7bddc8b | 14/11/2026 |
+| rentbuild-platform | v1.0.0 | main | 601a991 | 14/11/2026 |
+| rentbuild-webapp | v2.0.0 | main | 7bddc8b | 14/11/2026 |
 
 Estas referencias permiten identificar las versiones preparadas para su publicación. La configuración del despliegue y las evidencias de funcionamiento de los servicios en la nube se desarrollan en la sección 5.2.3.7. Software Deployment.
 
@@ -4344,11 +4344,11 @@ Los servicios se organizan según los seis Bounded Contexts del backend: IAM, Pr
 
 #### Repositorio y documentación de los Web Services
 
-**Web Services Repository:** [RentBuild Platform](https://github.com/upc-pre-202620-1asi0729-8093-DataFlux/maquigest-platform)
+**Web Services Repository:** [RentBuild Platform](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform)
 
-**Swagger UI — Production:** https://site--maquigest-backend--g7m4csgtks6m.code.run/swagger-ui/index.html
+**Swagger UI — Production:** https://site--rentbuild-backend--g7m4csgtks6m.code.run/swagger-ui/index.html
 
-**OpenAPI Specification — Production:** https://site--maquigest-backend--g7m4csgtks6m.code.run/v3/api-docs
+**OpenAPI Specification — Production:** https://site--rentbuild-backend--g7m4csgtks6m.code.run/v3/api-docs
 
 #### Documentación de los endpoints REST
 
@@ -4440,7 +4440,7 @@ La documentación OpenAPI permite identificar los requisitos de autenticación d
 
 La documentación interactiva del backend está disponible públicamente desde el despliegue en Northflank.
 
-![Swagger UI de RentBuild desplegado](assets/images/sprint-3/services/maquigest-swagger-produccion.png)
+![Swagger UI de RentBuild desplegado](assets/images/sprint-3/services/rentbuild-swagger-produccion.png)
 
 *Figura 5. Swagger UI de RentBuild Platform disponible desde el backend desplegado en Northflank.*
 
@@ -4468,13 +4468,13 @@ Las Figuras 6 y 7 evidencian el funcionamiento del servicio público de categor�
 
 #### Evidencia de desarrollo de la documentación
 
-La configuración y actualización de OpenAPI se respaldan mediante los siguientes commits del repositorio `maquigest-platform`:
+La configuración y actualización de OpenAPI se respaldan mediante los siguientes commits del repositorio `rentbuild-platform`:
 
-| Repository | Commit Id | Commit Message | Descripción |
-|---|---|---|---|
-| maquigest-platform | [d68047a](https://github.com/upc-pre-202620-1asi0729-8093-DataFlux/maquigest-platform/commit/d68047a) | `feat(shared): configure OpenAPI and virtual threads.` | Configuración de OpenAPI en la infraestructura compartida. |
-| maquigest-platform | [986e956](https://github.com/upc-pre-202620-1asi0729-8093-DataFlux/maquigest-platform/commit/986e956) | `test(ddd): close final architecture and API regression` | Verificaciones de arquitectura y regresión de la API. |
-| maquigest-platform | [2ce6ff9](https://github.com/upc-pre-202620-1asi0729-8093-DataFlux/maquigest-platform/commit/2ce6ff9) | `fix(openapi): use relative server URL for Swagger UI` | Actualización de la configuración de OpenAPI en producción. |
+| Repository | Commit Id                                                                                             | Commit Message | Descripción |
+|---|-------------------------------------------------------------------------------------------------------|---|---|
+| rentbuild-platform | [d68047a](https://github.com/upc-pre-202620-1asi0729-8093-dataflux/rentbuild-platform/commit/d68047a) | `feat(shared): configure OpenAPI and virtual threads.` | Configuración de OpenAPI en la infraestructura compartida. |
+| rentbuild-platform | [986e956](https://github.com/upc-pre-202620-1asi0729-8093-dataflux/rentbuild-platform/commit/986e956) | `test(ddd): close final architecture and API regression` | Verificaciones de arquitectura y regresión de la API. |
+| rentbuild-platform | [2ce6ff9](https://github.com/upc-pre-202620-1asi0729-8093-dataflux/rentbuild-platform/commit/2ce6ff9) | `fix(openapi): use relative server URL for Swagger UI` | Actualización de la configuración de OpenAPI en producción. |
 
 #### Resultados de la documentación de servicios
 
@@ -4488,39 +4488,39 @@ Los commits vinculados permiten rastrear las configuraciones de OpenAPI realizad
 
 Durante el Sprint 3, el equipo DataFlux realizó el despliegue de los componentes de RentBuild en servicios de alojamiento en la nube. El backend desarrollado con Spring Boot y la base de datos MySQL se alojaron en Northflank; la Web Application desarrollada con Angular se publicó en Vercel; y la Landing Page se publicó en Netlify.
 
-El despliegue del backend se realizó desde la rama `main` del repositorio `maquigest-platform`. En el panel de Northflank se verificó que la versión correspondiente al commit `2ce6ff9` se encontraba en estado **Running**, con una instancia operativa.
+El despliegue del backend se realizó desde la rama `main` del repositorio `rentbuild-platform`. En el panel de Northflank se verificó que la versión correspondiente al commit `2ce6ff9` se encontraba en estado **Running**, con una instancia operativa.
 
-**Backend — Production:** https://site--maquigest-backend--g7m4csgtks6m.code.run
+**Backend — Production:** https://site--rentbuild-backend--g7m4csgtks6m.code.run
 
-![Despliegue del backend en Northflank](assets/images/sprint-3/deployment/maquigest-backend-northflank.png)
+![Despliegue del backend en Northflank](assets/images/sprint-3/deployment/rentbuild-backend-northflank.png)
 
 *Figura 10. Despliegue del backend RentBuild Platform en Northflank, desde la rama main, con el servicio en estado Running.*
 
-La base de datos de la plataforma se desplegó mediante el addon `maquigest-mysql` de Northflank, que utiliza MySQL 8.0.46. En el panel de administración se observó el estado **Running** con **1/1 instancias**.
+La base de datos de la plataforma se desplegó mediante el addon `rentbuild-mysql` de Northflank, que utiliza MySQL 8.0.46. En el panel de administración se observó el estado **Running** con **1/1 instancias**.
 
-![Addon MySQL de RentBuild en Northflank](assets/images/sprint-3/deployment/maquigest-mysql-northflank.png)
+![Addon MySQL de RentBuild en Northflank](assets/images/sprint-3/deployment/rentbuild-mysql-northflank.png)
 
-*Figura 11. Addon maquigest-mysql desplegado en Northflank con una instancia en estado Running.*
+*Figura 11. Addon rentbuild-mysql desplegado en Northflank con una instancia en estado Running.*
 
-Adicionalmente, se verificó la conexión a la base de datos desplegada mediante MySQL Workbench. La consulta `SHOW TABLES` sobre el esquema `maquigest_platform` devolvió **17 tablas**, confirmando que el esquema se encontraba accesible desde el entorno de administración.
+Adicionalmente, se verificó la conexión a la base de datos desplegada mediante MySQL Workbench. La consulta `SHOW TABLES` sobre el esquema `rentbuild_platform` devolvió **17 tablas**, confirmando que el esquema se encontraba accesible desde el entorno de administración.
 
-![Consulta de tablas de RentBuild en MySQL Workbench](assets/images/sprint-3/deployment/maquigest-mysql-workbench.png)
+![Consulta de tablas de RentBuild en MySQL Workbench](assets/images/sprint-3/deployment/rentbuild-mysql-workbench.png)
 
-*Figura 12. Consulta del esquema maquigest_platform mediante MySQL Workbench, con 17 tablas identificadas.*
+*Figura 12. Consulta del esquema rentbuild_platform mediante MySQL Workbench, con 17 tablas identificadas.*
 
 La Web Application de RentBuild se publicó en Vercel. El panel de despliegue mostró el estado **Ready** en el entorno **Production**, con la rama `main` como origen de la versión publicada y el dominio público asociado a la aplicación.
 
-**Web Application — Production:** https://maquigest-webapp-DataFlux.vercel.app/
+**Web Application — Production:** https://rentbuild-webapp-DataFlux.vercel.app/
 
-![Despliegue de la Web Application en Vercel](assets/images/sprint-3/deployment/maquigest-webapp-vercel.png)
+![Despliegue de la Web Application en Vercel](assets/images/sprint-3/deployment/rentbuild-webapp-vercel.png)
 
 *Figura 13. Despliegue de RentBuild WebApp en Vercel con estado Ready y entorno Production.*
 
-Por último, la Landing Page de RentBuild se publicó en Netlify. El panel del proyecto `maquigest-DataFlux` mostró el dominio público, la procedencia del despliegue desde GitHub y una vista previa del sitio.
+Por último, la Landing Page de RentBuild se publicó en Netlify. El panel del proyecto `rentbuild-DataFlux` mostró el dominio público, la procedencia del despliegue desde GitHub y una vista previa del sitio.
 
-**Landing Page — Production:** https://maquigest-DataFlux.netlify.app/
+**Landing Page — Production:** https://rentbuild-DataFlux.netlify.app/
 
-![Publicación de la Landing Page en Netlify](assets/images/sprint-3/deployment/maquigest-landing-netlify.png)
+![Publicación de la Landing Page en Netlify](assets/images/sprint-3/deployment/rentbuild-landing-netlify.png)
 
 *Figura 14. Landing Page de RentBuild publicada en Netlify y asociada al repositorio de GitHub.*
 
@@ -4763,7 +4763,8 @@ Ana Rivera Quispe se dedica a la construcción de pequeños edificios. Señaló 
 **CLIENTE(S):** Usuarios participantes de la validación
 
 **SITE o APP A EVALUAR:**  
-RentBuild: [https://maquigest-webapp-DataFlux.vercel.app/](https://maquigest-webapp-DataFlux.vercel.app/)
+
+RentBuild: [https://dataflux-webapp-eight.vercel.app/](https://dataflux-webapp-eight.vercel.app/)
 
 ---
 
@@ -4898,7 +4899,8 @@ La gestión del equipo se apoyó en Git, GitHub y una distribución clara de res
 
 # About the team:
 
-[Ver About the team]https://upcedupe-my.sharepoint.com/:v:/g/personal/u202111529_upc_edu_pe/IQCmLh19XuNOQoqLZwEJIgs_AcQVmPSG1iTi9LkC0aksoJk?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=yNLh5y
+[Ver About the team](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202111529_upc_edu_pe/IQCmLh19XuNOQoqLZwEJIgs_AcQVmPSG1iTi9LkC0aksoJk?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=yNLh5y)
+
 # Bibliografía
 
 Brandolini, A. (2013). *Introducing EventStorming*. Leanpub.
@@ -4948,7 +4950,7 @@ En este anexo se consolidan los principales recursos digitales utilizados para e
 | **Web App Repository**        | Repositorio que contiene el código fuente de la Web App.                                                                                | [Ver Web APP Repository](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp)                                                  |
 | **Landing Page Deployment**   | Versión desplegada de la Landing Page correspondiente                                                                                   | [Ver Website](https://dataflux-landing-page.vercel.app/)                                                                                             |
 | **Web App Deployment**        | Versión desplegada de la Web App correspondiente                                                                                        | [Ver Website](https://dataflux-webapp.vercel.app/iam/sign-in)                                                                                        
-| **Sprint Backlog 1**          | Tablero de Trello utilizado para organizar y realizar seguimiento de las User Stories, Work-items y Tasks correspondientes al Sprint 1. | [Ver Sprint Backlog 1](https://trello.com/invite/b/6aae122df20cec3612b47569/ATTI06c8d708807538ede9c79fd09c1cf6974064CD0D/sprint-backlog-1-maquigest) |
+| **Sprint Backlog 1**          | Tablero de Trello utilizado para organizar y realizar seguimiento de las User Stories, Work-items y Tasks correspondientes al Sprint 1. | [Ver Sprint Backlog 1](https://trello.com/invite/b/6b0e402834c5830aa8e3059d/ATTI5a8a23e121047f6529a77d4602aeff6e9D9B73A1/sprint-backlog-1-dataflux) |
 | **Sprint Backlog 2**          | Tablero de Trello utilizado para organizar y realizar seguimiento de las User Stories, Work-items y Tasks correspondientes al Sprint 1. | [Ver Sprint Backlog 2](https://trello.com/invite/b/6ac862d08565a1f49df535d7/ATTI8c0d4b7ea1228b131197ba4affe8fd8320E5EBEA/sprint-backlog-2-rentbuild) |
 | **Web Applications Mock-ups** | Web Application Mock ups                                                                                                                | [Ver Sprint Backlog 2](https://www.figma.com/design/OIBiedVSqvMmmqYcjx14Ec/Sin-t%C3%ADtulo?node-id=0-1) |
 | **Web Applications WireFlow** | Web Application WireFlow                                                                                                                | [Ver Sprint Backlog 2](https://www.figma.com/board/x7IvCSgobEyo1SbH3PRnqg/Rent-Build-WireFlow) |
