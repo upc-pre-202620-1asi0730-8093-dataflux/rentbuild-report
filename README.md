@@ -4595,6 +4595,31 @@ Durante el Sprint 4 el equipo organizó sus responsabilidades según los aspecto
 
 Marlon incorporó las notificaciones de los seis contextos, la verificación de correo, el pago de prueba con Stripe y la búsqueda de ubicación, además de conectar las acciones de la Landing Page con la Web Application. Deiby integró el ciclo de alquiler de la Web Application con el backend, publicó la documentación OpenAPI con Swagger UI y preparó el despliegue de la API en Render. Bruno actualizó los diagramas de componentes, de clases y de base de datos, el Design-Level EventStorming y el Product Backlog, e integró los cambios en `main`. Luis documentó el Sprint 4 y sus evidencias de despliegue.
 
+#### 5.2.4.3. Sprint Backlog 4
+
+El Sprint Backlog 4 descompone las historias del Sprint en tareas verificables. Cada tarea se relaciona con su repositorio y su Pull Request; el estado corresponde al registro de GitHub al cierre del Sprint (30/11/2026). Las horas son una estimación referencial del alcance de cada tarea.
+
+**Sprint Goal:** completar en RentBuild el ciclo de un alquiler, desde la solicitud hasta la devolución, con avisos para ambos segmentos en cada paso.
+
+| Sprint # | Story Id | Story Title | Task Id | Task Title | Task Description | Estimation (Hours) | Assigned To (Name) | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- | :---: | :--- | :--- |
+| Sprint 4 | US39, US42 | Notificaciones del ciclo de alquiler y bandeja unificada | T4-01 | Notificaciones por contexto en el backend | Persistir avisos de IAM, Profiles, Inventory, Rentals, Maintenance y Subscriptions con bandejas privadas por usuario y lectura idempotente. | 8 | Viza Quispe, Marlon Packard | Done |
+| Sprint 4 | US36–US42 | Notificaciones en la Web Application | T4-02 | Bandeja de notificaciones | Mostrar la campana con el contador de avisos, la lista unificada y la acción de marcar como leída. | 6 | Viza Quispe, Marlon Packard | Done |
+| Sprint 4 | TS11 | Notificaciones transaccionales | T4-03 | Correo y verificación de cuenta | Envío opcional por SMTP o SendGrid y verificación de correo con token de un solo uso. | 5 | Viza Quispe, Marlon Packard | Done |
+| Sprint 4 | TS17 | Pagos de suscripciones | T4-04 | Pago de prueba con Stripe | Checkout de prueba con referencia idempotente y activación del plan tras confirmar el pago. | 5 | Viza Quispe, Marlon Packard | Done |
+| Sprint 4 | TS16 | Servicios de mapas | T4-05 | Búsqueda de ubicación | Consulta de dirección de referencia para entregas y devoluciones, limitada a los participantes del alquiler. | 4 | Viza Quispe, Marlon Packard | Done |
+| Sprint 4 | US19 | Confirmar o rechazar una solicitud | T4-06 | Aprobación con el backend | La Web Application solo actualiza la solicitud; el backend reserva la maquinaria y crea el alquiler. | 4 | Vargas Manchinelli, Deiby Juan | In Review (webapp PR #25) |
+| Sprint 4 | US22 | Gestionar entregas y devoluciones | T4-07 | Entrega y devolución con el backend | Registrar la operación y volver a leer el alquiler, sin modificar desde el navegador el estado de la maquinaria. | 4 | Vargas Manchinelli, Deiby Juan | In Review (webapp PR #25) |
+| Sprint 4 | US02, US03 | Inicio de sesión y gestión de perfil | T4-08 | Mensajes y validaciones del front | Traducir los errores del backend al idioma de la aplicación y validar el formato del teléfono. | 3 | Vargas Manchinelli, Deiby Juan | In Review (webapp PR #26) |
+| Sprint 4 | US15, US16 | Consultar y seleccionar planes | T4-09 | Carga de planes al abrir la página | Esperar la consulta de la suscripción antes de cargar los planes cuando se abre la ruta directamente. | 2 | Vargas Manchinelli, Deiby Juan | In Review (webapp PR #26) |
+| Sprint 4 | TS15 | Documentar la API mediante OpenAPI | T4-10 | Swagger UI público | Publicar `/swagger`, `/openapi/v1.json` y `/scalar/v1` también en producción. | 3 | Vargas Manchinelli, Deiby Juan | In Review (platform PR #9) |
+| Sprint 4 | TS01 | Exponer la API REST | T4-11 | Despliegue de la API en Render | Blueprint `render.yaml` sobre el Dockerfile existente, con clave JWT generada y origen de la Web Application permitido. | 3 | Vargas Manchinelli, Deiby Juan | In Review (platform PR #9) |
+| Sprint 4 | US33 | Acceder a la Web Application | T4-12 | Acciones de la Landing Page | Conectar los botones de la Landing Page con la Web Application desplegada. | 2 | Viza Quispe, Marlon Packard | Done |
+| Sprint 4 | — | Informe | T4-13 | Arquitectura y diseño | Actualizar diagramas de componentes, de clases y de base de datos, el Design-Level EventStorming y el Product Backlog. | 6 | Montalvo Vásquez, Bruno Rodrigo | Done |
+| Sprint 4 | — | Informe | T4-14 | Documentación del Sprint 4 | Documentar planificación, backlog, evidencias y colaboración del Sprint 4. | 6 | Cisneros Salas, Luis Angel / Vargas Manchinelli, Deiby Juan | In Progress |
+
+**Total estimado:** 61 horas en 14 tareas.
+
 ## 5.3. Validation Interviews.
 ### 5.3.1. Diseño de Entrevistas.
 
