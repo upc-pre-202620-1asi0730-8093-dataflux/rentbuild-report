@@ -4804,6 +4804,36 @@ Ejemplo del contrato de `POST /api/v1/deliveries` en Swagger UI:
 
 Las capturas corresponden a la API ejecutada en local. Una vez desplegada en Render, la misma documentación quedará disponible en `https://<servicio>.onrender.com/swagger`.
 
+#### 5.2.4.7. Software Deployment Evidence for Sprint Review
+
+La siguiente tabla resume el estado de despliegue de los productos digitales de RentBuild al cierre del Sprint 4 (30/11/2026).
+
+| Producto | URL | Plataforma | Estado |
+| :--- | :--- | :--- | :--- |
+| Landing Page | https://dataflux-landing-page.vercel.app/ | Vercel | Desplegada. Sus botones abren la Web Application. |
+| Web Application | https://dataflux-webapp.vercel.app/ | Vercel | Desplegada. Mientras la API no esté publicada, consume la API de demostración. |
+| RESTful Web Service | Pendiente de publicación en Render | Render (Docker) | Configuración lista en el Pull Request #9 de `rentbuild-platform`. |
+
+**Landing Page desplegada**
+
+![Landing Page desplegada](./assets/md-images-chapter5/execution-evidence/sprint4-36-landing-desplegada.png)
+
+**Web Application desplegada**
+
+![Web Application desplegada](./assets/md-images-chapter5/execution-evidence/sprint4-37-webapp-desplegada.png)
+
+**Preparación del despliegue del RESTful Web Service**
+
+El repositorio `rentbuild-platform` incorpora el archivo `render.yaml`, que define la API como un servicio web de Render construido con el `Dockerfile` multietapa existente. El despliegue sigue estos pasos:
+
+1. En Render, crear un *Blueprint* y seleccionar el repositorio `rentbuild-platform`.
+2. Render construye la imagen Docker, genera la clave `Jwt__Key` y configura `ASPNETCORE_ENVIRONMENT=Production`.
+3. La API expone `/health` para el chequeo de salud y la documentación en `/swagger`.
+4. La base de datos SQLite se crea al iniciar; para datos persistentes se configuran `Database__Provider=MySql` y `ConnectionStrings__DefaultConnection` con una base MySQL en la nube.
+5. En Vercel, la Web Application se configura con `VITE_API_BASE_URL=https://<servicio>.onrender.com/api/v1` y `VITE_USE_FAKE_API=false`, y se vuelve a desplegar.
+
+Con la API publicada, la Web Application desplegada ejecutará el mismo ciclo completo de alquiler documentado en 5.2.4.5, y el repositorio `rentbuild-platform` publicará su primera release (`v1.0.0`).
+
 ## 5.3. Validation Interviews.
 ### 5.3.1. Diseño de Entrevistas.
 
