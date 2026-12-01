@@ -4465,8 +4465,6 @@ Durante el Sprint 3, el equipo DataFlux publicó la Landing Page y la Web Applic
 | Fake API | https://dataflux-api.onrender.com/api/v1 | Render | Desplegada. |
 | RESTful Web Service | — | — | No desplegado. Se ejecutaba en local con Docker o con el SDK de .NET. |
 
-La única URL válida de la Web Application en este Sprint es `https://dataflux-webapp.vercel.app/`. La dirección `rentbuild-webapp.vercel.app` corresponde a un despliegue anterior que apuntaba a `localhost:3000` y no debe considerarse.
-
 **Fake API en Render.** El endpoint `GET https://dataflux-api.onrender.com/api/v1/equipment-categories` responde HTTP 200 con las categorías de maquinaria que utiliza la Web Application.
 
 ![Respuesta de la Fake API desplegada en Render](assets/images/sprint-3/deployment/sprint3-fake-api-render.png)
