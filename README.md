@@ -4573,7 +4573,7 @@ El Sprint 4 se planificó a partir de los comentarios de la AV2 recibidos el 25/
 | Time | Coordinación asíncrona |
 | Location | Grupo del equipo DataFlux y repositorios de GitHub de la organización. |
 | Prepared By | Vargas Manchinelli, Deiby Juan |
-| Attendees (to planning meeting) | Cisneros Salas, Luis Angel / Viza Quispe, Marlon Packard / Manosalva Tovar, Miroslav Oscar / Montalvo Vásquez, Bruno Rodrigo / Vargas Manchinelli, Deiby Juan |
+| Attendees (to planning meeting) | Cisneros Salas, Luis Angel / Viza Quispe, Marlon Packard / Montalvo Vásquez, Bruno Rodrigo / Vargas Manchinelli, Deiby Juan |
 | Sprint 3 Review Summary | En el Sprint 3 se construyó el RESTful Web Service con persistencia y se conectó con la Web Application. La revisión de la AV2 observó que la API no estaba desplegada ni contaba con Swagger público, que la Web Application desplegada seguía trabajando contra una API simulada, que el repositorio de la plataforma no tenía releases y que la Landing Page no tenía videos embebidos ni redes sociales. |
 | Sprint 3 Retrospective Summary | El equipo mantiene el trabajo por ramas, Pull Requests y commits atómicos con Conventional Commits. Como mejora, acuerda probar la Web Application contra el backend real antes de integrar, publicar la documentación de la API y repartir el trabajo para que cada integrante aporte en distintas partes del producto. |
 | **Sprint Goal & User Stories** | |
@@ -4591,7 +4591,6 @@ Durante el Sprint 4 el equipo organizó sus responsabilidades según los aspecto
 | Vargas Manchinelli, Deiby Juan | poluxbinPe | C | **L** | **L** | | | C |
 | Montalvo Vásquez, Bruno Rodrigo | TartaroZ | | C | | | **L** | C |
 | Cisneros Salas, Luis Angel | LuisCS03 | | | C | | | **L** |
-| Manosalva Tovar, Miroslav Oscar | Miroa123 | | | | | C | |
 
 Marlon incorporó las notificaciones de los seis contextos, la verificación de correo, el pago de prueba con Stripe y la búsqueda de ubicación, además de conectar las acciones de la Landing Page con la Web Application. Deiby integró el ciclo de alquiler de la Web Application con el backend, publicó la documentación OpenAPI con Swagger UI y preparó el despliegue de la API en Render. Bruno actualizó los diagramas de componentes, de clases y de base de datos, el Design-Level EventStorming y el Product Backlog, e integró los cambios en `main`. Luis documentó el Sprint 4 y sus evidencias de despliegue.
 
