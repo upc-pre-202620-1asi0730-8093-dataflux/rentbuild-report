@@ -4599,7 +4599,7 @@ Durante el Sprint 4 se completaron los flujos finales de RentBuild en la Web App
 
 ---
 
-**Execution Evidence Video for Sprint 4 Review:** pendiente de incorporar el enlace al video.
+**Execution Evidence Video for Sprint 4 Review:** [Ver video del Sprint 4](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202111529_upc_edu_pe/IQAF3DvlVf9mRYZTwjsCXrLJASwrNkFhtHtXkR3YfoLyGTE?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=GTONi3)
 
 #### 5.2.4.6. Services Documentation Evidence for Sprint Review
 
