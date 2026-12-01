@@ -4661,6 +4661,120 @@ En el Sprint 4 el equipo trabajó en los cuatro repositorios de la organización
 | rentbuild-webapp | [#26 translate backend errors and fix plans and phone validation](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/pull/26) | Vargas Manchinelli, Deiby Juan | Open |
 | rentbuild-report | [#62](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-report/pull/62) y [#63 Feature/sprint 4](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-report/pull/63) | Montalvo Vásquez, Bruno Rodrigo | Merged |
 
+#### 5.2.4.5. Execution Evidence for Sprint Review
+
+La evidencia de ejecución del Sprint 4 recorre todas las pantallas de la Web Application para los dos segmentos, incluidos los mensajes de error que ve el usuario. Las capturas se tomaron el 30/11/2026 con la Web Application conectada al RESTful Web Service real (`rentbuild-platform`, rama `main`, con los cambios de los Pull Requests del Sprint), ejecutados en un entorno local porque la API aún no está desplegada (ver 5.2.4.7). Se usaron dos cuentas de prueba: una empresa de alquiler (`alquiler.demo@rentbuild.example`) y una empresa constructora (`constructora.demo@rentbuild.example`).
+
+**Acceso a la plataforma (ambos segmentos)**
+
+Inicio de sesión:
+
+![Web Application - Inicio de sesión](./assets/md-images-chapter5/execution-evidence/sprint4-01-inicio-sesion.png)
+
+Error con un usuario no registrado o una contraseña incorrecta:
+
+![Web Application - Usuario no registrado](./assets/md-images-chapter5/execution-evidence/sprint4-02-error-usuario-no-registrado.png)
+
+Registro de empresa:
+
+![Web Application - Registro](./assets/md-images-chapter5/execution-evidence/sprint4-03-registro.png)
+
+Error cuando las contraseñas no coinciden:
+
+![Web Application - Contraseñas no coinciden](./assets/md-images-chapter5/execution-evidence/sprint4-04-error-contrasenas-no-coinciden.png)
+
+Recuperación de contraseña:
+
+![Web Application - Recuperar contraseña](./assets/md-images-chapter5/execution-evidence/sprint4-05-recuperar-contrasena.png)
+
+**Empresa de alquiler**
+
+Panel principal y bandeja de notificaciones con los avisos de cada contexto:
+
+![Web Application - Panel de empresa de alquiler](./assets/md-images-chapter5/execution-evidence/sprint4-06-alquiler-panel-principal.png)
+
+![Web Application - Notificaciones](./assets/md-images-chapter5/execution-evidence/sprint4-07-alquiler-notificaciones.png)
+
+Perfil de la empresa guardado y validación del formato del teléfono:
+
+![Web Application - Perfil guardado](./assets/md-images-chapter5/execution-evidence/sprint4-08-alquiler-perfil-guardado.png)
+
+![Web Application - Teléfono inválido](./assets/md-images-chapter5/execution-evidence/sprint4-09-alquiler-perfil-telefono-invalido.png)
+
+Cambio de plan de suscripción:
+
+![Web Application - Cambiar plan](./assets/md-images-chapter5/execution-evidence/sprint4-10-alquiler-cambiar-plan.png)
+
+![Web Application - Plan cambiado](./assets/md-images-chapter5/execution-evidence/sprint4-11-alquiler-plan-cambiado.png)
+
+Registro de maquinaria y error al repetir un código ya registrado:
+
+![Web Application - Registrar maquinaria](./assets/md-images-chapter5/execution-evidence/sprint4-12-alquiler-registrar-maquinaria.png)
+
+![Web Application - Código duplicado](./assets/md-images-chapter5/execution-evidence/sprint4-13-alquiler-error-codigo-duplicado.png)
+
+Inventario y detalle de una maquinaria:
+
+![Web Application - Inventario](./assets/md-images-chapter5/execution-evidence/sprint4-14-alquiler-inventario.png)
+
+![Web Application - Detalle de maquinaria](./assets/md-images-chapter5/execution-evidence/sprint4-15-alquiler-detalle-maquinaria.png)
+
+Mantenimiento, programación, incidencias e historial de una maquinaria:
+
+![Web Application - Mantenimiento](./assets/md-images-chapter5/execution-evidence/sprint4-16-alquiler-mantenimiento.png)
+
+![Web Application - Programar mantenimiento](./assets/md-images-chapter5/execution-evidence/sprint4-17-alquiler-programar-mantenimiento.png)
+
+![Web Application - Incidencias](./assets/md-images-chapter5/execution-evidence/sprint4-18-alquiler-incidencias.png)
+
+![Web Application - Historial de maquinaria](./assets/md-images-chapter5/execution-evidence/sprint4-19-alquiler-historial-maquinaria.png)
+
+**Empresa constructora**
+
+Panel principal y búsqueda de maquinaria:
+
+![Web Application - Panel de empresa constructora](./assets/md-images-chapter5/execution-evidence/sprint4-20-constructora-panel-principal.png)
+
+![Web Application - Buscar maquinaria](./assets/md-images-chapter5/execution-evidence/sprint4-21-constructora-buscar-maquinaria.png)
+
+Validación cuando la fecha de fin es anterior a la de inicio:
+
+![Web Application - Error de fechas](./assets/md-images-chapter5/execution-evidence/sprint4-22-constructora-error-fechas.png)
+
+Solicitud de alquiler registrada, lista de solicitudes y reprogramación de una solicitud pendiente:
+
+![Web Application - Solicitud enviada](./assets/md-images-chapter5/execution-evidence/sprint4-23-constructora-solicitud-enviada.png)
+
+![Web Application - Mis solicitudes](./assets/md-images-chapter5/execution-evidence/sprint4-24-constructora-mis-solicitudes.png)
+
+![Web Application - Fechas actualizadas](./assets/md-images-chapter5/execution-evidence/sprint4-25-constructora-fechas-actualizadas.png)
+
+**Ciclo completo del alquiler (empresa de alquiler)**
+
+Solicitudes pendientes y rechazo de una solicitud:
+
+![Web Application - Solicitudes pendientes](./assets/md-images-chapter5/execution-evidence/sprint4-26-alquiler-solicitudes-pendientes.png)
+
+![Web Application - Solicitud rechazada](./assets/md-images-chapter5/execution-evidence/sprint4-27-alquiler-rechazar-solicitud.png)
+
+Aprobación: el backend reserva la maquinaria y crea el alquiler confirmado. Solo se habilita la entrega del alquiler que ya comenzó:
+
+![Web Application - Solicitud aprobada](./assets/md-images-chapter5/execution-evidence/sprint4-28-alquiler-solicitud-aprobada.png)
+
+![Web Application - Alquileres confirmados](./assets/md-images-chapter5/execution-evidence/sprint4-29-alquiler-alquileres-confirmados.png)
+
+Registro de la entrega; el alquiler pasa a activo:
+
+![Web Application - Registrar entrega](./assets/md-images-chapter5/execution-evidence/sprint4-30-alquiler-registrar-entrega.png)
+
+![Web Application - Entrega registrada](./assets/md-images-chapter5/execution-evidence/sprint4-31-alquiler-entrega-registrada.png)
+
+Registro de la devolución; el alquiler se completa:
+
+![Web Application - Registrar devolución](./assets/md-images-chapter5/execution-evidence/sprint4-32-alquiler-registrar-devolucion.png)
+
+![Web Application - Devolución registrada](./assets/md-images-chapter5/execution-evidence/sprint4-33-alquiler-devolucion-registrada.png)
+
 ## 5.3. Validation Interviews.
 ### 5.3.1. Diseño de Entrevistas.
 
