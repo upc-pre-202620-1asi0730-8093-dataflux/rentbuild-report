@@ -5330,9 +5330,9 @@ En este anexo se consolidan los principales recursos digitales utilizados para e
 | **Sprint Backlog 2**          | Tablero de Trello utilizado para organizar y realizar seguimiento de las User Stories, Work-items y Tasks correspondientes al Sprint 1. | [Ver Sprint Backlog 2](https://trello.com/invite/b/6ac862d08565a1f49df535d7/ATTI8c0d4b7ea1228b131197ba4affe8fd8320E5EBEA/sprint-backlog-2-rentbuild) |
 | **Web Applications Mock-ups** | Web Application Mock ups                                                                                                                | [Ver Sprint Backlog 2](https://www.figma.com/design/OIBiedVSqvMmmqYcjx14Ec/Sin-t%C3%ADtulo?node-id=0-1) |
 | **Web Applications WireFlow** | Web Application WireFlow                                                                                                                | [Ver Sprint Backlog 2](https://www.figma.com/board/x7IvCSgobEyo1SbH3PRnqg/Rent-Build-WireFlow) |
-Aplicación: https://rentbuild-webapp-gamma.vercel.app
+Aplicación: https://dataflux-webapp-eight.vercel.app
 GitHub frontend: https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp
-API de Render (base): https://rentbuild-api.onrender.com/api/v1
+API de Render (base): https://rentbuild-platform.onrender.com/api/v1
 
 ## Anexo C. Videos del proyecto
 
