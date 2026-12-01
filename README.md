@@ -4557,6 +4557,30 @@ Por otro lado, los cambios realizados en `maquigest-webapp` permitieron adaptar 
 
 La actividad registrada en GitHub proporciona trazabilidad de las contribuciones realizadas durante el Sprint 3 y evidencia el trabajo colaborativo del equipo en la implementación, integración y despliegue del backend de RentBuild.
 
+### 5.2.4. Sprint 4
+
+El Sprint 4 atiende la retroalimentación de la AV2 y completa el ciclo de negocio de RentBuild. La Web Application deja de depender de los pasos que antes simulaba en el navegador y delega el ciclo de vida del alquiler en el RESTful Web Service, que además publica su documentación OpenAPI y queda preparado para su despliegue. En paralelo se incorporan las notificaciones por contexto y las integraciones externas de correo, pagos y mapas.
+
+#### 5.2.4.1. Sprint Planning 4
+
+El Sprint 4 se planificó a partir de los comentarios de la AV2 recibidos el 25/11/2026. El equipo coordinó el trabajo de forma asíncrona mediante el grupo del equipo y GitHub, y repartió las observaciones del profesor entre los repositorios de la Landing Page, la Web Application, el RESTful Web Service y el informe.
+
+| Campo | Descripción |
+| :--- | :--- |
+| **Sprint #** | Sprint 4 |
+| **Sprint Planning Background** | |
+| Date | Del 2026-11-25 al 2026-11-30 |
+| Time | Coordinación asíncrona |
+| Location | Grupo del equipo DataFlux y repositorios de GitHub de la organización. |
+| Prepared By | Vargas Manchinelli, Deiby Juan |
+| Attendees (to planning meeting) | Cisneros Salas, Luis Angel / Viza Quispe, Marlon Packard / Manosalva Tovar, Miroslav Oscar / Montalvo Vásquez, Bruno Rodrigo / Vargas Manchinelli, Deiby Juan |
+| Sprint 3 Review Summary | En el Sprint 3 se construyó el RESTful Web Service con persistencia y se conectó con la Web Application. La revisión de la AV2 observó que la API no estaba desplegada ni contaba con Swagger público, que la Web Application desplegada seguía trabajando contra una API simulada, que el repositorio de la plataforma no tenía releases y que la Landing Page no tenía videos embebidos ni redes sociales. |
+| Sprint 3 Retrospective Summary | El equipo mantiene el trabajo por ramas, Pull Requests y commits atómicos con Conventional Commits. Como mejora, acuerda probar la Web Application contra el backend real antes de integrar, publicar la documentación de la API y repartir el trabajo para que cada integrante aporte en distintas partes del producto. |
+| **Sprint Goal & User Stories** | |
+| Sprint 4 Goal | **Nuestro enfoque está en** que las empresas de alquiler y las empresas constructoras completen en RentBuild todo el ciclo de un alquiler (solicitud, aprobación, entrega y devolución) y reciban un aviso en cada paso.<br><br>**Creemos que esto** reducirá las llamadas y confusiones sobre el estado de cada maquinaria y dará a las empresas de alquiler un control confiable de sus equipos.<br><br>**Esto se confirmará cuando** una empresa constructora solicite una maquinaria, la empresa de alquiler la apruebe, la entregue y la reciba de vuelta, y ambas vean el aviso correspondiente en su bandeja de notificaciones. |
+| Sprint 4 Velocity | 21 Story Points estimados comprometidos (US19, US22, TS11, TS15 y TS16). Las historias de notificaciones US36 a US42 y TS17 se trabajaron en el Sprint, pero no tienen estimación registrada en el Product Backlog. |
+| Sum of Story Points | 21 Story Points: US19 (3), US22 (5), TS11 (5), TS15 (3) y TS16 (5). |
+
 ## 5.3. Validation Interviews.
 ### 5.3.1. Diseño de Entrevistas.
 
