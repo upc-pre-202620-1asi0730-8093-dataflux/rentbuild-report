@@ -4775,6 +4775,35 @@ Registro de la devolución; el alquiler se completa:
 
 ![Web Application - Devolución registrada](./assets/md-images-chapter5/execution-evidence/sprint4-33-alquiler-devolucion-registrada.png)
 
+#### 5.2.4.6. Services Documentation Evidence for Sprint Review
+
+En el Sprint 4 el RESTful Web Service publica su contrato OpenAPI 3.1 también fuera del entorno de desarrollo. La documentación está disponible en tres rutas de la API: Swagger UI en `/swagger`, el documento OpenAPI en `/openapi/v1.json` y Scalar en `/scalar/v1`. Se puede ocultar con la variable `Documentation__Enabled=false`. El contrato completo reúne 41 rutas de los contextos IAM, Profiles, Inventory, Rentals, Maintenance, Subscriptions y Shared.
+
+![Swagger UI de RentBuild Platform](./assets/md-images-chapter5/execution-evidence/sprint4-34-swagger-ui.png)
+
+La siguiente tabla documenta los endpoints que intervienen en las funcionalidades del Sprint 4.
+
+| Endpoint | Método | Descripción | Respuestas principales |
+| :--- | :--- | :--- | :--- |
+| `/api/v1/rental-requests/{id}` | PUT | Decide una solicitud (`APPROVED` o `REJECTED`). Al aprobar, el backend verifica la disponibilidad, reserva la maquinaria y crea el alquiler confirmado. | 200, 400, 403, 404, 409 |
+| `/api/v1/deliveries` | POST | Registra la entrega de un alquiler confirmado dentro de su periodo; el alquiler pasa a activo y la maquinaria a alquilada. | 201, 400, 403, 409 |
+| `/api/v1/equipment-returns` | POST | Registra la devolución; el alquiler se completa y la maquinaria vuelve a estar disponible o pasa a mantenimiento si se indica. | 201, 400, 403, 409 |
+| `/api/v1/rentals/{id}` | GET | Consulta un alquiler con su estado actual después de cada operación. | 200, 404 |
+| `/api/v1/equipment/{id}/availability` | GET | Consulta si una maquinaria está disponible entre `startDate` y `endDate`. | 200, 400, 404 |
+| `/api/v1/{inbox}` | GET | Lista los avisos del usuario en la bandeja de un contexto (`iam-notifications`, `rental-notifications`, `maintenance-notifications`, entre otras). | 200, 401 |
+| `/api/v1/{inbox}/{id}/read` | PATCH | Marca un aviso como leído de forma idempotente. | 200, 404 |
+| `/api/v1/capabilities` | GET | Informa qué integraciones externas están activas (pagos, verificación de correo y mapas) sin exponer claves. | 200 |
+| `/api/v1/subscription-checkouts` | POST | Inicia un pago de prueba con Stripe para activar un plan. | 201, 400, 409 |
+| `/api/v1/subscription-checkouts/{reference}/confirm` | POST | Confirma el pago con el proveedor y activa la suscripción una sola vez. | 200, 404, 409 |
+| `/api/v1/authentication/verify-email` | POST | Verifica el correo con un token de un solo uso. | 200, 400 |
+| `/api/v1/rentals/{rentalId}/locations` | GET | Busca una dirección de referencia para la entrega o devolución, solo para participantes del alquiler. | 200, 403, 404 |
+
+Ejemplo del contrato de `POST /api/v1/deliveries` en Swagger UI:
+
+![Swagger UI - Registrar entrega](./assets/md-images-chapter5/execution-evidence/sprint4-35-swagger-deliveries.png)
+
+Las capturas corresponden a la API ejecutada en local. Una vez desplegada en Render, la misma documentación quedará disponible en `https://<servicio>.onrender.com/swagger`.
+
 ## 5.3. Validation Interviews.
 ### 5.3.1. Diseño de Entrevistas.
 
