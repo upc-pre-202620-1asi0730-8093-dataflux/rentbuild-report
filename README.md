@@ -4801,7 +4801,7 @@ Ejemplo del contrato de `POST /api/v1/deliveries` en Swagger UI:
 
 ![Swagger UI - Registrar entrega](./assets/md-images-chapter5/execution-evidence/sprint4-35-swagger-deliveries.png)
 
-Las capturas corresponden a la API ejecutada en local. Una vez desplegada en Render, la misma documentación quedará disponible en `https://<servicio>.onrender.com/swagger`.
+Las capturas corresponden a la API ejecutada en local. La API desplegada en Render publicará la misma documentación en `https://rentbuild-platform.onrender.com/swagger` cuando se integre el Pull Request #9 de `rentbuild-platform`.
 
 #### 5.2.4.7. Software Deployment Evidence for Sprint Review
 
@@ -4810,8 +4810,8 @@ La siguiente tabla resume el estado de despliegue de los productos digitales de 
 | Producto | URL | Plataforma | Estado |
 | :--- | :--- | :--- | :--- |
 | Landing Page | https://dataflux-landing-page.vercel.app/ | Vercel | Desplegada. Sus botones abren la Web Application. |
-| Web Application | https://dataflux-webapp.vercel.app/ | Vercel | Desplegada. Mientras la API no esté publicada, consume la API de demostración. |
-| RESTful Web Service | Pendiente de publicación en Render | Render (Docker) | Configuración lista en el Pull Request #9 de `rentbuild-platform`. |
+| Web Application | https://dataflux-webapp-eight.vercel.app/ | Vercel | Desplegada y conectada al RESTful Web Service de Render. Incluye el ciclo de alquiler integrado del Sprint (PR #25 y #26). |
+| RESTful Web Service | https://rentbuild-platform.onrender.com/api/v1 | Render (Docker) | Desplegado. `/health` responde `{"status":"ok","application":"RentBuild.Platform"}`. |
 
 **Landing Page desplegada**
 
@@ -4821,17 +4821,17 @@ La siguiente tabla resume el estado de despliegue de los productos digitales de 
 
 ![Web Application desplegada](./assets/md-images-chapter5/execution-evidence/sprint4-37-webapp-desplegada.png)
 
-**Preparación del despliegue del RESTful Web Service**
+**Despliegue del RESTful Web Service**
 
-El repositorio `rentbuild-platform` incorpora el archivo `render.yaml`, que define la API como un servicio web de Render construido con el `Dockerfile` multietapa existente. El despliegue sigue estos pasos:
+El RESTful Web Service se desplegó en Render como servicio Docker, construido con el `Dockerfile` multietapa del repositorio `rentbuild-platform`. La Web Application de Vercel se configuró con `VITE_API_BASE_URL=https://rentbuild-platform.onrender.com/api/v1` y `VITE_USE_FAKE_API=false` para consumir esa API.
 
-1. En Render, crear un *Blueprint* y seleccionar el repositorio `rentbuild-platform`.
-2. Render construye la imagen Docker, genera la clave `Jwt__Key` y configura `ASPNETCORE_ENVIRONMENT=Production`.
-3. La API expone `/health` para el chequeo de salud y la documentación en `/swagger`.
-4. La base de datos SQLite se crea al iniciar; para datos persistentes se configuran `Database__Provider=MySql` y `ConnectionStrings__DefaultConnection` con una base MySQL en la nube.
-5. En Vercel, la Web Application se configura con `VITE_API_BASE_URL=https://<servicio>.onrender.com/api/v1` y `VITE_USE_FAKE_API=false`, y se vuelve a desplegar.
+Verificación del 30/11/2026:
 
-Con la API publicada, la Web Application desplegada ejecutará el mismo ciclo completo de alquiler documentado en 5.2.4.5, y el repositorio `rentbuild-platform` publicará su primera release (`v1.0.0`).
+1. `GET https://rentbuild-platform.onrender.com/health` responde HTTP 200.
+2. Desde la Web Application desplegada se registraron cuentas de prueba para ambos segmentos, y el mensaje de credenciales inválidas se muestra traducido.
+3. En producción está activa la verificación de correo, por lo que una cuenta nueva debe confirmar su correo antes de iniciar sesión.
+
+El archivo `render.yaml` del Pull Request #9 deja esta configuración como un Blueprint reproducible. Quedan pendientes al cierre del Sprint integrar ese Pull Request para publicar Swagger UI en la API desplegada y publicar la primera release de `rentbuild-platform` (`v1.0.0`).
 
 #### 5.2.4.8. Team Collaboration Insights during Sprint
 
