@@ -3772,15 +3772,15 @@ El propósito central de este Sprint es completar el flujo principal de alquiler
 | US16 | Seleccionar plan | T2-32 | Aplicar acceso según plan | Reflejar en la Web App las condiciones del plan seleccionado. | 5 | Montalvo Vasquez, Bruno Rodrigo | Done |
 | US17 | Gestionar suscripción | T2-33 | Mostrar suscripción actual | Presentar al usuario la información de su plan vigente. | 4 | Manosalva Tovar, Miroslav Oscar | Done |
 | US17 | Gestionar suscripción | T2-34 | Incorporar gestión del plan | Permitir realizar las acciones de administración disponibles para la suscripción. | 5 | Luis Angel | Done |
-| US27 | Consultar información de MaquiGest | T2-53 | Presentar información del producto | Mostrar qué es MaquiGest y a quién está dirigido en el Landing Page. | 3 | Montalvo Vasquez, Bruno Rodrigo | Done |
-| US27 | Consultar información de MaquiGest | T2-54 | Presentar información del equipo | Mostrar la información institucional correspondiente a CleanCode. | 3 | Vargas, Deiby | Done |
+| US27 | Consultar información de RentBuild | T2-53 | Presentar información del producto | Mostrar qué es RentBuild y a quién está dirigido en el Landing Page. | 3 | Montalvo Vasquez, Bruno Rodrigo | Done |
+| US27 | Consultar información de RentBuild | T2-54 | Presentar información del equipo | Mostrar la información institucional correspondiente a DataFlux. | 3 | Vargas, Deiby | Done |
 | US28 | Solicitar demostración | T2-55 | Construir formulario de demostración | Permitir que un visitante ingrese su solicitud desde el Landing Page. | 4 | Viza, Marlon | Done |
 | US28 | Solicitar demostración | T2-56 | Validar solicitud de demostración | Revisar los campos del formulario y mostrar su resultado al visitante. | 3 | Luis Angel | Done |
-| US29 | Contactar con MaquiGest | T2-57 | Construir formulario de contacto | Permitir que el visitante redacte y envíe su consulta. | 4 | Montalvo Vasquez, Bruno Rodrigo | Done |
-| US29 | Contactar con MaquiGest | T2-58 | Mostrar confirmación de contacto | Informar al visitante si su consulta fue registrada. | 2 | Manosalva Tovar, Miroslav Oscar | Done |
-| US30 | Visualizar propuesta de valor | T2-59 | Presentar propuesta principal | Mostrar el mensaje principal de MaquiGest en la vista inicial. | 3 | Vargas, Deiby | Done |
+| US29 | Contactar con RentBuild | T2-57 | Construir formulario de contacto | Permitir que el visitante redacte y envíe su consulta. | 4 | Montalvo Vasquez, Bruno Rodrigo | Done |
+| US29 | Contactar con RentBuild | T2-58 | Mostrar confirmación de contacto | Informar al visitante si su consulta fue registrada. | 2 | Manosalva Tovar, Miroslav Oscar | Done |
+| US30 | Visualizar propuesta de valor | T2-59 | Presentar propuesta principal | Mostrar el mensaje principal de RentBuild en la vista inicial. | 3 | Vargas, Deiby | Done |
 | US30 | Visualizar propuesta de valor | T2-60 | Incorporar llamada a la acción | Dar al visitante una opción visible para continuar desde la vista inicial. | 2 | Viza, Marlon | Done |
-| US31 | Explorar funcionalidades principales | T2-61 | Presentar funcionalidades | Mostrar las capacidades principales de MaquiGest en el Landing Page. | 4 | Luis Angel | Done |
+| US31 | Explorar funcionalidades principales | T2-61 | Presentar funcionalidades | Mostrar las capacidades principales de RentBuild en el Landing Page. | 4 | Luis Angel | Done |
 | US31 | Explorar funcionalidades principales | T2-62 | Presentar beneficios | Explicar los beneficios vinculados con esas funcionalidades. | 3 | Montalvo Vasquez, Bruno Rodrigo | Done |
 | US32 | Identificar la solución para mi empresa | T2-63 | Presentar segmento de alquiler | Explicar la propuesta para empresas que alquilan maquinaria. | 3 | Manosalva Tovar, Miroslav Oscar | Done |
 | US32 | Identificar la solución para mi empresa | T2-64 | Presentar segmento constructor | Explicar la propuesta para empresas que necesitan alquilar maquinaria. | 3 | Vargas, Deiby | Done |
@@ -3885,10 +3885,10 @@ Plan y suscripción, con la comparación de los tres planes disponibles:
 
 Dado que el alcance del Sprint 2 se centró en la primera versión del Frontend de la Web Application, no se implementaron Web Services propios en este sprint. La Web Application consume una fake API con datos de prueba, por lo que aún no se cuenta con endpoints documentados con OpenAPI. La documentación del RESTful API se incorporará a partir del Sprint 3.
 
-| EndPoint                                    | Funciones |
-|:--------------------------------------------| :--- |
-| `https://dataflux-landing-page.vercel.app/` | Desplegar la Landing Page informativa del producto. |
-| `https://dataflux-webapp.vercel.app/`       | Desplegar el Frontend de la aplicación web para interacción del usuario. |
+| EndPoint                                          | Funciones |
+|:--------------------------------------------------| :--- |
+| `https://dataflux-landing-page.vercel.app/`       | Desplegar la Landing Page informativa del producto. |
+| `https://dataflux-webapp-eight.vercel.app/`       | Desplegar el Frontend de la aplicación web para interacción del usuario. |
 
 #### 5.2.2.7. Software Deployment Evidence for Sprint Review
 
@@ -3910,7 +3910,7 @@ Para publicar la Web Application se realizaron los siguientes pasos:
 ![paso-3-confirmacion.png](assets/sprint2-deployment/vercel/paso-3-confirmacion.png)
 ![paso-4-produccion.png](assets/sprint2-deployment/vercel/paso-4-produccion.png)
 
-**URL pública de la Web Application:** https://rentbuild-webapp.vercel.app/
+**URL pública de la Web Application:** https://dataflux-webapp-eight.vercel.app/
 
 **Despliegue de la Fake API en Render**
 
@@ -3937,6 +3937,7 @@ El procedimiento realizado fue el siguiente:
 **URL pública de la Landing Page:** https://dataflux-landing-page.vercel.app/
 
 De esta manera, se logró disponer de la Web Application y de la Fake API en entornos públicos, permitiendo realizar las pruebas de integración y demostrar los avances desarrollados durante el Sprint 2.
+
 #### 5.2.2.8. Team Collaboration Insights during Sprint
 
 Durante el Sprint 2, el equipo Dataflux trabajó colaborativamente en la estructura, desarrollo, integración y despliegue de la primera versión funcional de la Web Application de RentBuild. Esta iteración permitió continuar el trabajo realizado durante el Sprint 1, pasando de la presentación de la propuesta de valor mediante el Landing Page hacia una primera experiencia funcional dentro de la plataforma.
@@ -4000,13 +4001,11 @@ Asimismo, la actividad registrada es consistente con la Leadership-and-Collabora
 
 El Sprint 3 representa la transición de RentBuild desde una Web Application respaldada por una API simulada hacia una solución distribuida que incorpora un RESTful Web Service desarrollado con Java, Spring Boot, Spring Data JPA y MySQL.
 
-
-
 #### 5.2.3.1. Sprint Planning 3
 
-El Sprint 3 de RentBuild estuvo orientado a la consolidación funcional de la plataforma mediante el desarrollo de un RESTful Web Service propio, su integración con la Web Application implementada en Angular y la incorporación de persistencia de datos mediante MySQL. Durante la planificación, el equipo DataFlux priorizó la sustitución de la Fake API utilizada en el Sprint 2 por servicios reales desarrollados con Java y Spring Boot, organizados siguiendo principios de Domain-Driven Design (DDD), arquitectura por capas y Command Query Responsibility Segregation (CQRS).
+El Sprint 3 de RentBuild estuvo orientado a la consolidación funcional de la plataforma mediante el desarrollo de Web Services propios bajo el estilo arquitectónico RESTful API, su integración con la Frontend Web Application implementada en Vue Framework (utilizando HTML5, CSS3, JavaScript y PrimeVue bajo el lenguaje de diseño Material Design) y la incorporación de persistencia de datos relacional mediante MySQL Server / PostgreSQL. Durante la planificación, el equipo DataFlux priorizó la sustitución de la Fake API utilizada en el Sprint 2 por servicios reales desarrollados con ASP.NET Core Framework y Entity Framework Core, utilizando C# como lenguaje de programación, organizados siguiendo principios de Domain-Driven Design (DDD), arquitectura por capas y Command Query Responsibility Segregation (CQRS).
 
-Asimismo, se consideraron la implementación de los principales procesos de negocio, la documentación de los endpoints mediante OpenAPI y Swagger UI, la ejecución de pruebas y la preparación de los entornos de despliegue correspondientes a la entrega AV2. La planificación y coordinación general del Sprint estuvieron lideradas por Delgado Perez, James Caleb, quien organizó el seguimiento de los avances técnicos, la integración de los componentes y las actividades necesarias para consolidar los entregables del proyecto.
+Asimismo, se consideraron la implementación de los principales procesos de negocio, la documentación de los endpoints mediante OpenAPI Specification vía Swagger, la ejecución de pruebas y la preparación de los entornos de despliegue correspondientes a la entrega AV2. La planificación y coordinación general del Sprint estuvieron lideradas por Montalvo Vásquez, Bruno Rodrigo y Manosalva Tovar, Miroslav Oscar (junto al equipo conformado por Cisneros Salas, Luis Angel; Viza Quispe, Marlon Packard y Vargas Manchinelli, Deiby Juan), quienes organizaron el seguimiento de los avances técnicos, la integración de los componentes y las actividades necesarias para consolidar los entregables del proyecto.
 
 A continuación, se presenta la tabla resumen del Sprint Planning 3:
 
@@ -4017,46 +4016,46 @@ A continuación, se presenta la tabla resumen del Sprint Planning 3:
 | Date | 2026-11-04 |
 | Time | 05:00 PM |
 | Location | Reunión virtual mediante Discord. |
-| Prepared By | Delgado Perez, James Caleb |
-| Attendees (to planning meeting) | Delgado Perez, James Caleb / Montalvo Vasquez, Bruno Rodrigo / Manosalva Tovar, Miroslav Oscar / Paredes Chavez, Carlos Augusto |
-| Sprint 2 Review Summary | Durante el Sprint 2 se desarrolló y desplegó la primera versión funcional de la Web Application de RentBuild utilizando Angular. Esta versión incorporó interfaces para autenticación, administración de perfiles empresariales, gestión de inventario, solicitudes de alquiler, entregas, devoluciones, mantenimiento y suscripciones. Para representar los principales recorridos funcionales se utilizó una Fake API implementada con JSON Server y desplegada en Render. Asimismo, se estableció la navegación entre la Landing Page y la Web Application, publicadas en Netlify y Vercel, respectivamente. Como resultado, el equipo consolidó una primera experiencia funcional que permitió establecer las bases para la integración con servicios RESTful propios durante el Sprint 3. |
-| Sprint 2 Retrospective Summary | El equipo identificó como principales fortalezas el desarrollo progresivo de las funcionalidades de la Web Application, la organización colaborativa mediante Git y GitHub y la disponibilidad de versiones desplegadas de los productos digitales. Como oportunidades de mejora, se reconoció la necesidad de sustituir la API simulada por un backend real, incorporar persistencia mediante MySQL, reforzar la seguridad y autorización de los servicios, mejorar la correspondencia entre los artefactos arquitectónicos y la implementación, y fortalecer las pruebas de integración. Asimismo, se identificó la importancia de mantener actualizadas las evidencias técnicas y la documentación de los servicios para facilitar su revisión durante la siguiente entrega. |
+| Prepared By | Montalvo Vásquez, Bruno Rodrigo |
+| Attendees (to planning meeting) | Montalvo Vásquez, Bruno Rodrigo / Manosalva Tovar, Miroslav Oscar / Cisneros Salas, Luis Angel / Viza Quispe, Marlon Packard / Vargas Manchinelli, Deiby Juan |
+| Sprint 2 Review Summary | Durante el Sprint 2 se desarrolló y desplegó la primera versión funcional de la Web Application de RentBuild utilizando Vue Framework (con HTML5, CSS3, JavaScript y PrimeVue bajo el lenguaje de diseño Material Design). Esta versión incorporó interfaces para autenticación, administración de perfiles empresariales, gestión de inventario, solicitudes de alquiler, entregas, devoluciones, mantenimiento y suscripciones. Para representar los principales recorridos funcionales se utilizó una Fake API implementada con JSON Server y desplegada en Render. Asimismo, se estableció la navegación entre la Landing Page y la Web Application, publicadas en Vercel. Como resultado, el equipo consolidó una primera experiencia funcional que permitió establecer las bases para la integración con servicios RESTful propios durante el Sprint 3. |
+| Sprint 2 Retrospective Summary | El equipo identificó como principales fortalezas el desarrollo progresivo de las funcionalidades de la Web Application, la organización colaborativa mediante Git y GitHub y la disponibilidad de versiones desplegadas de los productos digitales. Como oportunidades de mejora, se reconoció la necesidad de sustituir la API simulada por un backend real, incorporar persistencia relacional mediante MySQL Server / PostgreSQL, reforzar la seguridad y autorización de los servicios, mejorar la correspondencia entre los artefactos arquitectónicos y la implementación, y fortalecer las pruebas de integración. Asimismo, se identificó la importancia de mantener actualizadas las evidencias técnicas y la documentación de los servicios para facilitar su revisión durante la siguiente entrega. |
 | **Sprint Goal & User Stories** | |
-| Sprint 3 Goal | **Nuestro enfoque está en** permitir que las empresas constructoras y las empresas de alquiler de maquinaria utilicen los principales procesos de RentBuild mediante una Web Application integrada con servicios RESTful propios y persistencia real de información.<br><br>**Creemos que esto proporcionará** una experiencia más confiable y funcional para ambos segmentos objetivo, al permitir consultar maquinaria, gestionar solicitudes de alquiler y acceder a información actualizada de sus operaciones mediante una plataforma integrada, sin depender de una API simulada.<br><br>**Esto se confirmará cuando** una empresa constructora pueda registrarse, autenticarse, consultar maquinaria disponible y registrar una solicitud de alquiler desde la Web Application; una empresa de alquiler pueda consultar y gestionar las solicitudes correspondientes; y los servicios REST utilizados estén disponibles mediante el backend desarrollado con Spring Boot y documentados a través de OpenAPI y Swagger UI. |
+| Sprint 3 Goal | **Nuestro enfoque está en** permitir que las empresas constructoras y las empresas de alquiler de maquinaria gestionen sus principales operaciones comerciales desde RentBuild, facilitando la consulta de maquinaria, la administración de solicitudes de alquiler y el seguimiento de los servicios contratados.<br><br>**Creemos que esto proporcionará** una experiencia más eficiente para ambos segmentos de clientes, al mejorar la coordinación entre las empresas constructoras y las empresas de alquiler, centralizar la información de sus operaciones y facilitar la administración de sus actividades comerciales.<br><br>**Esto se confirmará cuando** una empresa constructora pueda consultar maquinaria disponible y solicitar su alquiler, mientras que una empresa de alquiler pueda administrar las solicitudes recibidas, gestionar las reservas, registrar entregas y devoluciones y supervisar el mantenimiento de sus equipos, manteniendo la información de sus operaciones disponible y actualizada dentro de RentBuild. |
 | Sprint 3 Velocity | 86 Story Points completados en `develop` al corte documentado del Sprint 3, con 8 Story Points en progreso. Esta cifra representa el avance observado; la capacidad estimada inicialmente para el Sprint no consta por separado en el registro disponible. |
 | Sum of Story Points | 94 Story Points registrados para el Sprint 3. |
 
 #### 5.2.3.2. Aspect Leaders and Collaborators
 
-Durante el Sprint 3, el equipo DataFlux organizó sus responsabilidades considerando los principales aspectos funcionales y técnicos necesarios para consolidar RentBuild. Estas actividades comprendieron el desarrollo del backend mediante Spring Boot, la integración de la Web Application desarrollada en Angular, la planificación y actualización del Sprint Backlog, las entrevistas de validación, la revisión de los artefactos arquitectónicos y de base de datos, la documentación técnica y el despliegue de la plataforma.
+Durante el Sprint 3, el equipo DataFlux organizó sus responsabilidades considerando los principales aspectos funcionales y técnicos necesarios para consolidar RentBuild. Estas actividades comprendieron el desarrollo de los Web Services bajo el estilo arquitectónico RESTful API mediante ASP.NET Core Framework con Entity Framework Core (C#), la integración de la Frontend Web Application desarrollada en Vue Framework (utilizando HTML5, CSS3, JavaScript y PrimeVue bajo Material Design), la planificación y actualización del Sprint Backlog, las entrevistas de validación, la revisión de los artefactos arquitectónicos y de base de datos, la documentación técnica (incluyendo OpenAPI Specification vía Swagger) y el despliegue de la plataforma.
 
-El liderazgo general y la coordinación del Sprint estuvieron a cargo de Delgado Perez, James Caleb, quien asumió la organización de las actividades de desarrollo, integración, documentación y despliegue, así como el seguimiento de los entregables correspondientes a la AV2. Los demás integrantes participaron en la implementación de funcionalidades y asumieron responsabilidades específicas según las actividades asignadas.
+El liderazgo general y la coordinación del Sprint estuvieron a cargo de Montalvo Vásquez, Bruno Rodrigo y Cisneros Salas, Luis Angel, quienes asumieron la organización de las actividades de desarrollo, integración, documentación y despliegue, así como el seguimiento de los entregables correspondientes a la AV2. Los demás integrantes (Manosalva Tovar, Miroslav Oscar; Viza Quispe, Marlon Packard y Vargas Manchinelli, Deiby Juan) participaron activamente en la implementación de funcionalidades y asumieron responsabilidades específicas según las actividades asignadas.
 
 La distribución de responsabilidades se representa mediante una Leadership-and-Collaboration Matrix (LACX), en la cual la letra **L** identifica al integrante responsable principal de cada aspecto (Leader), mientras que la letra **C** identifica a los integrantes que participaron como colaboradores (Collaborators). Esta matriz permite visualizar la distribución de responsabilidades y mantener una coordinación efectiva durante el desarrollo del Sprint.
 
 Los aspectos considerados fueron el desarrollo de servicios RESTful, la integración de la Web Application, las entrevistas de validación, la planificación del Sprint Backlog, la documentación técnica, el diseño de base de datos y el despliegue de la solución.
 
 | Team Member (Last Name, First Name) | GitHub Username | Backend REST Services | Web Application Integration | Validation Interview | Sprint Backlog | Documentation | Database Design | Deployment |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| Delgado Perez, James Caleb | JAmsy06 | **L** | **L** | C | C | **L** | C | **L** |
-| Montalvo Vasquez, Bruno Rodrigo | TartaroZ | C | C | **L** | **L** | C | C | C |
-| Manosalva Tovar, Miroslav Oscar | Miroa123 | C | C | C | C | C | C | C |
-| Paredes Chavez, Carlos Augusto | CarlossUPC | C | C | C | C | C | **L** | C |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |:---------------:|:----------:|
+| Montalvo Vásquez, Bruno Rodrigo | TartaroZ | C | **L** | **L** | **L** | **L** |        C        |   **L**    |
+| Cisneros Salas, Luis Angel | LuisAngelCS | **L** | **L** | C | C | C |        C        |   **L**    |
+| Viza Quispe, Marlon Packard | MarlonViza | C | C | C | C | C |      **L**      |     C      |
+| Manosalva Tovar, Miroslav Oscar | Miroa123 | C | C | C | C | C |        C        |     C      |
+| Vargas Manchinelli, Deiby Juan | DeibyVargas | C | C | C | C | C |        C        |     C      |
 
-En el desarrollo del backend, el equipo colaboró en la implementación de los servicios correspondientes a los Bounded Contexts IAM, Profiles, Inventory, Rentals, Maintenance y Subscriptions, junto con las capacidades transversales de Shared. James asumió la coordinación técnica general de estas actividades, participando en la integración de los componentes y en la preparación de la plataforma para su funcionamiento junto con la Web Application.
+En el desarrollo del backend, el equipo colaboró en la implementación de los servicios correspondientes a los Bounded Contexts IAM, Profiles, Inventory, Rentals, Maintenance y Subscriptions, junto con las capacidades transversales de Shared. Luis Angel asumió la coordinación técnica general del desarrollo backend en ASP.NET Core y Entity Framework Core, participando en la integración de los componentes y en la preparación de la plataforma para su funcionamiento junto con la Web Application en Vue.
 
-Bruno contribuyó al desarrollo e integración del backend y asumió responsabilidades principales relacionadas con las entrevistas de validación, las evaluaciones heurísticas y la actualización de los artefactos de planificación, incluyendo las User Stories y el Product Backlog del Sprint 2. Asimismo, participó en la preparación de las evidencias de ejecución correspondientes al Sprint 3 y en las correcciones del Event Storming.
-
+Bruno y Luis Angel contribuyeron conjuntamente al desarrollo e integración entre el backend y la Web Application; además, Bruno asumió responsabilidades principales relacionadas con las entrevistas de validación, las evaluaciones heurísticas y la actualización de los artefactos de planificación, incluyendo las User Stories y el Product Backlog del Sprint 2. Asimismo, participó en la preparación de las evidencias de ejecución correspondientes al Sprint 3 y en las correcciones del Event Storming.
 
 Miroslav participó en la implementación de funcionalidades del backend relacionadas con la gestión de maquinaria, las reglas de negocio, la disponibilidad y los servicios RESTful. También contribuyó a la revisión del Design-Level Event Storming y al análisis de las entrevistas de validación considerando criterios de usabilidad, arquitectura de información e Inclusive Design.
 
-Carlos participó en el desarrollo del backend y asumió responsabilidades principales relacionadas con la corrección y actualización de los diagramas C4, los diagramas de clases, la representación de los componentes del backend y el diseño de base de datos. Estas actividades permitieron mejorar la coherencia entre los artefactos arquitectónicos, la estructura de persistencia y la implementación técnica de RentBuild.
+Marlon participó en el desarrollo del backend y asumió responsabilidades principales relacionadas con la corrección y actualización de los diagramas C4, los diagramas de clases, la representación de los componentes del backend y el diseño de base de datos relacional. Estas actividades permitieron mejorar la coherencia entre los artefactos arquitectónicos, la estructura de persistencia y la implementación técnica de RentBuild.
 
-Adicionalmente, James lideró la documentación de los apartados del Sprint 3, incluyendo Sprint Backlog 3, Development Evidence for Sprint Review, Services Documentation Evidence for Sprint Review y Software Deployment Evidence for Sprint Review. También coordinó las actividades de integración y despliegue del backend en Northflank, la Web Application en Vercel y la Landing Page en Netlify, así como la preparación del video About the Product y la presentación About the Team.
+Deiby colaboró en el desarrollo e implementación de módulos clave del backend en ASP.NET Core, apoyando en la construcción de endpoints RESTful, validaciones de dominio, lógica de negocio y pruebas funcionales de los servicios para asegurar su correcta integración con la base de datos.
 
-Esta organización permitió distribuir las responsabilidades entre los cuatro integrantes, mantener una coordinación técnica centralizada y promover la colaboración durante las actividades de desarrollo, validación, documentación y despliegue. Como resultado, el equipo avanzó en la consolidación de RentBuild como una plataforma web integrada con servicios RESTful propios y una base de datos MySQL.
+Adicionalmente, Bruno lideró la documentación de los apartados del Sprint 3, incluyendo Sprint Backlog 3, Development Evidence for Sprint Review, Services Documentation Evidence for Sprint Review y Software Deployment Evidence for Sprint Review. También coordinó las actividades de integración y despliegue del backend en Northflank, la Web Application en Vercel y la Landing Page en Vercel / Netlify, así como la preparación del video About the Product y la presentación About the Team.
 
-
+Esta organización permitió distribuir las responsabilidades entre los integrantes, mantener una coordinación técnica centralizada y promover la colaboración durante las actividades de desarrollo, validación, documentación y despliegue. Como resultado, el equipo avanzó en la consolidación de RentBuild como una plataforma web integrada con servicios RESTful propios y una base de datos relacional (MySQL Server / PostgreSQL).
 
 ### 5.2.3.3. Sprint Backlog 3
 
