@@ -4834,6 +4834,33 @@ El repositorio `rentbuild-platform` incorpora el archivo `render.yaml`, que defi
 
 Con la API publicada, la Web Application desplegada ejecutará el mismo ciclo completo de alquiler documentado en 5.2.4.5, y el repositorio `rentbuild-platform` publicará su primera release (`v1.0.0`).
 
+#### 5.2.4.8. Team Collaboration Insights during Sprint
+
+Durante el Sprint 4 el equipo trabajó con ramas por funcionalidad y Pull Requests hacia `develop`, con commits atómicos según Conventional Commits y sin coautores. La siguiente tabla resume los commits del Sprint por repositorio y por integrante, incluidas las ramas en revisión.
+
+| Repositorio | Integrante | Commits del Sprint 4 | Rama o Pull Request |
+| :--- | :--- | :---: | :--- |
+| rentbuild-website | Viza Quispe, Marlon Packard | 1 | `develop` |
+| rentbuild-webapp | Viza Quispe, Marlon Packard | 2 | `develop`, integrado en `main` con el PR #24 |
+| rentbuild-webapp | Vargas Manchinelli, Deiby Juan | 8 | PR #25 y PR #26 |
+| rentbuild-platform | Viza Quispe, Marlon Packard | 2 | `develop`, integrado en `main` con el PR #8 |
+| rentbuild-platform | Vargas Manchinelli, Deiby Juan | 4 | PR #9 |
+| rentbuild-report | Montalvo Vásquez, Bruno Rodrigo | 6 | `feature/sprint-4` (PR #62 y #63) |
+| rentbuild-report | Cisneros Salas, Luis Angel | 24 | `feature/sprint-4-v2` |
+| rentbuild-report | Vargas Manchinelli, Deiby Juan | 10 | `feature/sprint-4-review` |
+
+Bruno Montalvo integró los cambios del Sprint en la rama `main` de la Web Application y del RESTful Web Service mediante los PR #24 y #8.
+
+Las siguientes capturas muestran la vista *Insights → Contributors* de cada repositorio al 30/11/2026. Esta vista solo cuenta los commits integrados en `main`; los commits de los Pull Requests abiertos se sumarán al integrarse.
+
+![Contributors - Landing Page](./assets/md-images-chapter5/sprint4-contributors-website.png)
+
+![Contributors - Web Application](./assets/md-images-chapter5/sprint4-contributors-webapp.png)
+
+![Contributors - RESTful Web Service](./assets/md-images-chapter5/sprint4-contributors-platform.png)
+
+![Contributors - Report](./assets/md-images-chapter5/sprint4-contributors-report.png)
+
 ## 5.3. Validation Interviews.
 ### 5.3.1. Diseño de Entrevistas.
 
