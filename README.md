@@ -4465,7 +4465,7 @@ Las 23 tareas planificadas para el Sprint 4 se encuentran en estado Done, ya que
 
 La estimación total de las tareas es de 164 horas. Con este Sprint se cierran las Technical Stories TS11 y TS16, que permanecían en To-Do al finalizar el Sprint 3, y se incorpora TS17 para el pago de suscripciones.
 
-Las integraciones de SendGrid, Stripe y Google Maps se encuentran desactivadas por defecto y se habilitan mediante variables de entorno del backend, de modo que el entorno local funciona sin credenciales externas. Stripe se utiliza únicamente en modo de prueba.
+Las integraciones de correo (SendGrid o SMTP), Stripe y Google Maps se encuentran desactivadas por defecto y se habilitan mediante variables de entorno del backend, de modo que el entorno local funciona sin credenciales externas. En el despliegue de producción las tres integraciones están habilitadas. Stripe se utiliza únicamente en modo de prueba.
 
 #### 5.2.4.4. Development Evidence for Sprint Review
 
@@ -4720,6 +4720,14 @@ Invoke-RestMethod http://127.0.0.1:5080/health
 
 Para la versión de producción, el backend se desplegó en Render como Web Service a partir del mismo `Dockerfile`, desde la rama `main` del repositorio `rentbuild-platform`. El servicio usa la instancia gratuita, con health check en `/health` y base de datos SQLite dentro del contenedor (`Database__Provider=Sqlite`, `Database__InitializeSchema=true`). La clave JWT se generó como secreto en Render y los orígenes permitidos por CORS se configuraron con las URLs de la Web Application. Al iniciar, el backend crea el esquema y siembra las categorías de equipos y los planes de suscripción. En la instancia gratuita la base de datos no persiste entre despliegues o reinicios del servicio.
 
+En producción se habilitaron las tres integraciones externas mediante variables de entorno de Render, sin incluir credenciales en el repositorio:
+
+- **Correo transaccional y verificación de correo:** el backend envía los correos mediante SMTP a través de Brevo (`smtp-relay.brevo.com`, puerto 2525), con un remitente verificado. La verificación de correo está activa (`Verification__Required=true`): cada cuenta nueva recibe un enlace de un solo uso y debe confirmarlo antes de iniciar sesión. Los correos de recuperación de contraseña y del ciclo de alquiler utilizan el mismo canal.
+- **Pagos con Stripe:** el checkout opera en modo de prueba con una clave secreta `sk_test_`. El webhook de Stripe apunta a `https://rentbuild-platform.onrender.com/api/v1/subscription-checkouts/webhook` y escucha los eventos `checkout.session.completed`, `checkout.session.expired` y `checkout.session.async_payment_succeeded`.
+- **Búsqueda geográfica:** el backend consulta la Geocoding API de Google con una clave de servidor restringida a ese servicio.
+
+El endpoint `GET /api/v1/capabilities` del API desplegado responde `verificationRequired`, `stripeEnabled` y `mapsEnabled` en `true`.
+
 **Backend — Production:** https://rentbuild-platform.onrender.com/api/v1
 
 ![Servicio rentbuild-platform desplegado en Render](assets/images/sprint-4/fig11-render-backend.jpg)
@@ -4787,7 +4795,7 @@ La actividad de commits del Sprint 4 se concentró en dos momentos. El 14 y 15 d
 
 El Sprint 4 cerró el ciclo de desarrollo de RentBuild. Los tres productos digitales cuentan con su versión final en la rama `main` de los repositorios de la organización, y se completaron las historias que permanecían pendientes: la bandeja unificada de notificaciones de los seis Bounded Contexts, el envío de correos transaccionales, la verificación de correo, el restablecimiento de contraseña, el pago de suscripciones en modo de prueba con Stripe y la búsqueda geográfica para alquileres activos.
 
-Como aspectos a mejorar, el equipo identificó la necesidad de publicar el backend en un entorno accesible de forma pública, conservar las pruebas automatizadas en la rama principal y distribuir los cambios de integración en commits más pequeños para facilitar su revisión.
+Como aspectos a mejorar, el equipo identificó la necesidad de conservar las pruebas automatizadas en la rama principal y distribuir los cambios de integración en commits más pequeños para facilitar su revisión.
 
 ## 5.3. Validation Interviews.
 ### 5.3.1. Diseño de Entrevistas.
