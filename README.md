@@ -3973,7 +3973,7 @@ Las siguientes evidencias muestran las estadísticas individuales registradas po
 
 Las estadísticas permiten observar la participación de los cinco integrantes durante el desarrollo del Sprint 2. Las contribuciones estuvieron relacionadas con diferentes aspectos de la Web Application, incluyendo la configuración y estructura inicial del proyecto, routing y navegación, presentación de los procesos de autenticación y registro, manejo de sesiones y cierre de sesión, dashboards según el tipo de empresa, integración con el Landing Page, pruebas y actividades de despliegue.
 
-La distribución de responsabilidades se realizó de acuerdo con los aspectos definidos para el Sprint 2. James Caleb Delgado Perez participó como líder de Web App Setup & Routing; Bruno Rodrigo Montalvo Vasquez como líder de IAM Presentation; Miroslav Oscar Manosalva Tovar como líder de Session Management & Logout; Joaquín Leonardo Daga Chávez como líder de Role-Based Dashboard Access; y Carlos Augusto Paredes Chavez como líder de Landing Page to Web App Integration. Todos los integrantes participaron adicionalmente como colaboradores en los demás aspectos y en las actividades de Testing & QA.
+La distribución de responsabilidades se realizó de acuerdo con los aspectos definidos para el Sprint 2 en 5.2.2.2. Luis Angel Cisneros Salas lideró las solicitudes y la disponibilidad de alquiler; Miroslav Oscar Manosalva Tovar lideró la gestión de solicitudes y perfil, y el despliegue y las correcciones de la Landing Page; y Marlon Packard Viza Quispe lideró los planes y suscripciones. Bruno Rodrigo Montalvo Vásquez y Deiby Juan Vargas Manchinelli participaron como colaboradores en todos los aspectos.
 
 ##### Commit Activity
 
