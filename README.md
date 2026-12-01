@@ -4696,15 +4696,21 @@ Durante el Sprint 4, el equipo preparó la configuración de despliegue de la ve
 Invoke-RestMethod http://127.0.0.1:5080/health
 ```
 
-**Backend — Production:** [Insertar URL del backend desplegado]
+Para la versión de producción, el backend se desplegó en Render como Web Service a partir del mismo `Dockerfile`, desde la rama `main` del repositorio `rentbuild-platform`. El servicio usa la instancia gratuita, con health check en `/health` y base de datos SQLite dentro del contenedor (`Database__Provider=Sqlite`, `Database__InitializeSchema=true`). La clave JWT se generó como secreto en Render y los orígenes permitidos por CORS se configuraron con las URLs de la Web Application. Al iniciar, el backend crea el esquema y siembra las categorías de equipos y los planes de suscripción. En la instancia gratuita la base de datos no persiste entre despliegues o reinicios del servicio.
+
+**Backend — Production:** https://rentbuild-platform.onrender.com/api/v1
+
+> **[Insertar imagen — Figura 12a]** Servicio `rentbuild-platform` desplegado en Render y respuesta de `GET /health`.
 
 **Fake API.** Para la versión publicada de la Web Application, el equipo desplegó en Render la Fake API incluida en el repositorio `rentbuild-webapp` (carpeta `server/`, desarrollada con Express y json-server), preparada para producción en el commit `f0b1a03` (`fix: prepare RentBuild Fake API for deployment`). Esta API expone los mismos recursos REST que consume la Web Application, por ejemplo `GET /api/v1/subscription-plans` y `GET /api/v1/equipment-categories`, que responden HTTP 200.
 
 **Fake API — Production:** https://dataflux-api.onrender.com/api/v1
 
-**Web Application.** La aplicación Vue se compila con `VITE_API_BASE_URL` apuntando a la Fake API de Render y se publica en Vercel con redirección de las rutas SPA a `index.html`. Para conectarla con el backend .NET se compila con `VITE_USE_FAKE_API=false` y `VITE_API_BASE_URL` apuntando a la URL del API.
+**Web Application.** La aplicación Vue se publica en Vercel con redirección de las rutas SPA a `index.html`. La versión conectada al backend .NET se compila con `VITE_USE_FAKE_API=false` y `VITE_API_BASE_URL=https://rentbuild-platform.onrender.com/api/v1`. La versión anterior, compilada contra la Fake API de Render, se mantiene publicada como referencia.
 
-**Web Application — Production:** https://dataflux-webapp.vercel.app
+**Web Application — Production (backend .NET):** https://dataflux-webapp-eight.vercel.app
+
+**Web Application — Production (Fake API):** https://dataflux-webapp.vercel.app
 
 **Landing Page.** El sitio en HTML, CSS y JavaScript se compila con `npm ci && npm run build` y se publica el directorio `dist/` en Vercel, con `VITE_WEBAPP_URL` apuntando a la Web Application.
 
