@@ -4461,7 +4461,7 @@ Durante el Sprint 3, el equipo DataFlux publicó la Landing Page y la Web Applic
 | Producto | URL | Plataforma | Estado al cierre del Sprint 3 |
 | :--- | :--- | :--- | :--- |
 | Landing Page | https://dataflux-landing-page.vercel.app/ | Vercel | Desplegada. |
-| Web Application | https://dataflux-webapp.vercel.app/ | Vercel | Desplegada y conectada a la Fake API de Render. |
+| Web Application | https://dataflux-webapp-eight.vercel.app/ | Vercel | Desplegada y conectada a la Fake API de Render. |
 | Fake API | https://dataflux-api.onrender.com/api/v1 | Render | Desplegada. |
 | RESTful Web Service | — | — | No desplegado. Se ejecutaba en local con Docker o con el SDK de .NET. |
 
@@ -4475,7 +4475,7 @@ Durante el Sprint 3, el equipo DataFlux publicó la Landing Page y la Web Applic
 
 ![Web Application desplegada en Vercel](assets/images/sprint-3/deployment/sprint3-webapp-vercel.jpg)
 
-*Figura 6. Vista de inicio de sesión de la Web Application desplegada en https://dataflux-webapp.vercel.app.*
+*Figura 6. Vista de inicio de sesión de la Web Application desplegada en https://dataflux-webapp-eight.vercel.app/.*
 
 **Landing Page en Vercel.** El proyecto `dataflux-landing-page` se despliega desde la rama `main` del repositorio `rentbuild-website`.
 
@@ -5122,7 +5122,7 @@ Ana Rivera Quispe se dedica a la construcción de pequeños edificios. Señaló 
 
 **SITE o APP A EVALUAR:**  
 
-RentBuild: [https://dataflux-webapp-eight.vercel.app/](https://dataflux-webapp-eight.vercel.app/)
+RentBuild: https://dataflux-webapp-eight.vercel.app/
 
 ---
 
@@ -5323,15 +5323,15 @@ En este anexo se consolidan los principales recursos digitales utilizados para e
 | **Project Report**            | Repositorio principal utilizado para la elaboración colaborativa, documentación y versionamiento del informe.                           | [Ver Project Report](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-report)                                                      |
 | **Landing Page Repository**   | Repositorio que contiene el código fuente de la Landing Page.                                                                           | [Ver Landing Page Repository](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-website)                                            |
 | **Web App Repository**        | Repositorio que contiene el código fuente de la Web App.                                                                                | [Ver Web APP Repository](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp)                                                  |
-| **PLatform Repository**       | Repositorio que contiene el bakend.                                                                                                     | [Ver Platform Repository](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform)                                               |
+| **Platform Repository**       | Repositorio que contiene el bakend.                                                                                                     | [Ver Platform Repository](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform)                                               |
 | **Landing Page Deployment**   | Versión desplegada de la Landing Page correspondiente                                                                                   | [Ver Website](https://dataflux-landing-page.vercel.app/)                                                                                             |
-| **Web App Deployment**        | Versión desplegada de la Web App correspondiente                                                                                        | [Ver Website](https://dataflux-webapp-eight.vercel.app/)                                                                                             
+| **Web App Deployment**        | Versión desplegada de la Web App correspondiente                                                                                        | [Ver WebApp](https://dataflux-webapp-eight.vercel.app/)                                                                                             
 | **Sprint Backlog 1**          | Tablero de Trello utilizado para organizar y realizar seguimiento de las User Stories, Work-items y Tasks correspondientes al Sprint 1. | [Ver Sprint Backlog 1](https://trello.com/invite/b/6b0e402834c5830aa8e3059d/ATTI5a8a23e121047f6529a77d4602aeff6e9D9B73A1/sprint-backlog-1-dataflux)  |
 | **Sprint Backlog 2**          | Tablero de Trello utilizado para organizar y realizar seguimiento de las User Stories, Work-items y Tasks correspondientes al Sprint 2. | [Ver Sprint Backlog 2](https://trello.com/invite/b/6ac862d08565a1f49df535d7/ATTI8c0d4b7ea1228b131197ba4affe8fd8320E5EBEA/sprint-backlog-2-rentbuild) |
 | **Sprint Backlog 3**          | Tablero de Trello utilizado para organizar y realizar seguimiento de las User Stories, Work-items y Tasks correspondientes al Sprint 3. | [Ver Sprint Backlog 3](https://trello.com/invite/b/6b0e381952bbaa431cdd4810/ATTI3eeb77c113279a62dc5233b5ebebc5953133745C/sprint-backlog-3-dataflux)  |
 | **Sprint Backlog 4**          | Tablero de Trello utilizado para organizar y realizar seguimiento de las User Stories, Work-items y Tasks correspondientes al Sprint 4. | [Ver Sprint Backlog 4](https://trello.com/b/ZPua6Lec/sprint-backlog-4-dataflux)                                                                      |
 | **Web Applications Mock-ups** | Web Application Mock ups                                                                                                                | [Ver Web Application Mock ups](https://www.figma.com/design/OIBiedVSqvMmmqYcjx14Ec/Sin-t%C3%ADtulo?node-id=0-1)                                      |
-| **Web Applications WireFlow** | Web Application WireFlow                                                                                                                | [Ver Web Application Wireframes](https://www.figma.com/board/x7IvCSgobEyo1SbH3PRnqg/Rent-Build-WireFlow)                                             |
+| **Web Applications WireFlow** | Web Application WireFlow                                                                                                                | [Ver Web Application Wireflows](https://www.figma.com/board/x7IvCSgobEyo1SbH3PRnqg/Rent-Build-WireFlow)                                             |
 
 ## Anexo C. Videos del proyecto
 
