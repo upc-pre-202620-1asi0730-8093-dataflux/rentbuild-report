@@ -4653,9 +4653,9 @@ En el Sprint 4 el equipo trabajó en los cuatro repositorios de la organización
 | rentbuild-report | [#62](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-report/pull/62) y [#63 Feature/sprint 4](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-report/pull/63) | Montalvo Vásquez, Bruno Rodrigo | Merged |
 | rentbuild-webapp | [#27](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/pull/27) y [#28 merge develop into main](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/pull/28) | Cisneros Salas, Luis Angel | Merged |
 | rentbuild-website | [#6 sync develop with main and production webapp url](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-website/pull/6) | Cisneros Salas, Luis Angel | Merged |
-| rentbuild-website | [#7 merge develop into main](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-website/pull/7) | Cisneros Salas, Luis Angel | Open |
+| rentbuild-website | [#7 merge develop into main](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-website/pull/7) | Cisneros Salas, Luis Angel | Closed |
 | rentbuild-report | [#65 add sprint 4](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-report/pull/65) | Vargas Manchinelli, Deiby Juan | Merged |
-| rentbuild-report | [#69 complete sprint 4](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-report/pull/69) | Cisneros Salas, Luis Angel | Open |
+| rentbuild-report | [#69 complete sprint 4](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-report/pull/69) | Cisneros Salas, Luis Angel | Merged |
 
 **Ajustes posteriores al cierre del Sprint 4**
 
@@ -4666,6 +4666,7 @@ El 02/12/2026, después del cierre del Sprint, el equipo integró en `develop` d
 | upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform | feature/postgresql-provider | 39173db | feat(persistence): add postgresql database provider | add postgresql as a database provider | 02/12/2026 |
 | upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform | feature/postgresql-local | 2531a2d | build(persistence): use postgresql for local development | use postgresql in development and in the render blueprint | 02/12/2026 |
 | upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform | feature/cortex-mediator | cfc7ab7 | feat(shared): publish domain events with cortex mediator | publish domain events to their handlers inside the command transaction | 02/12/2026 |
+| upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform | fix/openapi-contract | 7ccd9b3 | fix(platform): declare endpoint responses and https server in openapi | declare the status codes of each endpoint and publish https urls | 02/12/2026 |
 | upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform | develop | ccd8c2c | fix(subscriptions): allow switching pending checkout plans | allow switching pending checkout plans | 02/12/2026 |
 
 | Repositorio | Pull Request | Autor | Estado al 02/12/2026 |
@@ -4673,6 +4674,7 @@ El 02/12/2026, después del cierre del Sprint, el equipo integró en `develop` d
 | rentbuild-platform | [#14 add postgresql database provider](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/pull/14) | Cisneros Salas, Luis Angel | Merged en `develop` |
 | rentbuild-platform | [#16 use postgresql for local development](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/pull/16) | Cisneros Salas, Luis Angel | Merged en `develop` |
 | rentbuild-platform | [#18 publish domain events with cortex mediator](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/pull/18) | Cisneros Salas, Luis Angel | Merged en `develop` |
+| rentbuild-platform | [#19 declare endpoint responses and https server in openapi](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/pull/19) | Cisneros Salas, Luis Angel | Merged en `develop` |
 
 **Eventos de dominio con Cortex.Mediator.** Los eventos de dominio se publican con Cortex.Mediator 3.1.2. Cuando un agregado emite un evento, la unidad de trabajo (`UnitOfWork`) publica `DomainEventRaised` dentro de la transacción del comando y lo reciben dos handlers: `DomainEventLogHandler`, que registra el evento, e `InboxNotificationHandler`, que crea la notificación en la bandeja del usuario. El modelo de dominio no depende de la biblioteca, y los controladores siguen llamando directamente a los Command Services y Query Services.
 
@@ -4820,18 +4822,18 @@ La siguiente tabla documenta los endpoints que intervienen en las funcionalidade
 
 | Endpoint | Método | Descripción | Respuestas principales |
 | :--- | :--- | :--- | :--- |
-| `/api/v1/rental-requests/{id}` | PUT | Decide una solicitud (`APPROVED` o `REJECTED`). Al aprobar, el backend verifica la disponibilidad, reserva la maquinaria y crea el alquiler confirmado. | 200, 400, 403, 404, 409 |
-| `/api/v1/deliveries` | POST | Registra la entrega de un alquiler confirmado dentro de su periodo; el alquiler pasa a activo y la maquinaria a alquilada. | 201, 400, 403, 409 |
-| `/api/v1/equipment-returns` | POST | Registra la devolución; el alquiler se completa y la maquinaria vuelve a estar disponible o pasa a mantenimiento si se indica. | 201, 400, 403, 409 |
-| `/api/v1/rentals/{id}` | GET | Consulta un alquiler con su estado actual después de cada operación. | 200, 404 |
-| `/api/v1/equipment/{id}/availability` | GET | Consulta si una maquinaria está disponible entre `startDate` y `endDate`. | 200, 400, 404 |
+| `/api/v1/rental-requests/{id}` | PUT | Decide una solicitud (`APPROVED` o `REJECTED`). Al aprobar, el backend verifica la disponibilidad, reserva la maquinaria y crea el alquiler confirmado. | 200, 400, 401, 403, 404, 409 |
+| `/api/v1/deliveries` | POST | Registra la entrega de un alquiler confirmado dentro de su periodo; el alquiler pasa a activo y la maquinaria a alquilada. | 201, 400, 401, 403, 404, 409 |
+| `/api/v1/equipment-returns` | POST | Registra la devolución; el alquiler se completa y la maquinaria vuelve a estar disponible o pasa a mantenimiento si se indica. | 201, 400, 401, 403, 404, 409 |
+| `/api/v1/rentals/{id}` | GET | Consulta un alquiler con su estado actual después de cada operación. | 200, 401, 403, 404 |
+| `/api/v1/equipment/{id}/availability` | GET | Consulta si una maquinaria está disponible entre `startDate` y `endDate`. | 200, 400, 401, 404 |
 | `/api/v1/{inbox}` | GET | Lista los avisos del usuario en la bandeja de un contexto (`iam-notifications`, `rental-notifications`, `maintenance-notifications`, entre otras). | 200, 401 |
-| `/api/v1/{inbox}/{id}/read` | PATCH | Marca un aviso como leído de forma idempotente. | 200, 404 |
+| `/api/v1/{inbox}/{id}/read` | PATCH | Marca un aviso como leído de forma idempotente. | 200, 401, 404 |
 | `/api/v1/capabilities` | GET | Informa qué integraciones externas están activas (pagos, verificación de correo y mapas) sin exponer claves. | 200 |
-| `/api/v1/subscription-checkouts` | POST | Inicia un pago de prueba con Stripe para activar un plan. | 201, 400, 409 |
-| `/api/v1/subscription-checkouts/{reference}/confirm` | POST | Confirma el pago con el proveedor y activa la suscripción una sola vez. | 200, 404, 409 |
-| `/api/v1/authentication/verify-email` | POST | Verifica el correo con un token de un solo uso. | 200, 400 |
-| `/api/v1/rentals/{rentalId}/locations` | GET | Busca una dirección de referencia para la entrega o devolución, solo para participantes del alquiler. | 200, 403, 404 |
+| `/api/v1/subscription-checkouts` | POST | Inicia un pago de prueba con Stripe para activar un plan. | 200, 400, 401, 403, 404, 409, 503 |
+| `/api/v1/subscription-checkouts/{reference}/confirm` | POST | Confirma el pago con el proveedor y activa la suscripción una sola vez. | 200, 400, 401, 403, 404, 409, 503 |
+| `/api/v1/authentication/verify-email` | POST | Verifica el correo con un token de un solo uso. | 204, 400, 503 |
+| `/api/v1/rentals/{rentalId}/locations` | GET | Busca una dirección de referencia para la entrega o devolución, solo para participantes del alquiler. | 200, 400, 401, 404, 503 |
 
 **Repositorio de Web Services:** https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform
 
@@ -4905,7 +4907,7 @@ Durante el Sprint 4 el equipo trabajó con ramas por funcionalidad y Pull Reques
 | rentbuild-webapp | Vargas Manchinelli, Deiby Juan | 8 | PR #25 y PR #26 |
 | rentbuild-platform | Viza Quispe, Marlon Packard | 2 | `develop`, integrado en `main` con el PR #8 |
 | rentbuild-platform | Vargas Manchinelli, Deiby Juan | 4 | PR #9 |
-| rentbuild-platform | Cisneros Salas, Luis Angel | 4 | PR #14, #16, #17 y #18 (posteriores al cierre, 02/12/2026) |
+| rentbuild-platform | Cisneros Salas, Luis Angel | 5 | PR #14, #16, #17, #18 y #19 (posteriores al cierre, 02/12/2026) |
 | rentbuild-report | Montalvo Vásquez, Bruno Rodrigo | 6 | `feature/sprint-4` (PR #62 y #63) |
 | rentbuild-report | Cisneros Salas, Luis Angel | 2 | `feature/sprint-4-completion` (PR #69) |
 | rentbuild-report | Vargas Manchinelli, Deiby Juan | 11 | `feature/sprint-4-review` (PR #65) |
