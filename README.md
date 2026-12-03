@@ -4662,6 +4662,27 @@ En el Sprint 4 el equipo trabajó en los cuatro repositorios de la organización
 | rentbuild-report | [#65 add sprint 4](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-report/pull/65) | Vargas Manchinelli, Deiby Juan | Merged |
 | rentbuild-report | [#69 complete sprint 4](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-report/pull/69) | Cisneros Salas, Luis Angel | Open |
 
+**Ajustes posteriores al cierre del Sprint 4**
+
+El 02/12/2026, después del cierre del Sprint, el equipo integró en `develop` de `rentbuild-platform` los siguientes ajustes:
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Commited on (Date) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform | feature/postgresql-provider | 39173db | feat(persistence): add postgresql database provider | add postgresql as a database provider | 02/12/2026 |
+| upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform | feature/postgresql-local | 2531a2d | build(persistence): use postgresql for local development | use postgresql in development and in the render blueprint | 02/12/2026 |
+| upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform | feature/scalar-only | 88393dd | refactor(platform): use scalar instead of swagger ui | keep scalar as the only interactive api reference | 02/12/2026 |
+| upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform | feature/cortex-mediator | cfc7ab7 | feat(shared): publish domain events with cortex mediator | publish domain events to their handlers inside the command transaction | 02/12/2026 |
+| upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform | develop | ccd8c2c | fix(subscriptions): allow switching pending checkout plans | allow switching pending checkout plans | 02/12/2026 |
+
+| Repositorio | Pull Request | Autor | Estado al 02/12/2026 |
+| :--- | :--- | :--- | :--- |
+| rentbuild-platform | [#14 add postgresql database provider](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/pull/14) | Cisneros Salas, Luis Angel | Merged en `develop` |
+| rentbuild-platform | [#16 use postgresql for local development](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/pull/16) | Cisneros Salas, Luis Angel | Merged en `develop` |
+| rentbuild-platform | [#17 use scalar instead of swagger ui](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/pull/17) | Cisneros Salas, Luis Angel | Merged en `develop` |
+| rentbuild-platform | [#18 publish domain events with cortex mediator](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/pull/18) | Cisneros Salas, Luis Angel | Merged en `develop` |
+
+**Eventos de dominio con Cortex.Mediator.** Los eventos de dominio se publican con Cortex.Mediator 3.1.2. Cuando un agregado emite un evento, la unidad de trabajo (`UnitOfWork`) publica `DomainEventRaised` dentro de la transacción del comando y lo reciben dos handlers: `DomainEventLogHandler`, que registra el evento, e `InboxNotificationHandler`, que crea la notificación en la bandeja del usuario. El modelo de dominio no depende de la biblioteca, y los controladores siguen llamando directamente a los Command Services y Query Services.
+
 #### 5.2.4.5. Execution Evidence for Sprint Review
 
 **Execution Evidence Video for Sprint 4 Review:** [Ver Execution Evidence](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202111529_upc_edu_pe/IQAF3DvlVf9mRYZTwjsCXrLJASwrNkFhtHtXkR3YfoLyGTE?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=GTONi3)
@@ -4883,6 +4904,7 @@ Durante el Sprint 4 el equipo trabajó con ramas por funcionalidad y Pull Reques
 | rentbuild-webapp | Vargas Manchinelli, Deiby Juan | 8 | PR #25 y PR #26 |
 | rentbuild-platform | Viza Quispe, Marlon Packard | 2 | `develop`, integrado en `main` con el PR #8 |
 | rentbuild-platform | Vargas Manchinelli, Deiby Juan | 4 | PR #9 |
+| rentbuild-platform | Cisneros Salas, Luis Angel | 4 | PR #14, #16, #17 y #18 (posteriores al cierre, 02/12/2026) |
 | rentbuild-report | Montalvo Vásquez, Bruno Rodrigo | 6 | `feature/sprint-4` (PR #62 y #63) |
 | rentbuild-report | Cisneros Salas, Luis Angel | 2 | `feature/sprint-4-completion` (PR #69) |
 | rentbuild-report | Vargas Manchinelli, Deiby Juan | 11 | `feature/sprint-4-review` (PR #65) |
