@@ -4000,7 +4000,7 @@ A continuación, se presenta la tabla resumen del Sprint Planning 3:
 
 #### 5.2.3.2. Aspect Leaders and Collaborators
 
-Durante el Sprint 3, el equipo DataFlux organizó sus responsabilidades considerando los principales aspectos funcionales y técnicos necesarios para consolidar RentBuild. Estas actividades comprendieron el desarrollo de los Web Services bajo el estilo arquitectónico RESTful API mediante ASP.NET Core Framework con Entity Framework Core (C#), la integración de la Frontend Web Application desarrollada en Vue Framework (utilizando HTML5, CSS3, JavaScript y PrimeVue bajo Material Design), la planificación y actualización del Sprint Backlog, las entrevistas de validación, la revisión de los artefactos arquitectónicos y de base de datos, la documentación técnica (incluyendo OpenAPI Specification vía Swagger) y el despliegue de la plataforma.
+Durante el Sprint 3, el equipo DataFlux organizó sus responsabilidades considerando los principales aspectos funcionales y técnicos necesarios para consolidar RentBuild. Estas actividades comprendieron el desarrollo de los Web Services bajo el estilo arquitectónico RESTful API mediante ASP.NET Core Framework con Entity Framework Core (C#), la integración de la Frontend Web Application desarrollada en Vue Framework (utilizando HTML5, CSS3, JavaScript y PrimeVue bajo Material Design), la planificación y actualización del Sprint Backlog, las entrevistas de validación, la revisión de los artefactos arquitectónicos y de base de datos, la documentación técnica (incluyendo OpenAPI Specification con Scalar) y el despliegue de la plataforma.
 
 El liderazgo general y la coordinación del Sprint estuvieron a cargo de Montalvo Vásquez, Bruno Rodrigo y Cisneros Salas, Luis Angel, quienes asumieron la organización de las actividades de desarrollo, integración, documentación y despliegue, así como el seguimiento de los entregables correspondientes a la AV2. Los demás integrantes (Manosalva Tovar, Miroslav Oscar; Viza Quispe, Marlon Packard y Vargas Manchinelli, Deiby Juan) participaron activamente en la implementación de funcionalidades y asumieron responsabilidades específicas según las actividades asignadas.
 
@@ -4034,7 +4034,7 @@ Esta organización permitió distribuir las responsabilidades entre los integran
 
 Durante el Sprint 3, el equipo DataFlux orientó sus actividades al desarrollo e integración del backend de RentBuild, plataforma SaaS destinada a la gestión y alquiler de maquinaria de construcción. El propósito principal fue sustituir los servicios simulados utilizados en iteraciones anteriores por Web Services reales bajo el estilo arquitectónico RESTful API, desarrollados con ASP.NET Core Framework, Entity Framework Core (C#) y persistencia relacional en PostgreSQL, e integrados con la Frontend Web Application implementada en Vue Framework (utilizando HTML5, CSS3, JavaScript y PrimeVue bajo el lenguaje de diseño Material Design).
 
-La planificación comprendió la implementación de servicios para autenticación, perfiles empresariales, gestión de maquinaria, disponibilidad, solicitudes de alquiler, entregas, devoluciones, mantenimiento, incidencias y suscripciones. Asimismo, se contemplaron actividades relacionadas con la persistencia de datos, validación de solicitudes, gestión de respuestas HTTP y documentación mediante OpenAPI Specification vía Swagger.
+La planificación comprendió la implementación de servicios para autenticación, perfiles empresariales, gestión de maquinaria, disponibilidad, solicitudes de alquiler, entregas, devoluciones, mantenimiento, incidencias y suscripciones. Asimismo, se contemplaron actividades relacionadas con la persistencia de datos, validación de solicitudes, gestión de respuestas HTTP y documentación mediante OpenAPI Specification con Scalar.
 
 Para organizar y supervisar el avance de estas actividades se utilizó Trello, mediante un tablero denominado **Sprint Backlog 3 - RentBuild**, estructurado bajo un flujo Kanban con las listas To-Do, In-Progress, Review y Done.
 
@@ -4188,7 +4188,7 @@ Los mensajes de commit se mantienen en su idioma original para preservar la traz
 
 | Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
 |---|---|---|---|---|---|
-| rentbuild-platform | main | [ae2181d](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/ae2181d) | build: add entity framework core, openapi, bcrypt, jwt, and mediator packages. | Configure .NET solution dependencies including Entity Framework Core, OpenAPI/Swagger, BCrypt password hashing, JWT authentication, and mediator abstractions. | 2026-11-14 |
+| rentbuild-platform | main | [ae2181d](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/ae2181d) | build: add entity framework core, openapi, bcrypt, jwt, and mediator packages. | Configure .NET solution dependencies including Entity Framework Core, OpenAPI, BCrypt password hashing, JWT authentication, and mediator abstractions. | 2026-11-14 |
 | rentbuild-platform | main | [faa9610](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/faa9610) | chore: add environment-specific configuration files. | Add appsettings configuration files for development, staging, and production database and security parameters. | 2026-11-14 |
 | rentbuild-platform | main | [498266d](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/498266d) | feat(shared): add Aggregate Root | Implement base AggregateRoot domain abstraction and shared domain building blocks across Bounded Contexts. | 2026-11-14 |
 | rentbuild-platform | main | [84b7f5e](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/84b7f5e) | feat(iam): add Authentication Controller | Expose REST endpoints for user sign-up, sign-in, and password recovery workflows in the IAM Bounded Context. | 2026-11-14 |
@@ -4464,7 +4464,7 @@ Durante el Sprint 3, el trabajo de implementación se concentró en el desarroll
 
 Git y GitHub fueron utilizados como herramientas principales para administrar el código fuente, coordinar el desarrollo de las funcionalidades y registrar las contribuciones realizadas durante la iteración. El trabajo se organizó mediante ramas feature destinadas a funcionalidades específicas, las cuales fueron integradas en la rama `develop` para consolidar los avances de ambos repositorios.
 
-En el repositorio `rentbuild-platform` se utilizaron ramas independientes para desarrollar e integrar los componentes de configuración, Shared, IAM, Inventory, Subscriptions, Rentals, Profiles y Maintenance. Estas actividades comprendieron la exposición de servicios RESTful en ASP.NET Core (C#), la gestión de perfiles empresariales, la administración de maquinaria y su disponibilidad, las solicitudes y operaciones de alquiler, el mantenimiento y las incidencias, las suscripciones, la autenticación y autorización mediante JWT y BCrypt, la persistencia mediante Entity Framework Core y PostgreSQL, la validación de solicitudes, la gestión de errores HTTP y la documentación mediante OpenAPI Specification vía Swagger.
+En el repositorio `rentbuild-platform` se utilizaron ramas independientes para desarrollar e integrar los componentes de configuración, Shared, IAM, Inventory, Subscriptions, Rentals, Profiles y Maintenance. Estas actividades comprendieron la exposición de servicios RESTful en ASP.NET Core (C#), la gestión de perfiles empresariales, la administración de maquinaria y su disponibilidad, las solicitudes y operaciones de alquiler, el mantenimiento y las incidencias, las suscripciones, la autenticación y autorización mediante JWT y BCrypt, la persistencia mediante Entity Framework Core y PostgreSQL, la validación de solicitudes, la gestión de errores HTTP y la documentación mediante OpenAPI Specification con Scalar.
 
 Por otro lado, en el repositorio `rentbuild-webapp` se realizaron modificaciones para adaptar la aplicación frontend en Vue Framework a los servicios del backend. Entre las actividades desarrolladas se encontraron el retiro de la Fake API, la implementación del historial de maquinaria y la adaptación de los procesos de Inventory, Rentals y Maintenance para alinearlos con los contratos y operaciones expuestos por el backend.
 
@@ -4505,7 +4505,7 @@ La sección de estadísticas de GitHub permite observar también la actividad ge
 
 La actividad registrada corresponde principalmente al desarrollo de la infraestructura backend en ASP.NET Core, la implementación de los módulos de negocio, la configuración de la persistencia, la seguridad y la exposición de los servicios RESTful.
 
-En conjunto, las contribuciones realizadas durante esta iteración permitieron desarrollar e integrar los principales servicios backend de RentBuild, incluyendo la gestión de perfiles empresariales, maquinaria, disponibilidad, alquileres, mantenimiento, incidencias y suscripciones. Asimismo, se implementaron componentes transversales para la autenticación y autorización, la persistencia mediante Entity Framework Core y PostgreSQL, la validación de solicitudes, la gestión de errores HTTP y la documentación de la API mediante OpenAPI Specification vía Swagger.
+En conjunto, las contribuciones realizadas durante esta iteración permitieron desarrollar e integrar los principales servicios backend de RentBuild, incluyendo la gestión de perfiles empresariales, maquinaria, disponibilidad, alquileres, mantenimiento, incidencias y suscripciones. Asimismo, se implementaron componentes transversales para la autenticación y autorización, la persistencia mediante Entity Framework Core y PostgreSQL, la validación de solicitudes, la gestión de errores HTTP y la documentación de la API mediante OpenAPI Specification con Scalar.
 
 Por otro lado, los cambios realizados en `rentbuild-webapp` permitieron adaptar la aplicación frontend en Vue Framework para consumir los servicios implementados, retirando la Fake API y alineando los procesos de Inventory, Rentals y Maintenance con los contratos del backend.
 
@@ -4796,9 +4796,7 @@ Registro de la devolución; el alquiler se completa:
 
 #### 5.2.4.6. Services Documentation Evidence for Sprint Review
 
-En el Sprint 4 el RESTful Web Service publica su contrato OpenAPI 3.1 también fuera del entorno de desarrollo. La documentación está disponible en tres rutas de la API: Swagger UI en `/swagger`, el documento OpenAPI en `/openapi/v1.json` y Scalar en `/scalar/v1`. Se puede ocultar con la variable `Documentation__Enabled=false`. El contrato completo reúne 41 rutas de los contextos IAM, Profiles, Inventory, Rentals, Maintenance, Subscriptions y Shared.
-
-![Swagger UI de RentBuild Platform](./assets/md-images-chapter5/execution-evidence/sprint4-34-swagger-ui.png)
+En el Sprint 4 el RESTful Web Service publica su contrato OpenAPI 3.1 también fuera del entorno de desarrollo. La documentación está disponible en dos rutas de la API: el documento OpenAPI en `/openapi/v1.json` y la referencia interactiva de Scalar en `/scalar/v1`. Se puede ocultar con la variable `Documentation__Enabled=false`. El contrato completo reúne 41 rutas de los contextos IAM, Profiles, Inventory, Rentals, Maintenance, Subscriptions y Shared.
 
 La siguiente tabla documenta los endpoints que intervienen en las funcionalidades del Sprint 4.
 
@@ -4821,15 +4819,11 @@ La siguiente tabla documenta los endpoints que intervienen en las funcionalidade
 
 **Commits relacionados con la documentación del Sprint:** `7ea6fd6` (paquete de Swagger UI), `03b72e1` (publicación de Swagger UI y del documento OpenAPI), `70cb7a9` (documentación de la API y del despliegue en Render) y `db347de` (sincronización del lock file con Swagger UI), integrados en `develop` mediante los Pull Requests #9 y #11.
 
-Ejemplo del contrato de `POST /api/v1/deliveries` en Swagger UI:
-
-![Swagger UI - Registrar entrega](./assets/md-images-chapter5/execution-evidence/sprint4-35-swagger-deliveries.png)
-
 Ejecución de `GET /api/v1/rental-notifications` contra la API desplegada en Render, con datos de prueba:
 
 ![API - Bandeja de notificaciones de alquiler](./assets/md-images-chapter5/execution-evidence/sprint4-43-api-rental-notifications.png)
 
-Las capturas corresponden a la API ejecutada en local. El Pull Request #9 de `rentbuild-platform` ya está integrado; la API desplegada en Render publica la misma documentación en `https://rentbuild-platform.onrender.com/swagger`.
+El Pull Request #9 de `rentbuild-platform` ya está integrado; la API desplegada en Render publica la documentación en `https://rentbuild-platform.onrender.com/scalar/v1`.
 
 #### 5.2.4.7. Software Deployment Evidence for Sprint Review
 
@@ -4875,7 +4869,7 @@ Las integraciones externas se habilitaron en Render mediante variables de entorn
 - **Búsqueda geográfica:** consulta a la Geocoding API de Google con una clave de servidor restringida a ese servicio.
 - **Base de datos:** PostgreSQL 17 administrado en Render (`rentbuild-db`), separado del contenedor de la API. El soporte se incorporó en el Pull Request #14 ([39173db](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/39173db)) y se activa con `Database__Provider=Postgres`; la cadena de conexión se guarda como variable de entorno.
 
-El archivo `render.yaml` del Pull Request #9 deja esta configuración como un Blueprint reproducible. Ese Pull Request ya está integrado. Swagger UI está publicado en `https://rentbuild-platform.onrender.com/swagger` y `rentbuild-platform` cuenta con releases desde la `v1.0.0`.
+El archivo `render.yaml` del Pull Request #9 deja esta configuración como un Blueprint reproducible. Ese Pull Request ya está integrado. La documentación de la API está publicada en `https://rentbuild-platform.onrender.com/scalar/v1` y `rentbuild-platform` cuenta con releases desde la `v1.0.0`.
 
 #### 5.2.4.8. Team Collaboration Insights during Sprint
 
@@ -5234,7 +5228,7 @@ De manera paralela, se actualizaron los artefactos de análisis, modelado y docu
 2. **Completar la recuperación y verificación de cuentas.** Evaluar y mantener el flujo seguro de recuperación y restablecimiento de contraseñas, así como los mecanismos de verificación de correo electrónico, con el objetivo de mejorar la seguridad de las cuentas y garantizar la integridad del Bounded Context IAM.
 3. **Consolidar la integración de notificaciones transaccionales.** Revisar los criterios de aceptación relacionados con solicitudes de alquiler, cambios de estado y otros procesos que requieran comunicar información a los usuarios mediante correo electrónico y bandeja unificada, manteniendo el desacoplamiento de responsabilidades dentro de cada Bounded Context.
 4. **Ampliar las pruebas de integración y validación funcional.** Continuar verificando los recorridos completos entre Vue Framework, ASP.NET Core y PostgreSQL, especialmente en autenticación, gestión de maquinaria, solicitudes de alquiler, entregas, devoluciones, mantenimiento y suscripciones. Se recomienda complementar las pruebas automatizadas existentes con escenarios funcionales que permitan detectar inconsistencias entre los componentes.
-5. **Completar la documentación técnica del backend.** Incorporar y mantener actualizados los archivos README, las instrucciones de configuración del entorno, las variables necesarias para la ejecución, los perfiles de desarrollo y producción, las convenciones de arquitectura y los procedimientos para ejecutar pruebas y acceder a Swagger UI. Asimismo, se recomienda documentar las decisiones arquitectónicas relevantes mediante los artefactos correspondientes.
+5. **Completar la documentación técnica del backend.** Incorporar y mantener actualizados los archivos README, las instrucciones de configuración del entorno, las variables necesarias para la ejecución, los perfiles de desarrollo y producción, las convenciones de arquitectura y los procedimientos para ejecutar pruebas y acceder a la documentación de la API. Asimismo, se recomienda documentar las decisiones arquitectónicas relevantes mediante los artefactos correspondientes.
 6. **Mantener la consistencia entre arquitectura e implementación.** Verificar que los diagramas C4, diagramas de clases, modelos de base de datos y artefactos de Event Storming representen correctamente las responsabilidades y relaciones implementadas en los Bounded Contexts, evitando diferencias entre la documentación y el código fuente en C# y Vue.
 7. **Reforzar la seguridad y configuración de los entornos de producción.** Revisar la gestión de variables de entorno, credenciales, autenticación JWT, cifrado BCrypt, políticas CORS y conexiones a la base de datos, asegurando que las configuraciones necesarias para el funcionamiento de la Web Application y el backend se mantengan adecuadamente separadas entre desarrollo y producción.
 8. **Conservar un proceso de publicación y versionamiento controlado.** Continuar utilizando GitFlow, Pull Requests, ramas `release` y tags basados en Semantic Versioning para mantener la trazabilidad de las versiones publicadas. Asimismo, verificar la sincronización entre las ramas `develop` y `main` antes de realizar nuevos despliegues.
