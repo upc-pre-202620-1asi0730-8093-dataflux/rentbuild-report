@@ -3,7 +3,7 @@
 - **Estado:** Aceptado
 - **Fecha:** 2026-12-01
 - **Proyecto:** RentBuild
-- **Área:** Arquitectura de software
+- **Curso:** Aplicaciones Web
 - **Decisión:** Implementar Notifications Aggregates dentro de los seis Bounded Contexts existentes, en lugar de crear un Bounded Context independiente para Notifications.
 
 ## 1. Contexto
