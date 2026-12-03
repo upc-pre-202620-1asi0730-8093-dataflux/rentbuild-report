@@ -4812,6 +4812,10 @@ Registro de la devolución; el alquiler se completa:
 
 En el Sprint 4 el RESTful Web Service publica su contrato OpenAPI 3.1 también fuera del entorno de desarrollo. La documentación está disponible en dos rutas de la API: el documento OpenAPI en `/openapi/v1.json` y la referencia interactiva de Scalar en `/scalar/v1`. Se puede ocultar con la variable `Documentation__Enabled=false`. El contrato completo reúne 41 rutas de los contextos IAM, Profiles, Inventory, Rentals, Maintenance, Subscriptions y Shared.
 
+Referencia interactiva de Scalar publicada en `https://rentbuild-platform.onrender.com/scalar/v1` (captura del 02/12/2026):
+
+![Scalar - Referencia de RentBuild Platform](./assets/md-images-chapter5/execution-evidence/sprint4-34-scalar-reference.png)
+
 La siguiente tabla documenta los endpoints que intervienen en las funcionalidades del Sprint 4.
 
 | Endpoint | Método | Descripción | Respuestas principales |
@@ -4832,6 +4836,10 @@ La siguiente tabla documenta los endpoints que intervienen en las funcionalidade
 **Repositorio de Web Services:** https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform
 
 **Commits relacionados con la documentación del Sprint:** `03b72e1` (publicación del documento OpenAPI y de Scalar fuera del entorno de desarrollo) y `70cb7a9` (documentación de la API y del despliegue en Render), integrados en `develop` mediante el Pull Request #9, y `88393dd` (Scalar como única referencia interactiva, en reemplazo de la interfaz agregada en el Pull Request #9), integrado mediante el Pull Request #17.
+
+Contrato de `POST /api/v1/deliveries` en Scalar:
+
+![Scalar - Registrar entrega](./assets/md-images-chapter5/execution-evidence/sprint4-35-scalar-deliveries.png)
 
 Ejecución de `GET /api/v1/rental-notifications` contra la API desplegada en Render, con datos de prueba:
 
