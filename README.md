@@ -4603,16 +4603,12 @@ El Sprint Backlog 4 descompone las historias del Sprint en tareas verificables. 
 
 #### 5.2.4.4. Development Evidence for Sprint Review
 
-En el Sprint 4 el equipo trabajó en los cuatro repositorios de la organización. La tabla presenta los commits del Sprint, posteriores a la AV2. Los commits de la Web Application y del RESTful Web Service que figuran en las ramas `fix/*` y `feat/*` se encuentran en Pull Requests abiertos hacia `develop` para su revisión.
+En el Sprint 4 el equipo trabajó en los cuatro repositorios de la organización. La tabla presenta los principales commits del Sprint, posteriores a la AV2. Los commits de la Web Application y del RESTful Web Service que figuran en las ramas `fix/*` y `feat/*` se encuentran en Pull Requests abiertos hacia `develop` para su revisión.
 
 | Repository | Branch | Commit Id | Commit Message | Commit Message Body | Commited on (Date) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform | develop | eb407b6 | feat(platform): add notifications, integrations and Docker setup | add notifications, integrations and Docker setup | 28/11/2026 |
 | upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform | develop | c6a730a | chore(platform): remove automated test project | remove automated test project | 28/11/2026 |
-| upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform | feat/platform-swagger | 7ea6fd6 | build(platform): add swagger ui package | add api documentation ui package, later replaced by scalar (PR #17) | 30/11/2026 |
-| upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform | feat/platform-swagger | 03b72e1 | feat(platform): publish swagger ui and openapi document | publish openapi document and scalar reference outside development | 30/11/2026 |
-| upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform | feat/platform-swagger | 70c9d8d | chore(platform): add render blueprint for the api | add render blueprint for the api | 30/11/2026 |
-| upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform | feat/platform-swagger | 70cb7a9 | docs(platform): document api documentation and render deployment | document api documentation and render deployment | 30/11/2026 |
 | upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp | develop | 2cfb09b | feat(webapp): add notifications, checkout and account flows | add notifications, checkout and account flows | 28/11/2026 |
 | upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp | develop | be4935c | chore(webapp): remove automated test tooling | remove automated test tooling | 28/11/2026 |
 | upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp | fix/rentals-platform-lifecycle | 36a9faf | feat(rentals): add rental lookup by id to rentals api | add rental lookup by id to rentals api | 30/11/2026 |
@@ -4651,7 +4647,6 @@ En el Sprint 4 el equipo trabajó en los cuatro repositorios de la organización
 | Repositorio | Pull Request | Autor | Estado al 01/12/2026 |
 | :--- | :--- | :--- | :--- |
 | rentbuild-platform | [#8 merge develop to main](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/pull/8) | Montalvo Vásquez, Bruno Rodrigo | Merged |
-| rentbuild-platform | [#9 publish swagger and add render deployment](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/pull/9) | Vargas Manchinelli, Deiby Juan | Merged |
 | rentbuild-webapp | [#24 merge Develop to main](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/pull/24) | Montalvo Vásquez, Bruno Rodrigo | Merged |
 | rentbuild-webapp | [#25 integrate the rental lifecycle with the platform](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/pull/25) | Vargas Manchinelli, Deiby Juan | Merged (a `main` con el PR #27) |
 | rentbuild-webapp | [#26 translate backend errors and fix plans and phone validation](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-webapp/pull/26) | Vargas Manchinelli, Deiby Juan | Merged (a `main` con el PR #28) |
