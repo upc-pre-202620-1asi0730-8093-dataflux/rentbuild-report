@@ -4659,13 +4659,12 @@ En el Sprint 4 el equipo trabajó en los cuatro repositorios de la organización
 
 **Ajustes posteriores al cierre del Sprint 4**
 
-El 02/12/2026, después del cierre del Sprint, el equipo integró en `develop` de `rentbuild-platform` los siguientes ajustes:
+El 02/12/2026, después del cierre del Sprint, el equipo integró en `develop` de `rentbuild-platform`, entre otros, los siguientes ajustes:
 
 | Repository | Branch | Commit Id | Commit Message | Commit Message Body | Commited on (Date) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform | feature/postgresql-provider | 39173db | feat(persistence): add postgresql database provider | add postgresql as a database provider | 02/12/2026 |
 | upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform | feature/postgresql-local | 2531a2d | build(persistence): use postgresql for local development | use postgresql in development and in the render blueprint | 02/12/2026 |
-| upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform | feature/scalar-only | 88393dd | refactor(platform): use scalar instead of swagger ui | keep scalar as the only interactive api reference | 02/12/2026 |
 | upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform | feature/cortex-mediator | cfc7ab7 | feat(shared): publish domain events with cortex mediator | publish domain events to their handlers inside the command transaction | 02/12/2026 |
 | upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform | develop | ccd8c2c | fix(subscriptions): allow switching pending checkout plans | allow switching pending checkout plans | 02/12/2026 |
 
@@ -4673,7 +4672,6 @@ El 02/12/2026, después del cierre del Sprint, el equipo integró en `develop` d
 | :--- | :--- | :--- | :--- |
 | rentbuild-platform | [#14 add postgresql database provider](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/pull/14) | Cisneros Salas, Luis Angel | Merged en `develop` |
 | rentbuild-platform | [#16 use postgresql for local development](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/pull/16) | Cisneros Salas, Luis Angel | Merged en `develop` |
-| rentbuild-platform | [#17 use scalar instead of swagger ui](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/pull/17) | Cisneros Salas, Luis Angel | Merged en `develop` |
 | rentbuild-platform | [#18 publish domain events with cortex mediator](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/pull/18) | Cisneros Salas, Luis Angel | Merged en `develop` |
 
 **Eventos de dominio con Cortex.Mediator.** Los eventos de dominio se publican con Cortex.Mediator 3.1.2. Cuando un agregado emite un evento, la unidad de trabajo (`UnitOfWork`) publica `DomainEventRaised` dentro de la transacción del comando y lo reciben dos handlers: `DomainEventLogHandler`, que registra el evento, e `InboxNotificationHandler`, que crea la notificación en la bandeja del usuario. El modelo de dominio no depende de la biblioteca, y los controladores siguen llamando directamente a los Command Services y Query Services.
