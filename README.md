@@ -3298,7 +3298,7 @@ Representa incidentes de mantenimiento, registros de mantenimiento y actividades
 #### Subscription Database Diagram
 ![Database Diagram — Subscription](./assets/md-images-chapter4/subscription-database.jfif)
 
-Solicitudes de alquiler de modelos, alquileres, entregas, devoluciones y mecanismos de control de concurrencia empleados a lo largo del ciclo de vida del alquiler.
+Representa la persistencia de los planes de suscripción, las suscripciones activas de los usuarios, los procesos de pago (checkouts) y las notificaciones asociadas al ciclo de vida de cada suscripción.
 
 #### IAM Database Diagram
 ![Database Diagram — IAM](./assets/md-images-chapter4/iam-database.jfif)
