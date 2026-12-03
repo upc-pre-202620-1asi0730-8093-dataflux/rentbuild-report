@@ -2541,7 +2541,7 @@ Este contexto utiliza IAM para identificar la cuenta autenticada y Profiles para
 
 El Subscriptions Frontend Detailed Component Diagram presenta una vista más completa de la organización interna del bounded context Subscriptions, integrando las capas Presentation, Application, Domain e Infrastructure y mostrando las relaciones entre sus componentes.
 
-La Presentation Layer está conformada por `PlansComponent`, `CurrentSubscriptionComponent` y `ChangePlanComponent`. Estos componentes soportan las principales interacciones relacionadas con la consulta de planes disponibles, visualización de la suscripción actual y modificación del plan contratado.
+La Presentation Layer está conformada por `SubscriptionPlansComponent`, `CurrentSubscriptionComponent`, `SubscriptionDetailComponent` y `ChangePlanComponent`. Estos componentes soportan las principales interacciones relacionadas con la consulta de planes disponibles, visualización de la suscripción actual, detalle de facturación y modificación del plan contratado.
 
 La Application Layer coordina los casos de uso y el estado asociados con la gestión de suscripciones. La Domain Layer concentra los modelos y reglas relacionados con suscripciones, planes, períodos de facturación y estados de suscripción. Por su parte, la Infrastructure Layer permite consumir los servicios RESTful expuestos por la RentBuild Backend API y transformar los recursos recibidos en modelos utilizados por el frontend.
 
@@ -2713,7 +2713,7 @@ El bounded context IAM del backend administra la autenticación, autorización, 
 
 La Interfaces Layer expone los endpoints REST relacionados con autenticación, registro y administración de cuentas. La Application Layer coordina los casos de uso correspondientes y delega las decisiones de negocio a la Domain Layer. Por su parte, la Infrastructure Layer proporciona los mecanismos de persistencia mediante Entity Framework Core y adaptadores técnicos necesarios.
 
-Las capacidades relacionadas con seguridad son proporcionadas mediante ASP.NET Core Identity, middleware de autorización JWT y hashing de contraseñas con BCrypt. Además, este contexto puede comunicarse con el servicio externo de correo transaccional (SendGrid) para soportar operaciones como recuperación de contraseña y notificaciones relacionadas con la cuenta.
+Las capacidades relacionadas con seguridad son proporcionadas mediante ASP.NET Core Identity, middleware de autorización JWT y hashing de contraseñas con BCrypt. Además, este contexto puede comunicarse con el servicio externo de correo transaccional (Brevo) para soportar operaciones como recuperación de contraseña y notificaciones relacionadas con la cuenta.
 
 <p align="center">
   <img src="./assets/plantuml/chapter-4/c4/component/backend/rentbuild-backend-iam-component-diagram.png"
