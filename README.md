@@ -5106,15 +5106,15 @@ Ana Rivera Quispe se dedica a la construcción de pequeños edificios. Señaló 
 
 **Usability – Inclusive Design – Information Architecture**
 
-**CARRERA:** Ingeniería de Software  
-**CURSO:** Aplicaciones Web 
-**SECCIÓN:** 8093  
-**AUDITOR:** DataFlux  
-**CLIENTE(S):** Usuarios participantes de la validación
+- **CARRERA:** Ingeniería de Software
+- **CURSO:** Aplicaciones Web
+- **SECCIÓN:** 8093
+- **AUDITOR:** DataFlux
+- **CLIENTE(S):** Usuarios participantes de la validación
 
-**SITE o APP A EVALUAR:**  
+**SITE o APP A EVALUAR:**
 
-RentBuild: https://dataflux-webapp-eight.vercel.app/
+- **RentBuild:** https://dataflux-webapp-eight.vercel.app/
 
 ---
 
