@@ -4839,9 +4839,39 @@ La siguiente tabla documenta los endpoints que intervienen en las funcionalidade
 
 **Commits relacionados con la documentación del Sprint:** `03b72e1` (publicación del documento OpenAPI y de Scalar fuera del entorno de desarrollo) y `70cb7a9` (documentación de la API y del despliegue en Render), integrados en `develop` mediante el Pull Request #9, y `88393dd` (Scalar como única referencia interactiva, en reemplazo de la interfaz agregada en el Pull Request #9), integrado mediante el Pull Request #17.
 
-Contrato de `POST /api/v1/deliveries` en Scalar:
+Las siguientes capturas muestran en Scalar el contrato de un endpoint representativo de cada contexto, con sus parámetros y códigos de respuesta. Se tomaron el 02/12/2026 con la rama `develop` de `rentbuild-platform` (`540c1cd`) ejecutada en local, por lo que el servidor que aparece es `http://127.0.0.1:5080`.
+
+**Rentals** — `POST /api/v1/deliveries`:
 
 ![Scalar - Registrar entrega](./assets/md-images-chapter5/execution-evidence/sprint4-35-scalar-deliveries.png)
+
+**IAM** — `POST /api/v1/authentication/sign-in`:
+
+![Scalar - Iniciar sesión](./assets/md-images-chapter5/execution-evidence/sprint4-47-scalar-signin.png)
+
+**Profiles** — `PUT /api/v1/profiles/{id}`:
+
+![Scalar - Actualizar perfil](./assets/md-images-chapter5/execution-evidence/sprint4-48-scalar-profiles.png)
+
+**Inventory** — `POST /api/v1/equipment`:
+
+![Scalar - Registrar maquinaria](./assets/md-images-chapter5/execution-evidence/sprint4-49-scalar-equipment.png)
+
+**Rentals** — `PUT /api/v1/rental-requests/{id}`:
+
+![Scalar - Decidir solicitud](./assets/md-images-chapter5/execution-evidence/sprint4-50-scalar-requests.png)
+
+**Maintenance** — `POST /api/v1/maintenances`:
+
+![Scalar - Registrar mantenimiento](./assets/md-images-chapter5/execution-evidence/sprint4-51-scalar-maintenances.png)
+
+**Subscriptions** — `POST /api/v1/subscription-checkouts`:
+
+![Scalar - Iniciar pago](./assets/md-images-chapter5/execution-evidence/sprint4-52-scalar-checkouts.png)
+
+**Shared** — `GET /api/v1/{inbox}`:
+
+![Scalar - Consultar notificaciones](./assets/md-images-chapter5/execution-evidence/sprint4-53-scalar-notifications.png)
 
 Ejecución de `GET /api/v1/rental-notifications` contra la API desplegada en Render, con datos de prueba:
 
