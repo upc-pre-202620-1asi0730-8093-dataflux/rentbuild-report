@@ -4456,7 +4456,7 @@ Durante el Sprint 3, el equipo DataFlux publicó la Landing Page y la Web Applic
 
 *Figura 7. Proyecto `dataflux-landing-page` en Vercel, con el despliegue de producción en estado Ready.*
 
-**RESTful Web Service.** En el Sprint 3 el repositorio `rentbuild-platform` incorporó la configuración para ejecutar la API en contenedores: un `Dockerfile` multietapa ([e2ed6ee](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/e2ed6ee)) y el archivo `compose.mysql.yml` para levantar la base de datos PostgreSQL ([8b30c0b](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/8b30c0b)). Esta configuración se utilizó en el entorno local; el despliegue de la API en un proveedor cloud se realizó en el Sprint 4 (ver 5.2.4.7).
+**RESTful Web Service.** En el Sprint 3 el repositorio `rentbuild-platform` incorporó la configuración para ejecutar la API en contenedores mediante un `Dockerfile` multietapa ([e2ed6ee](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/e2ed6ee)), utilizada en el entorno local. La base de datos PostgreSQL local se levanta con el archivo `compose.postgres.yml`, incorporado en el Sprint 4 ([2531a2d](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/2531a2d)); el despliegue de la API en un proveedor cloud se realizó en el Sprint 4 (ver 5.2.4.7).
 
 #### 5.2.3.8. Team Collaboration Insights during Sprint
 
@@ -4829,7 +4829,7 @@ Ejecución de `GET /api/v1/rental-notifications` contra la API desplegada en Ren
 
 ![API - Bandeja de notificaciones de alquiler](./assets/md-images-chapter5/execution-evidence/sprint4-43-api-rental-notifications.png)
 
-Las capturas corresponden a la API ejecutada en local. El Pull Request #9 de `rentbuild-platform` ya está integrado; la API desplegada en Render publicará la misma documentación en `https://rentbuild-platform.onrender.com/swagger` en su siguiente despliegue.
+Las capturas corresponden a la API ejecutada en local. El Pull Request #9 de `rentbuild-platform` ya está integrado; la API desplegada en Render publica la misma documentación en `https://rentbuild-platform.onrender.com/swagger`.
 
 #### 5.2.4.7. Software Deployment Evidence for Sprint Review
 
@@ -4873,9 +4873,9 @@ Las integraciones externas se habilitaron en Render mediante variables de entorn
 - **Correo transaccional y verificación de correo:** envío por SMTP a través de Brevo (`smtp-relay.brevo.com`, puerto 2525) con un remitente verificado. Los correos de verificación, recuperación de contraseña y del ciclo de alquiler usan este canal.
 - **Pagos con Stripe:** checkout en modo de prueba con una clave `sk_test_`. El webhook apunta a `https://rentbuild-platform.onrender.com/api/v1/subscription-checkouts/webhook` y escucha `checkout.session.completed`, `checkout.session.expired` y `checkout.session.async_payment_succeeded`.
 - **Búsqueda geográfica:** consulta a la Geocoding API de Google con una clave de servidor restringida a ese servicio.
-- **Base de datos:** PostgreSQL dentro del contenedor; en la instancia gratuita los datos no persisten entre despliegues o reinicios del servicio.
+- **Base de datos:** PostgreSQL 17 administrado en Render (`rentbuild-db`), separado del contenedor de la API. El soporte se incorporó en el Pull Request #14 ([39173db](https://github.com/upc-pre-202620-1asi0730-8093-dataflux/rentbuild-platform/commit/39173db)) y se activa con `Database__Provider=Postgres`; la cadena de conexión se guarda como variable de entorno.
 
-El archivo `render.yaml` del Pull Request #9 deja esta configuración como un Blueprint reproducible. Ese Pull Request ya está integrado. Quedan pendientes redesplegar el servicio para publicar Swagger UI en la API desplegada y publicar la primera release de `rentbuild-platform` (`v1.0.0`).
+El archivo `render.yaml` del Pull Request #9 deja esta configuración como un Blueprint reproducible. Ese Pull Request ya está integrado. Swagger UI está publicado en `https://rentbuild-platform.onrender.com/swagger` y `rentbuild-platform` cuenta con releases desde la `v1.0.0`.
 
 #### 5.2.4.8. Team Collaboration Insights during Sprint
 
@@ -5224,7 +5224,7 @@ A lo largo de los cuatro Sprints, RentBuild evolucionó de manera progresiva e i
 
 Durante el Sprint 4, el equipo DataFlux centró su trabajo en depurar, actualizar y corregir lo implementado en el Sprint 3, atendiendo las observaciones técnicas, de diseño y de validación detectadas en la iteración anterior. Se revisaron y ajustaron los seis Bounded Contexts, compuestos por IAM, Profiles, Inventory, Rentals, Maintenance y Subscriptions, junto con el módulo transversal Shared, fortaleciendo la separación de capas, el uso de Domain-Driven Design (DDD) y Command Query Responsibility Segregation (CQRS), la definición de Aggregates, Value Objects e invariantes de dominio, y la distinción entre los objetos de dominio y las entidades de persistencia en Entity Framework Core.
 
-Asimismo, se corrigieron y consolidaron los flujos funcionales y de comunicación entre la Frontend Web Application en Vue Framework (HTML5, CSS3, JavaScript y PrimeVue bajo Material Design) publicada en Vercel y los servicios RESTful del backend en ASP.NET Core desplegados en Northflank junto con la base de datos relacional en PostgreSQL. Esto permitió resolver inconsistencias en procesos como autenticación con JWT y BCrypt, perfiles empresariales, disponibilidad y gestión de maquinaria, solicitudes de alquiler, entregas, devoluciones, incidencias, mantenimiento, suscripciones y notificaciones transaccionales, además de reforzar el manejo de errores, la internacionalización de mensajes y la eliminación definitiva de dependencias con la Fake API.
+Asimismo, se corrigieron y consolidaron los flujos funcionales y de comunicación entre la Frontend Web Application en Vue Framework (HTML5, CSS3, JavaScript y PrimeVue bajo Material Design) publicada en Vercel y los servicios RESTful del backend en ASP.NET Core desplegados en Render junto con la base de datos relacional en PostgreSQL. Esto permitió resolver inconsistencias en procesos como autenticación con JWT y BCrypt, perfiles empresariales, disponibilidad y gestión de maquinaria, solicitudes de alquiler, entregas, devoluciones, incidencias, mantenimiento, suscripciones y notificaciones transaccionales, además de reforzar el manejo de errores, la internacionalización de mensajes y la eliminación definitiva de dependencias con la Fake API.
 
 De manera paralela, se actualizaron los artefactos de análisis, modelado y documentación para mantener la coherencia entre el código y el diseño del sistema, incluyendo scalar, diagramas C4, diagramas de clases, modelo de base de datos, Event Storming, User Stories y Product Backlog. Finalmente, el control de versiones con Git, GitHub y GitFlow, junto con las pruebas automatizadas, las verificaciones en producción y los recursos audiovisuales *About the Product* y *About the Team*, permitió consolidar una plataforma estable, trazable y lista para su entrega final.
 
