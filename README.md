@@ -4603,7 +4603,7 @@ El Sprint Backlog 4 descompone las historias del Sprint en tareas verificables. 
 
 #### 5.2.4.4. Development Evidence for Sprint Review
 
-En el Sprint 4 el equipo trabajó en los cuatro repositorios de la organización. La tabla presenta los principales commits del Sprint, posteriores a la AV2. Los commits de la Web Application y del RESTful Web Service que figuran en las ramas `fix/*` y `feat/*` se encuentran en Pull Requests abiertos hacia `develop` para su revisión.
+En el Sprint 4 el equipo trabajó en los cuatro repositorios de la organización. La tabla presenta los principales commits del Sprint, posteriores a la AV2. Los commits de la Web Application y del RESTful Web Service que figuran en las ramas `fix/*` se integraron en `develop` mediante Pull Requests.
 
 | Repository | Branch | Commit Id | Commit Message | Commit Message Body | Commited on (Date) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
